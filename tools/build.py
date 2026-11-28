@@ -485,7 +485,7 @@ def _rep_value(v) -> str:
     if isinstance(v, bool):
         return "yes" if v else "no"
     if isinstance(v, float):
-        return f"{v:.6g}"
+        return f"{v:,.0f}" if abs(v) >= 10_000 else f"{v:.6g}"
     if isinstance(v, list):
         return "; ".join("{" + ", ".join(s) + "}" for s in v)
     return str(v)
@@ -508,6 +508,10 @@ def replications_html(version: str, reports: list[dict]) -> str:
         wheres = "\n".join(
             f"            <li><strong>{_esc(o['claim'])}:</strong> {_esc(o['where'])}</li>" for o in r["outcomes"]
         )
+        who = {"person": "a person", "ai": "an AI", "no": "nobody yet"}
+        counts = [f"{n} by {who[w]}" for w in ("person", "ai", "no")
+                  if (n := sum(o.get("checked") == w for o in r["outcomes"]))]
+        compared = ", ".join(counts)
         status = "on" if r["passed"] else "later"
         label = "Reproduced" if r["passed"] else "Differs"
         parts.append(f"""
@@ -526,6 +530,7 @@ def replications_html(version: str, reports: list[dict]) -> str:
 {wheres}
           </ul>
         </details>
+        <p class="meta">Expected values compared with the original: {compared}.</p>
         <p class="meta">Rerun it: <code>latris replicate check {_esc(r['id'])}</code>, or
           <code>latris replicate build {_esc(r['id'])} my-copy</code> for the model itself.</p>""")
     return "\n".join(parts) + "\n        "
