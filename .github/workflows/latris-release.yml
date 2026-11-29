@@ -1,0 +1,114 @@
+name: Latris release
+
+# After a latris release, open a pull request that regenerates the pages built
+# from it: /changelog/, /methods/reference/, llms.txt, and the generated
+# model-type pages and list (the tools/build.py commands in README.md).
+# latris's Publish workflow starts this with a `latris-released`
+# repository_dispatch once PyPI serves the version; run it by hand (Actions →
+# Latris release → Run workflow) to redo one.
+#
+# Nothing merges by itself: merging to main publishes latris.app, which is the
+# founder's call.
+#
+# Needs Settings → Actions → General → "Allow GitHub Actions to create and
+# approve pull requests". A PR opened with the workflow's own token starts no
+# other workflow; this repo runs nothing on pull requests, so that's fine.
+
+on:
+  repository_dispatch:
+    types: [latris-released]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "latris version on PyPI, e.g. 0.21.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: latris-release
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.event.client_payload.version || inputs.version }}
+      NOTES: ${{ github.event.client_payload.notes }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the version
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([a-z0-9.+-]*)?$ ]]; then
+            echo "::error::Not a version: '${VERSION}'"
+            exit 1
+          fi
+          curl -sf "https://pypi.org/pypi/latris/${VERSION}/json" > /dev/null \
+            || { echo "::error::latris ${VERSION} is not on PyPI."; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install latris (the generated model-type pages read it)
+        run: |
+          # PyPI's index can lag its JSON API by a minute or two.
+          for _ in 1 2 3 4 5 6; do
+            pip install "latris==${VERSION}" markdown && exit 0
+            sleep 30
+          done
+          exit 1
+
+      - name: Clone latris (full history and tags, for the changelog)
+        run: |
+          git clone https://github.com/Shannon-Bengtson/latris.git "$RUNNER_TEMP/latris"
+          git -C "$RUNNER_TEMP/latris" checkout "v${VERSION}"
+
+      - name: Regenerate
+        run: |
+          L="$RUNNER_TEMP/latris"
+          python3 tools/build.py --foundations "$L/docs/FOUNDATIONS.md" --changelog "$L" \
+            --llms "$L/llms.txt" --formalisms
+
+      - name: Open the pull request
+        run: |
+          branch="latris-${VERSION}"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The generated pages already match latris ${VERSION}; nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            echo "A pull request from ${branch} is already open; leaving it." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          files="$(git diff --cached --name-only)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -m "Regenerate from latris ${VERSION}"
+          git push --force origin "$branch"
+          {
+            echo "Regenerates the pages built from latris ${VERSION}, [released on PyPI](https://pypi.org/project/latris/${VERSION}/). Merging publishes latris.app."
+            echo
+            echo "Changed:"
+            printf '%s\n' "$files" | sed 's/^/- `/; s/$/`/'
+            echo
+            echo "Before merging, check by hand:"
+            echo "- a new model type: its row in the hand-written tables on /formalisms/, and the type and family counts there, on the home page and on /methods/ (README.md → Pages);"
+            echo "- a changed explorer: rebuild examples/explorer/beach.html (tools/explorer-example/build.py, needs the app's latris_present);"
+            echo "- read the regenerated /methods/reference/ for sentences that read badly without em dashes."
+            echo
+            if [ -n "$NOTES" ]; then
+              printf '%s\n' "$NOTES"
+            fi
+            echo
+            echo "Opened by the Latris release workflow."
+          } > "$RUNNER_TEMP/body.md"
+          url="$(gh pr create --head "$branch" --title "Regenerate from latris ${VERSION}" --body-file "$RUNNER_TEMP/body.md")"
+          echo "Opened ${url}" | tee -a "$GITHUB_STEP_SUMMARY"

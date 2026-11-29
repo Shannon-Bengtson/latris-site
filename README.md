@@ -72,6 +72,15 @@ was never published (pushing the tag is what publishes to PyPI) and is marked
 "Not published to PyPI". Run it after each release (`scripts/bump-version.sh`
 in the latris repo), once the tag is pushed.
 
+After a latris release, `.github/workflows/latris-release.yml` runs all of the
+commands above against that version (`pip install latris==X`, and a full clone
+of latris at tag `vX`) and opens a pull request on branch `latris-X`. latris's
+Publish workflow starts it with a `latris-released` `repository_dispatch` once
+PyPI serves the version; to run it by hand:
+`gh workflow run latris-release.yml -f version=0.21.0`. It needs Settings →
+Actions → General → "Allow GitHub Actions to create and approve pull requests".
+Nothing merges by itself.
+
 A new page needs an entry in `PAGES` in `tools/build.py`, the three marker
 pairs, a `<link rel="canonical">`, and a line in `sitemap.xml`.
 

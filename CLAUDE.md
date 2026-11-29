@@ -12,7 +12,11 @@ The site is one of four repos (sibling checkouts sit next to each other, e.g.
 - **latris** (public library, github.com/Shannon-Bengtson/latris): the source
   of every generated page here: `/changelog/`, `/methods/reference/`, the
   generated model-type pages and list, and `llms.txt`. After a latris release,
-  rerun the `tools/build.py` commands in the README and open a PR.
+  `.github/workflows/latris-release.yml` reruns the `tools/build.py` commands
+  in the README and opens a PR on branch `latris-<version>` (latris's Publish
+  workflow starts it; run it by hand with a version to redo one). Its PR body
+  lists what still needs a person: hand-written counts and tables for a new
+  model type, and the explorer example.
 - **latris-examples** (public): its CI rebuilds the example models and pushes
   them into `examples/gallery/`. Don't edit that folder by hand; change the
   model there.
