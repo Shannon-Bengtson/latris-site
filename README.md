@@ -14,7 +14,8 @@ build step on deploy: what's committed is what's served.
 | `/how-it-works/` | The workflow, evidence on each claim, AI labelling, challenges, handover check, outputs (with the live explorer, `/examples/explorer/beach.html`, embedded in an iframe under "Made to be handed over"; narrow screens also get a button that opens it full page), history |
 | `/formalisms/` | "Which model?": every model type by the question it answers (one table), then the seven families (systems, causal inference, evaluation, risk and safety, decisions, arguments, equations) with each type in depth, every model type (a generated list), uncertainty and sensitivity, what's available, what's on the roadmap. All hand-written except the generated list: when a type ships, add its row to the question table, a block under its family and its row in "What's available", and update the "fifteen" / "seven families" counts here, on the home page and on `/methods/`. Keep this URL: the library's README and `llms.txt` link to it |
 | `/ai/` | The connector for Claude and ChatGPT; agents driving the CLI; what data Latris receives |
-| `/examples/` | The river-health model, what to click, the fields Latris fits |
+| `/examples/` | The gallery of example models (rendered client-side from `/examples/gallery/gallery.json`), then the river-health model as a closer look: what to click, the fields Latris fits |
+| `/examples/gallery/` | Generated: latris-examples' `build-gallery.yml` rebuilds every example model and commits the report, explorer and story pages here, plus `gallery.json`. Don't edit by hand; change the model in latris-examples |
 | `/for-reviewers/` | For decision owners and reviewers: what they can check; review packs |
 | `/open-source/` | The open engine: library vs app, design, agents, quickstart |
 | `/open-source/pipelines/` | Using a model from code: the contract, `latris predict` and `latris.load()`, pinning a version, `contract diff`. Hand-written; keep in step with the library's `docs/engineering/PREDICT.md` |
@@ -69,8 +70,8 @@ The changelog has one section per version (a `Bump version to X` commit, or a
 earlier one had. Merges, style, CI and test commits, and commits that touch
 only tests, CI or contributor notes are left out. A version with no `v*` tag
 was never published (pushing the tag is what publishes to PyPI) and is marked
-"Not published to PyPI". Run it after each release (`scripts/bump-version.sh`
-in the latris repo), once the tag is pushed.
+"Not published to PyPI". Run it after each release, once the `v*` tag is
+pushed (the workflow below does this for you).
 
 After a latris release, `.github/workflows/latris-release.yml` runs all of the
 commands above against that version (`pip install latris==X`, and a full clone
@@ -100,15 +101,6 @@ pairs, a `<link rel="canonical">`, and a line in `sitemap.xml`.
 
 The site is merged to `main` and live.
 
-- **latris 0.18.0 must be published to PyPI and pinned in the app.** The
-  site describes argument maps, equation models, probabilistic and global
-  sensitivity analysis, and contract and predict (`/open-source/pipelines/`,
-  its sections on Open source, Use with AI and How it works, and the
-  "Communicate & Use" stage name) as available now. None of that is in a
-  published release yet: 0.15.0 to 0.17.0 were numbered but never published,
-  and PyPI and the app are on 0.14.2 (pinned 23 Nov 2026). 0.18.0 will be the
-  first published version with all of it. After it is published, regenerate
-  the changelog and `llms.txt` (commands above).
 - **Argument maps have no editor in the app yet.** "What's available" says
   so. Drop the note when the editor ships.
 - **River example link (temporary).** The home and Examples pages link to
@@ -123,8 +115,6 @@ The site is merged to `main` and live.
 - **Report screenshots.** `assets/report-*.{webp,png}` come from the original
   river report (checks and approvals shown), so they won't match the
   temporary link exactly. Retake them from the replacement.
-- **Examples repo.** Planned: a separate repo of example models with an
-  analysis comparing them; `/examples/` would then list them.
 
 ## Deploy
 
