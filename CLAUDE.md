@@ -24,6 +24,14 @@ The site is one of four repos (sibling checkouts sit next to each other, e.g.
   builds `examples/explorer/beach.html` (`tools/explorer-example/build.py`).
   Its source isn't available from a clone of this repo alone.
 
+## Every pull request updates the docs
+
+Claude, Kimi or any other agent: before you open a pull request, or push more
+to one, update every doc your change makes wrong, in the same pull request:
+README.md (what each page is for, how the generated ones are built), this
+file, and any hand-written page that describes what you changed. A pull
+request that changes behaviour without its docs isn't ready.
+
 ## Open work lives in GitHub issues
 
 To-dos and bugs for this repo are its GitHub issues (public: engineering and

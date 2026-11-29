@@ -148,9 +148,21 @@ result["provenance"]["commit"]             # the version that produced it</code>
               <tr><td><a href="/formalisms/equation-model/">Equation model</a></td><td>Its inputs and parameters, with units</td><td>Any formula's value</td></tr>
               <tr><td><a href="/formalisms/sd/">System dynamics</a></td><td>Constants and stocks' starting values</td><td>A variable's whole run, or one value of it (final, peak, mean)</td></tr>
               <tr><td><a href="/formalisms/bn/">Bayesian network</a></td><td>A factor's state, observed or set as an intervention</td><td>The probability of each state</td></tr>
+              <tr><td><a href="/formalisms/fault-tree/">Fault tree</a></td><td>Basic events' probabilities</td><td>The top event's, or any gate's, probability</td></tr>
+              <tr><td><a href="/formalisms/bow-tie/">Bow-tie</a></td><td>Threats' frequencies; barriers' failure probabilities and status</td><td>The top event's and each consequence's frequency</td></tr>
+              <tr><td><a href="/formalisms/event-tree/">Event tree</a></td><td>The initiating frequency; each heading's probability on each branch</td><td>Each end state's frequency</td></tr>
+              <tr><td><a href="/formalisms/decision-tree/">Decision tree</a></td><td>Payoffs, values along branches and chance probabilities</td><td>Each option's expected value, the best option, and the value of perfect information</td></tr>
+              <tr><td><a href="/formalisms/markov/">Markov cohort model</a></td><td>Transitions, costs and utilities; starting shares; discount rates, cycles and willingness to pay</td><td>Per strategy: cost and outcome, ICER, net monetary benefit, time in each state; the best strategy</td></tr>
+              <tr><td><a href="/formalisms/mcda/">Multi-criteria decision analysis</a></td><td>Criteria's weights; options' scores</td><td>Each option's overall value (0 to 100); the top option</td></tr>
+              <tr><td><a href="/formalisms/fcm/">Fuzzy cognitive map</a></td><td>Factors held at an activation, or started from one</td><td>Each factor's activation at steady state</td></tr>
             </tbody>
           </table>
         </div>
+        <p>
+          Causal loop diagrams, causal DAGs, theories of change, competing
+          hypotheses and argument maps have no forward calculation, so they
+          have no contract.
+        </p>
 
         <h2 id="limits">Honest limits</h2>
         <ul>
