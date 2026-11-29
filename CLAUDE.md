@@ -18,8 +18,9 @@ The site is one of four repos (sibling checkouts sit next to each other, e.g.
   lists what still needs a person: hand-written counts and tables for a new
   model type, and the explorer example.
 - **latris-examples** (public): its CI rebuilds the example models and pushes
-  them into `examples/gallery/`. Don't edit that folder by hand; change the
-  model there.
+  them into `examples/gallery/`, and the model library (latris's textbook
+  models) into `library/models/`. Don't edit those folders by hand; change
+  the model there (a library model in latris).
 - **latris-app** (private): the app at app.latris.app. Its `latris_present`
   builds `examples/explorer/beach.html` (`tools/explorer-example/build.py`).
   Its source isn't available from a clone of this repo alone.

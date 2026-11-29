@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The library: textbook models, rebuilt and checked in Latris</title>
+  <meta name="description" content="Well-known models from the literature, rebuilt in Latris: the Asia network, Bass diffusion, the SIR epidemic, Pearl's examples, Senge's archetypes and more. Each shows the original's numbers next to what Latris computes, and opens as a project of your own." />
+  <link rel="canonical" href="https://latris.app/library/" />
+  <meta property="og:site_name" content="Latris" />
+  <meta property="og:title" content="The Latris library: textbook models, checked against the originals" />
+  <meta property="og:description" content="Every model type, from a source you can look up, with the original's results beside Latris's. Start a project from any of them." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://latris.app/library/" />
+  <meta property="og:image" content="https://latris.app/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    /* Library cards and checks; everything else comes from site.css. */
+    .l-status { font-style: italic; color: var(--muted); margin-top: 22px; }
+    .l-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .l-filter button { font: inherit; font-size: 14px; font-weight: 600; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--ink-2); cursor: pointer; }
+    .l-filter button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .l-group { margin-top: 36px; }
+    .l-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); margin-top: 14px; }
+    .l-card { display: flex; flex-direction: column; }
+    .l-card.l-open { grid-column: 1 / -1; }
+    .l-where { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
+    .l-card .l-q { font-style: italic; }
+    .l-src { font-size: 14px; color: var(--muted); }
+    .l-score { font-size: 14px; font-weight: 600; margin: 4px 0 0; }
+    .l-who { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+    .l-card details { margin-top: 12px; font-size: 14px; }
+    .l-card summary { cursor: pointer; font-weight: 600; color: var(--teal); }
+    .l-card table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    .l-card th, .l-card td { text-align: left; vertical-align: top; padding: 6px 6px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+    .l-card th { font-family: "Outfit", sans-serif; font-weight: 600; }
+    .l-card td.l-num { white-space: nowrap; overflow-wrap: normal; }
+    .l-off { color: #b3261e; font-weight: 600; }
+    .l-links { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; font-size: 15px; }
+    .l-links a { text-decoration: none; }
+    .l-links a:hover { text-decoration: underline; }
+    .l-cli { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 13px; }
+    .l-cli code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--teal-dk); }
+    .l-cli button { font: inherit; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+  </style>
+  <!-- @head:start -->
+  <script>document.documentElement.classList.add('js')</script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f91a76ef1e8144e9bbbbe3bd2412cd1a"}'></script><!-- End Cloudflare Web Analytics -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.png" />
+  <meta name="theme-color" content="#f4f1eb" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css?v=cb3d8315ee" />
+  <script src="/assets/site.js?v=18e2c2c135" defer></script>
+  <!-- @head:end -->
+</head>
+<body>
+  <!-- @header:start -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Latris home">
+        <img src="/latris-wordmark.svg" alt="Latris" width="85" height="26" />
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/formalisms/">Models</a>
+        <a href="/methods/">Science</a>
+        <a href="/ai/">Use with AI</a>
+        <a href="/examples/">Examples</a>
+        <a href="/open-source/">Open source</a>
+        <a href="/about/">About</a>
+        <a class="btn-nav" href="https://app.latris.app/">Open Latris</a>
+      </nav>
+    </div>
+  </header>
+  <!-- @header:end -->
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">The library</p>
+        <h1>Textbook models, rebuilt and checked.</h1>
+        <p class="lead">
+          Well-known models from the literature, rebuilt in Latris: Pearl's
+          examples, the Asia chest clinic, Bass diffusion, the SIR epidemic,
+          Senge's archetypes, an NRC fault tree, a Markov model of HIV
+          treatment and more, at least one for every kind of model Latris
+          builds. Each shows the numbers the original reports next to the
+          numbers Latris computes. Start a project from any of them and make
+          it your own.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#models">Browse the library ↓</a>
+          <a class="btn btn-ghost" href="#start">Start from one</a>
+        </div>
+      </div>
+    </section>
+    <hr class="rule" />
+    <section class="band" id="models">
+      <div class="wrap">
+        <p class="eyebrow reveal">The models</p>
+        <h2 class="sec-h reveal">The original's answer, and Latris's.</h2>
+        <p class="sec-p reveal">
+          Every model comes with its source and the results it must
+          reproduce: a probability printed in the paper, a formula the model
+          satisfies exactly, or an exact calculation from the published
+          inputs. These pages are rebuilt on every Latris release, and the
+          library's test suite recomputes each expected value without
+          Latris. Each check also says who has compared its expected value
+          with the source: nobody yet, an AI, or a person.
+        </p>
+        <div class="l-filter" id="library-filter" role="group" aria-label="Show model type"></div>
+        <p class="l-status" id="library-status">Loading the library…</p>
+        <div id="library-groups"></div>
+        <noscript>
+          <p>
+            The library is listed with JavaScript. Without it, the models and
+            their expected results are in the
+            <a href="https://github.com/Shannon-Bengtson/latris/tree/main/src/latris/replications">latris repo on GitHub</a>,
+            and <code>latris replicate list</code> lists them.
+          </p>
+        </noscript>
+      </div>
+    </section>
+    <hr class="rule" />
+    <section class="band" id="start">
+      <div class="wrap">
+        <p class="eyebrow reveal">Start from one</p>
+        <h2 class="sec-h reveal">Three ways in.</h2>
+        <div class="cards reveal">
+          <div class="card">
+            <h3>In the app</h3>
+            <p>Choose <strong>New project</strong>, and under <strong>Start
+              from</strong> pick a model. It opens built and analysed. Each
+              card's "Open in the app" link does the same.</p>
+          </div>
+          <div class="card">
+            <h3>At the command line</h3>
+            <p><code>pip install "latris[data,quant]"</code>, then
+              <code>latris replicate list</code> and
+              <code>latris init my-model --from sir-epidemic</code>.
+              <code>latris replicate check</code> reruns every check.</p>
+          </div>
+          <div class="card">
+            <h3>From your AI</h3>
+            <p>With the <a href="/ai/">Latris connector</a>, ask: "Open the SIR
+              epidemic from the Latris library and show me what drives the
+              peak." It starts from the model and shares its report.</p>
+          </div>
+        </div>
+        <p class="note-p reveal">
+          A model you start from the library is yours: change it, extend it or
+          take it apart. Its sources start unread in your project, as anything
+          an assistant adds does, until you check them.
+        </p>
+      </div>
+    </section>
+    <section class="closing">
+      <div class="wrap">
+        <h2>Or build one on your own question.</h2>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://app.latris.app/">Open Latris →</a>
+          <a class="btn btn-ghost" href="/examples/">See the worked examples</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @footer:start -->
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <img src="/latris-wordmark.svg" alt="Latris" width="72" height="22" />
+        <p>Models that show their evidence.</p>
+        <p>© 2026 Latris · Made in Australia</p>
+      </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/how-it-works/">How it works</a></li>
+            <li><a href="/formalisms/">Which model?</a></li>
+            <li><a href="/methods/">Scientific basis</a></li>
+            <li><a href="/examples/">Examples</a></li>
+            <li><a href="/library/" aria-current="page">Model library</a></li>
+            <li><a href="/for-reviewers/">For reviewers</a></li>
+            <li><a href="/ai/">Use with AI</a></li>
+            <li><a href="https://app.latris.app/">Open Latris</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open source</h2>
+          <ul>
+            <li><a href="/open-source/">Library and CLI</a></li>
+            <li><a href="/open-source/pipelines/">Use in a pipeline</a></li>
+            <li><a href="/methods/reference/">Methods reference</a></li>
+            <li><a href="/changelog/">Changelog</a></li>
+            <li><a href="https://github.com/Shannon-Bengtson/latris">GitHub</a></li>
+            <li><a href="https://pypi.org/project/latris/">PyPI</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Latris</h2>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/about/#contact">Contact</a></li>
+            <li><a href="/support/">Support</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
+          </ul>
+        </div>
+    </div>
+  </footer>
+  <!-- @footer:end -->
+  <script>
+  (function () {
+    "use strict";
+    // latris-examples publishes the library into /library/models/
+    // (library.json plus a folder per model); this page renders it.
+    var BASE = "/library/models/";
+    var APP = "https://app.latris.app/?library=";
+    var TYPE_NAMES = {
+      cld: "Causal loop diagram", dag: "Causal DAG", bn: "Bayesian network",
+      fcm: "Fuzzy cognitive map", sd: "System dynamics", mcda: "Multi-criteria analysis",
+      decision_tree: "Decision tree", markov: "Markov cohort model",
+      ach: "Competing hypotheses", theory_of_change: "Theory of change",
+      argument_map: "Argument map", equation_model: "Equation model",
+      fault_tree: "Fault tree", bow_tie: "Bow-tie", event_tree: "Event tree"
+    };
+    var BASIS = { published: "printed in the source", closed_form: "a formula the model satisfies",
+                  exact: "an exact calculation from the published inputs" };
+    var WHO = { person: "a person", ai: "an AI", no: "nobody yet" };
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+    function typeName(t) { return TYPE_NAMES[t] || t; }
+    function value(v) {
+      if (v === true) return "yes";
+      if (v === false) return "no";
+      if (typeof v === "number") {
+        if (Math.abs(v) >= 10000) return Math.round(v).toLocaleString("en");
+        return String(Number(v.toPrecision(6)));
+      }
+      if (Array.isArray(v)) {
+        return v.map(function (s) { return Array.isArray(s) ? "{" + s.join(", ") + "}" : String(s); }).join("; ");
+      }
+      return v == null ? "" : String(v);
+    }
+    function whoLine(checked) {
+      var parts = [];
+      ["person", "ai", "no"].forEach(function (k) {
+        if (checked && checked[k]) parts.push(checked[k] + " by " + WHO[k]);
+      });
+      return "Expected values compared with the source: " + parts.join(", ") + ".";
+    }
+    function checksTable(model) {
+      var details = el("details");
+      details.appendChild(el("summary", null, "The checks"));
+      var wrap = el("div", "table-wrap");
+      var table = el("table");
+      var head = el("tr");
+      ["Check", "Original", "Latris"].forEach(function (h) { head.appendChild(el("th", null, h)); });
+      table.appendChild(head);
+      (model.checks || []).forEach(function (c) {
+        var row = el("tr");
+        var claim = el("td", null, c.claim);
+        claim.appendChild(el("span", "l-where", "Expected value: " + (BASIS[c.basis] || c.basis) + ". " + c.where +
+          " Compared with the source by " + (WHO[c.checked] || c.checked) + "."));
+        row.appendChild(claim);
+        row.appendChild(el("td", "l-num", value(c.expected)));
+        var got = el("td", "l-num" + (c.passed ? "" : " l-off"), value(c.actual) + (c.passed ? "" : " (differs)"));
+        row.appendChild(got);
+        table.appendChild(row);
+      });
+      wrap.appendChild(table);
+      details.appendChild(wrap);
+      if (model.notes && model.notes.length) {
+        var notes = el("p", "l-src", "Where it departs from the original: " + model.notes.join(" "));
+        details.appendChild(notes);
+      }
+      return details;
+    }
+    function copyButton(text) {
+      var btn = el("button", null, "Copy");
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+        });
+      });
+      return btn;
+    }
+    function modelCard(model) {
+      var card = el("article", "card l-card");
+      card.id = "m-" + model.id;
+      card.appendChild(el("h3", null, model.title));
+      if (model.question) card.appendChild(el("p", "l-q", model.question));
+      if (model.summary) card.appendChild(el("p", null, model.summary));
+      var src = el("p", "l-src", model.citation + " ");
+      if (model.doi) {
+        var doi = el("a", null, "doi:" + model.doi);
+        doi.href = "https://doi.org/" + model.doi;
+        src.appendChild(doi);
+      } else if (model.url) {
+        var url = el("a", null, "Source");
+        url.href = model.url;
+        src.appendChild(url);
+      }
+      card.appendChild(src);
+      var n = (model.checks || []).length;
+      card.appendChild(el("p", "l-score", model.reproduced + " of " + n + " results reproduced"));
+      card.appendChild(el("p", "l-who", whoLine(model.checked)));
+      if (n) {
+        var checks = checksTable(model);
+        // Opened, the card takes the whole row so the table has room.
+        checks.addEventListener("toggle", function () { card.classList.toggle("l-open", checks.open); });
+        card.appendChild(checks);
+      }
+      var cmd = "latris init " + model.id + " --from " + model.id;
+      var cli = el("div", "l-cli");
+      cli.appendChild(el("code", null, cmd));
+      cli.appendChild(copyButton(cmd));
+      card.appendChild(cli);
+      var links = el("div", "l-links");
+      [["report", "Report"], ["explorer", "Explorer"]].forEach(function (pair) {
+        var href = model.artifacts && model.artifacts[pair[0]];
+        if (href) {
+          var a = el("a", null, pair[1] + " →");
+          a.href = BASE + href;
+          links.appendChild(a);
+        }
+      });
+      var open = el("a", null, "Open in the app →");
+      open.href = APP + encodeURIComponent(model.id);
+      links.appendChild(open);
+      card.appendChild(links);
+      return card;
+    }
+    function render(index) {
+      var groups = document.getElementById("library-groups");
+      var status = document.getElementById("library-status");
+      var filter = document.getElementById("library-filter");
+      var models = (index && index.models) || [];
+      if (!models.length) {
+        status.textContent = "The library is being built. Check back shortly.";
+        return;
+      }
+      var byType = {};
+      models.forEach(function (m) { (byType[m.model_type] = byType[m.model_type] || []).push(m); });
+      var types = Object.keys(byType).sort(function (a, b) { return typeName(a).localeCompare(typeName(b)); });
+      var sections = {};
+      types.forEach(function (t) {
+        var section = el("section", "l-group");
+        section.appendChild(el("h3", "cluster-h", typeName(t)));
+        var grid = el("div", "l-grid");
+        byType[t].sort(function (a, b) { return String(a.title).localeCompare(String(b.title)); })
+          .forEach(function (m) { grid.appendChild(modelCard(m)); });
+        section.appendChild(grid);
+        groups.appendChild(section);
+        sections[t] = section;
+      });
+      function show(type) {
+        types.forEach(function (t) { sections[t].hidden = type !== "all" && t !== type; });
+        Array.prototype.forEach.call(filter.children, function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-type") === type));
+        });
+      }
+      [["all", "All " + models.length]].concat(types.map(function (t) {
+        return [t, typeName(t) + " " + byType[t].length];
+      })).forEach(function (pair) {
+        var b = el("button", null, pair[1]);
+        b.type = "button";
+        b.setAttribute("data-type", pair[0]);
+        b.addEventListener("click", function () { show(pair[0]); });
+        filter.appendChild(b);
+      });
+      show("all");
+      status.remove();
+      if (location.hash.indexOf("#m-") === 0) {
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
+      }
+    }
+    fetch(BASE + "library.json", { cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 404) return { models: [] };
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(render)
+      .catch(function () {
+        document.getElementById("library-status").textContent =
+          "The library couldn't be loaded. The models are also in the latris repo on GitHub.";
+      });
+  })();
+  </script>
+</body>
+</html>
