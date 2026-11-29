@@ -97,24 +97,9 @@ pairs, a `<link rel="canonical">`, and a line in `sitemap.xml`.
 - `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.png`,
   `latris-wordmark.svg`.
 
-## To do
+## Open work
 
-The site is merged to `main` and live.
-
-- **Argument maps have no editor in the app yet.** "What's available" says
-  so. Drop the note when the editor ships.
-- **River example link (temporary).** The home and Examples pages link to
-  `https://app.latris.app/r/cBK2OuoKfwq1L6VWxk8tWfaa`, an unsaved report made
-  through the connector on 15 Nov 2026. It expires about 15 Dec 2026 (30 days
-  after its last edit) unless it's saved. It was rebuilt from the old
-  `latris link` copy, which can't carry source checks, so its citations show
-  as unchecked and its findings as unapproved. Replace it with the saved,
-  checked model (the owner supplies the permanent link), then restore the
-  "exact passage it was checked against" wording on both pages (`index.html`
-  and `examples/index.html`). Search for `TODO(river-link)`.
-- **Report screenshots.** `assets/report-*.{webp,png}` come from the original
-  river report (checks and approvals shown), so they won't match the
-  temporary link exactly. Retake them from the replacement.
+Open work for the site is its [GitHub issues](https://github.com/Shannon-Bengtson/latris-site/issues), not a list here.
 
 ## Deploy
 
