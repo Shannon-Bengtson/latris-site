@@ -132,57 +132,61 @@
 
     <hr class="rule" />
 
-    <section class="band" id="river">
+    <section class="band" id="closer-look">
       <div class="wrap">
         <p class="eyebrow reveal">A closer look</p>
-        <h2 class="sec-h reveal">Is this river getting sick, and where would restoration money do the most good?</h2>
+        <h2 class="sec-h reveal">How much weight does quitting smoking add, once confounding is adjusted for?</h2>
         <p class="sec-p reveal">
-          A causal loop diagram of a regional Australian river, prepared for a
-          catchment management board deciding where to spend. It was built
-          entirely in Latris from public sources: the national State of the
-          Environment report and the published literature on riverside
-          vegetation.
+          A causal diagram from the <a href="/library/#m-hernan-nhefs">model
+          library</a>: the running example of Hernán and Robins's
+          <em>Causal Inference: What If</em>, rebuilt in Latris on the book's
+          data. 1,566 smokers from a United States health survey (NHEFS),
+          followed from 1971 to 1982; 20 factors and 37 links, each citing the
+          book.
         </p>
         <div class="cta reveal">
-          <!-- TODO(river-link): temporary report link, expires about 15 Dec 2026 unless saved. Its citations are not checked against the sources. Replace with the saved, checked model. See issue #17. -->
-          <a class="btn btn-primary" href="https://app.latris.app/r/cBK2OuoKfwq1L6VWxk8tWfaa">Open the live model →</a>
+          <a class="btn btn-primary" href="/library/models/hernan-nhefs/explorer.html">Open the live model →</a>
+          <a class="btn btn-ghost" href="/library/models/hernan-nhefs/report.html">Read the report</a>
         </div>
-        <p class="shot-cap reveal">Opens in the Latris app. No account needed to read it.</p>
+        <p class="shot-cap reveal">Opens on this site. Nothing to sign in to.</p>
       </div>
       <div class="wrap example-grid" style="margin-top:40px">
         <div class="reveal">
           <h2>What the model says</h2>
           <div class="body">
             <p>
-              Nutrient loads are the pressure to act on first. They drive the
-              algal blooms, the blooms cut dissolved oxygen as they decompose,
-              and low oxygen is the documented killer in Australian fish
-              deaths. Blooms and turbidity feed each other, which is why a
-              river can hold itself in a poor state.
+              Compared directly, the people who quit gained 2.5 kg more than
+              the people who kept smoking (95% interval 1.6 to 3.5). But
+              people who quit differ from people who don't, in ways that also
+              move weight: age, sex, how much and how long they smoked,
+              exercise, and what they weighed to begin with.
             </p>
             <p>
-              Riverside (riparian) vegetation is the one lever that acts on
-              both paths at once. The honest caveat sits on that link: the
-              evidence says buffers work, but their real-world effectiveness
-              varies widely. So the model supports a monitored pilot reach,
-              not a catchment-wide planting program on day one.
+              The diagram names those confounders, and the estimate adjusts
+              for them: 3.5 kg (2.5 to 4.4). That is the figure the book
+              prints. The library records each number the model must
+              reproduce and whether it did.
             </p>
             <p>
-              The board expected "plant the banks and wait". The report records
-              that expectation next to the answer, so the difference is visible.
+              The report also says what the number rests on: that the diagram
+              leaves out no common cause, that the regression has the right
+              form, and that 63 of the 1,629 smokers were left out because
+              their weight wasn't measured in 1982. An AI built the model and
+              compared its numbers with the book. No person has reviewed it
+              yet, and both pages say so.
             </p>
           </div>
         </div>
         <div class="reveal" style="transition-delay:.08s">
           <div class="shot crop">
             <picture>
-              <source srcset="/assets/report-diagram.webp" type="image/webp" />
-              <img src="/assets/report-diagram.png" width="1200" height="1660" loading="lazy"
-                   alt="The river-health report: background, the board's expected answer, the model's answer, and the causal loop diagram" />
+              <source srcset="/assets/nhefs-estimate.webp" type="image/webp" />
+              <img src="/assets/nhefs-estimate.png" width="1365" height="1706" loading="lazy"
+                   alt="The results section of the report: the effect of quitting smoking on weight gain, adjusted (3.463, 95% interval 2.536 to 4.389) and unadjusted (2.541, 1.584 to 3.497), with what was adjusted for and the assumptions the estimate depends on" />
             </picture>
           </div>
-          <p class="shot-cap">The opening of the report: background, the
-            board's expectation, the answer, then the diagram.</p>
+          <p class="shot-cap">The report's result: the adjusted and unadjusted
+            estimates, what was adjusted for, and what the answer assumes.</p>
         </div>
       </div>
       <div class="wrap">
@@ -190,22 +194,22 @@
         <div class="cards reveal">
           <div class="card">
             <h3>Any arrow</h3>
-            <p>Its reason, its confidence, and the sources it rests on.</p>
+            <p>Its reason and the source it rests on.</p>
           </div>
           <div class="card">
-            <h3>Riparian vegetation → nutrient loads</h3>
-            <p>The contested link: a supporting source and a challenge, both
-              on the record.</p>
+            <h3>Cause and effect</h3>
+            <p>Choose Quit smoking and Weight gain. Every path between them
+              is listed, open or closed.</p>
           </div>
           <div class="card">
-            <h3>Findings</h3>
-            <p>Each finding with the evidence it rests on and whether a person
-              approved it.</p>
+            <h3>Adjust for</h3>
+            <p>Tick the confounders and watch the biasing paths close, until
+              only the effect itself is left.</p>
           </div>
           <div class="card">
-            <h3>Assumptions and exclusions</h3>
-            <p>What the model takes as given, and what it deliberately leaves
-              out, such as flow regime and groundwater.</p>
+            <h3>Results</h3>
+            <p>The estimate from the data, adjusted and unadjusted, each with
+              its interval.</p>
           </div>
         </div>
       </div>

@@ -122,8 +122,8 @@
                  alt="A Latris causal diagram of river health: nutrient loads, riparian cover, algal blooms, turbidity, dissolved oxygen and native fish connected by signed arrows, with one contested link marked" />
           </picture>
           <figcaption class="hero-cap">A causal loop diagram from the
-            <a href="#example">river-health example</a>. Every arrow carries
-            its reason and its sources.</figcaption>
+            <a href="/examples/river/report.html">river-health report</a>.
+            Every arrow carries its reason and its sources.</figcaption>
         </figure>
       </div>
     </section>
@@ -139,36 +139,37 @@
             <h2>See it on a real question.</h2>
             <div class="body">
               <p>
-                <strong>Is this river getting sick, and where would restoration
-                money do the most good?</strong> This causal loop diagram of an
-                Australian river was built entirely in Latris from public
-                sources: the national State of the Environment report and the
-                published literature on riverside vegetation.
+                <strong>How much weight does quitting smoking add?</strong>
+                This causal diagram rebuilds the running example of Hernán and
+                Robins's <em>Causal Inference: What If</em> on the real data:
+                1,566 smokers followed from 1971 to 1982. Compared directly,
+                the ones who quit gained 2.5 kg more. Adjusted for the nine
+                confounders the book names, the answer is 3.5 kg, the book's
+                own figure.
               </p>
               <p>
-                Click any arrow in the live model to see its reason, its
-                confidence, and the sources it rests on.
-                One arrow is openly challenged, and the caveat sits on the
-                record next to its evidence.
+                In the live model, choose what to adjust for and watch each
+                biasing path close. Click any arrow for its reason and its
+                source. An AI built this model and no person has reviewed it
+                yet, and the page says so.
               </p>
               <div class="cta example-cta">
-                <!-- TODO(river-link): temporary report link, expires about 15 Dec 2026 unless saved. Its citations are not checked against the sources. Replace with the saved, checked model. See issue #17. -->
-                <a class="btn btn-primary" href="https://app.latris.app/r/cBK2OuoKfwq1L6VWxk8tWfaa">Open the live model →</a>
-                <a class="btn btn-ghost" href="/examples/">How it was built</a>
+                <a class="btn btn-primary" href="/library/models/hernan-nhefs/explorer.html">Open the live model →</a>
+                <a class="btn btn-ghost" href="/library/models/hernan-nhefs/report.html">Read the report</a>
               </div>
-              <p class="shot-cap">Opens in the Latris app. No account needed to read it.</p>
+              <p class="shot-cap">Opens on this site. Nothing to sign in to.</p>
             </div>
           </div>
           <div class="reveal" style="transition-delay:.08s">
-            <div class="shot crop">
+            <div class="shot">
               <picture>
-                <source srcset="/assets/report-answer.webp" type="image/webp" />
-                <img src="/assets/report-answer.png" width="1200" height="1000" loading="lazy"
-                     alt="The opening of the river-health report: who it was prepared for, the background, the board's expected answer, and the model's answer to the question" />
+                <source srcset="/assets/nhefs-explorer.webp" type="image/webp" />
+                <img src="/assets/nhefs-explorer.png" width="1800" height="1500" loading="lazy"
+                     alt="The interactive model of quitting smoking and weight gain: a causal diagram of 20 factors, with a panel for choosing the cause, the effect and what to adjust for. Half the confounders are ticked and eight biasing paths are still open" />
               </picture>
             </div>
-            <p class="shot-cap">The report opens with the answer, then the
-              diagram, then the evidence behind each claim.</p>
+            <p class="shot-cap">Half the confounders adjusted for: eight
+              biasing paths, marked in red, are still open.</p>
           </div>
         </div>
       </div>

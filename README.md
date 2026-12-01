@@ -10,11 +10,12 @@ build step on deploy: what's committed is what's served.
 
 | Path | What it's for |
 |---|---|
-| `/` | Short landing page: hero, the live river example, three pillars, the seven model families, who it's for, key facts |
+| `/` | Short landing page: hero, the live example (the library's `hernan-nhefs` model), three pillars, the seven model families, who it's for, key facts |
 | `/how-it-works/` | The workflow, evidence on each claim, AI labelling, challenges, handover check, outputs (with the live explorer, `/examples/explorer/beach.html`, embedded in an iframe under "Made to be handed over"; narrow screens also get a button that opens it full page), history |
 | `/formalisms/` | "Which model?": every model type by the question it answers (one table), then the seven families (systems, causal inference, evaluation, risk and safety, decisions, arguments, equations) with each type in depth, every model type (a generated list), uncertainty and sensitivity, what's available, what's on the roadmap. All hand-written except the generated list: when a type ships, add its row to the question table, a block under its family and its row in "What's available", and update the "fifteen" / "seven families" counts here, on the home page and on `/methods/`. Keep this URL: the library's README and `llms.txt` link to it |
 | `/ai/` | The connector for Claude and ChatGPT; agents driving the CLI; what data Latris receives |
-| `/examples/` | The gallery of example models (rendered client-side from `/examples/gallery/gallery.json`), then the river-health model as a closer look: what to click, the fields Latris fits |
+| `/examples/` | The gallery of example models (rendered client-side from `/examples/gallery/gallery.json`), then a closer look at one library model (`hernan-nhefs`, quitting smoking and weight gain): what it says and what to click |
+| `/examples/river/report.html` | The river-health report the home page's hero figure comes from: a snapshot of the report page the app served for that model, saved on 1 Dec 2026 before its temporary link expired. Self-contained (no scripts, fonts inline); the only edit is the banner, which said the page would expire. `noindex`, not in the sitemap. Its citations are not checked against their sources and its findings not approved, unlike the crop on `/for-reviewers/`, which comes from the original report |
 | `/examples/gallery/` | Generated: latris-examples' `build-gallery.yml` rebuilds every example model and commits the report, explorer and story pages here, plus `gallery.json`. Don't edit by hand; change the model in latris-examples |
 | `/library/` | The model library (in the main nav): the textbook models latris ships (its replications), rendered client-side from `/library/models/library.json`, grouped and filterable by model type. Each card: source, how many of the original's results Latris reproduces, who has compared the expected values with the source, the checks table, the report and explorer, the `latris init --from` command and an "Open in the app" link (`app.latris.app/?library=<id>`). Before a latris release with the library, `library/models/` doesn't exist and the page says the library is being built |
 | `/library/models/` | Generated: latris-examples' `build-gallery.yml` runs `tools/build_library.py` and commits each library model's report and explorer here, plus `library.json`. Don't edit by hand; the models live in latris (`src/latris/replications/`) |
@@ -95,7 +96,12 @@ pairs, a `<link rel="canonical">`, and a line in `sitemap.xml`.
   two in step: `tools/build.py --llms ../latris/llms.txt` rewrites it (links
   made absolute, the website section added, em dashes rewritten).
 - `assets/og-image.png`: 1200×630 link-preview image.
-- `assets/report-*.{webp,png}`: crops of the river-health report.
+- `assets/report-findings.{webp,png}`: a crop of the river-health report
+  (`/for-reviewers/`).
+- `assets/nhefs-*.{webp,png}`: screenshots of the library's `hernan-nhefs`
+  explorer (home page) and report (`/examples/`), the live example both pages
+  link to under `/library/models/hernan-nhefs/`. Retake them if those pages
+  change much.
 - `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.png`,
   `latris-wordmark.svg`.
 
