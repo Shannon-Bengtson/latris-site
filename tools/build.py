@@ -82,6 +82,7 @@ NAV = [
     ("Science", "/methods/"),
     ("Use with AI", "/ai/"),
     ("Examples", "/examples/"),
+    ("Library", "/library/"),
     ("Open source", "/open-source/"),
     ("About", "/about/"),
 ]
