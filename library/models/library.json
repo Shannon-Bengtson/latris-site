@@ -1,0 +1,3959 @@
+{
+  "generated_by": "latris-examples tools/build_library.py",
+  "latris_version": "0.21.0",
+  "models": [
+    {
+      "id": "alarm-learning",
+      "title": "ALARM: learning the network's probabilities from data",
+      "model_type": "bn",
+      "question": "Can the ALARM network's probabilities be learned back from cases drawn from it?",
+      "summary": "The standard benchmark for learning Bayesian networks: ALARM, a 37-node network for monitoring patients in intensive care (Beinlich et al. 1989). With its published structure and states, Latris learns every probability table from 20,000 cases drawn from the network, and must recover the network's own probabilities to within sampling error.",
+      "citation": "Beinlich, I. A., Suermondt, H. J., Chavez, R. M. & Cooper, G. F. (1989). The ALARM monitoring system: a case study with two probabilistic inference techniques for belief networks. Proceedings of the Second European Conference on Artificial Intelligence in Medicine (AIME 89), 247-256. Network as distributed in the bnlearn repository (Scutari 2010).",
+      "doi": null,
+      "url": "https://www.bnlearn.com/bnrepository/discrete-medium.html#alarm",
+      "notes": [
+        "The 20,000 cases are drawn from the published network by forward sampling with numpy (seed 1989); the test suite draws them again and requires the shipped file to match, so the data can be traced to the network. The structure, states and tables are bnlearn's alarm.bif, which pgmpy also bundles.",
+        "The CC0 ALARM sample on Zenodo (record 14793281, 'generated for bnlearn') is not used: it disagrees with the network it comes with on one table. Its ARTCO2 given VENTALV = ZERO is 89% LOW, where the network says 98% HIGH, and the NORMAL column differs too, so it was not drawn from this network.",
+        "Learning uses maximum likelihood, so each learned probability is the sample's frequency. The published checks compare it with the network's probability, within four standard errors; the exact checks compare it with the frequency counted from the data. Rare parent combinations, with few cases, aren't checked.",
+        "The learned tables are data-derived and cite the learning run; none was given in the spec.",
+        "An AI compared the probabilities with the network file; no person has compared them with Beinlich et al. (1989)."
+      ],
+      "checked": {
+        "ai": 20
+      },
+      "reproduced": 20,
+      "checks": [
+        {
+          "claim": "P(HYPOVOLEMIA = TRUE), learned: the network's 0.2",
+          "expected": 0.2,
+          "actual": 0.2034,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(LVFAILURE = TRUE), learned: the network's 0.05",
+          "expected": 0.05,
+          "actual": 0.0477,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(ANAPHYLAXIS = TRUE), learned: the network's 0.01",
+          "expected": 0.01,
+          "actual": 0.0093,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(INSUFFANESTH = TRUE), learned: the network's 0.1",
+          "expected": 0.1,
+          "actual": 0.09985,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(PULMEMBOLUS = TRUE), learned: the network's 0.01",
+          "expected": 0.01,
+          "actual": 0.01025,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(INTUBATION = ESOPHAGEAL), learned: the network's 0.03",
+          "expected": 0.03,
+          "actual": 0.02665,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(INTUBATION = ONESIDED), learned: the network's 0.05",
+          "expected": 0.05,
+          "actual": 0.05045,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(KINKEDTUBE = TRUE), learned: the network's 0.04",
+          "expected": 0.04,
+          "actual": 0.03805,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(DISCONNECT = TRUE), learned: the network's 0.1",
+          "expected": 0.1,
+          "actual": 0.1012,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(MINVOLSET = HIGH), learned: the network's 0.05",
+          "expected": 0.05,
+          "actual": 0.0513,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(ERRCAUTER = TRUE), learned: the network's 0.1",
+          "expected": 0.1,
+          "actual": 0.10225,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(ERRLOWOUTPUT = TRUE), learned: the network's 0.05",
+          "expected": 0.05,
+          "actual": 0.05155,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(FIO2 = LOW), learned: the network's 0.05",
+          "expected": 0.05,
+          "actual": 0.04975,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 20,000 cases.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(ARTCO2 = HIGH | VENTALV = ZERO), learned: the network's 0.98",
+          "expected": 0.98,
+          "actual": 0.9802257855756094,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 13,907 cases. Conditioning on the only parent reads the learned table's row.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(LVEDVOLUME = HIGH | HYPOVOLEMIA = TRUE, LVFAILURE = FALSE), learned: the network's 0.9",
+          "expected": 0.9,
+          "actual": 0.9023136246786633,
+          "passed": true,
+          "basis": "published",
+          "where": "Beinlich et al. (1989), the ALARM network's probability table, as distributed in the bnlearn Bayesian network repository (alarm.bif). Tolerance: four standard errors of a frequency from 3,890 cases. Both parents observed: the learned table's row.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(HYPOVOLEMIA = TRUE) is the sample's frequency",
+          "expected": 0.2034,
+          "actual": 0.2034,
+          "passed": true,
+          "basis": "exact",
+          "where": "Maximum likelihood is the sample frequency: counted from the shipped data in the test suite, independently of pgmpy.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(INTUBATION = ESOPHAGEAL) is the sample's frequency",
+          "expected": 0.02665,
+          "actual": 0.02665,
+          "passed": true,
+          "basis": "exact",
+          "where": "Maximum likelihood is the sample frequency: counted from the shipped data in the test suite, independently of pgmpy.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(MINVOLSET = HIGH) is the sample's frequency",
+          "expected": 0.0513,
+          "actual": 0.0513,
+          "passed": true,
+          "basis": "exact",
+          "where": "Maximum likelihood is the sample frequency: counted from the shipped data in the test suite, independently of pgmpy.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(ARTCO2 = HIGH | VENTALV = ZERO) is the sample's frequency",
+          "expected": 0.9802257855756094,
+          "actual": 0.9802257855756094,
+          "passed": true,
+          "basis": "exact",
+          "where": "Maximum likelihood is the sample frequency: counted from the shipped data in the test suite, independently of pgmpy.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(LVEDVOLUME = HIGH | HYPOVOLEMIA = TRUE, LVFAILURE = FALSE) is the sample's frequency",
+          "expected": 0.9023136246786633,
+          "actual": 0.9023136246786633,
+          "passed": true,
+          "basis": "exact",
+          "where": "Maximum likelihood is the sample frequency: counted from the shipped data in the test suite, independently of pgmpy.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "alarm-learning/report.html",
+        "explorer": "alarm-learning/explorer.html"
+      }
+    },
+    {
+      "id": "asia",
+      "title": "The Asia chest-clinic network",
+      "model_type": "bn",
+      "question": "How likely is each disease for a patient with shortness of breath who has been to Asia?",
+      "summary": "Lauritzen and Spiegelhalter's eight-node diagnostic network, the standard first test of exact Bayesian network inference. The paper works the example through by hand and prints the probabilities at each stage; Latris must give every one of them from the paper's Table 1.",
+      "citation": "Lauritzen, S. L. & Spiegelhalter, D. J. (1988). Local computations with probabilities on graphical structures and their application to expert systems. Journal of the Royal Statistical Society, Series B, 50(2), 157-224.",
+      "doi": null,
+      "url": "http://www.jstor.org/stable/2345762",
+      "notes": [
+        "The probability tables are the paper's Table 1 (p. 165) and the links its Fig. 2 (p. 164).",
+        "The paper prints three decimals, from a hand calculation carried at four (its Table 3). Two printed values, P(bronchitis | visit to Asia, dyspnoea) = .812 and P(positive X-ray | ..., tuberculosis ruled out) = .147, are .811 and .146 when calculated exactly; the published checks allow one in the third decimal.",
+        "An AI compared each expected value with a copy of the paper; no person has yet."
+      ],
+      "checked": {
+        "ai": 25
+      },
+      "reproduced": 25,
+      "checks": [
+        {
+          "claim": "P(tuberculosis), no evidence",
+          "expected": 0.01,
+          "actual": 0.010400000000000003,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 5 (p. 168).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(lung cancer), no evidence",
+          "expected": 0.055,
+          "actual": 0.055,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 5 (p. 168).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(bronchitis), no evidence",
+          "expected": 0.45,
+          "actual": 0.44999999999999996,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 5 (p. 168).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(tuberculosis or cancer), no evidence",
+          "expected": 0.065,
+          "actual": 0.064828,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 5 (p. 168).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray), no evidence",
+          "expected": 0.11,
+          "actual": 0.11029004000000002,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 5 (p. 168).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(dyspnoea), no evidence",
+          "expected": 0.436,
+          "actual": 0.43597060000000004,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 5 (p. 168).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(tuberculosis | visit to Asia, dyspnoea)",
+          "expected": 0.088,
+          "actual": 0.08775096498292191,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 6 (p. 170).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(lung cancer | visit to Asia, dyspnoea)",
+          "expected": 0.1,
+          "actual": 0.09952514509455446,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 6 (p. 170).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(bronchitis | visit to Asia, dyspnoea)",
+          "expected": 0.812,
+          "actual": 0.8114020715892366,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 6 (p. 170).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(smoker | visit to Asia, dyspnoea)",
+          "expected": 0.626,
+          "actual": 0.6259198578212214,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 6 (p. 170).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(tuberculosis or cancer | visit to Asia, dyspnoea)",
+          "expected": 0.182,
+          "actual": 0.1822998528227486,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 6 (p. 170).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | visit to Asia, dyspnoea)",
+          "expected": 0.22,
+          "actual": 0.21953886312515622,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 6 (p. 170).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(lung cancer | visit to Asia, dyspnoea, tuberculosis ruled out)",
+          "expected": 0.104,
+          "actual": 0.10364372469635628,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 7 (p. 172).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(tuberculosis or cancer | visit to Asia, dyspnoea, tuberculosis ruled out)",
+          "expected": 0.104,
+          "actual": 0.10364372469635628,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 7 (p. 172).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(bronchitis | visit to Asia, dyspnoea, tuberculosis ruled out)",
+          "expected": 0.84,
+          "actual": 0.8401388085598612,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 7 (p. 172).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(smoker | visit to Asia, dyspnoea, tuberculosis ruled out)",
+          "expected": 0.636,
+          "actual": 0.6362058993637941,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 7 (p. 172).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | visit to Asia, dyspnoea, tuberculosis ruled out)",
+          "expected": 0.147,
+          "actual": 0.14638866396761135,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 7 (p. 172).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(tuberculosis | visit to Asia, dyspnoea, negative X-ray, non-smoker)",
+          "expected": 0.003,
+          "actual": 0.0027349772825949466,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 8 (p. 175).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(lung cancer | visit to Asia, dyspnoea, negative X-ray, non-smoker)",
+          "expected": 0.0005,
+          "actual": 0.0005469954565189893,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 8 (p. 175).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(bronchitis | visit to Asia, dyspnoea, negative X-ray, non-smoker)",
+          "expected": 0.773,
+          "actual": 0.7728300879169244,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 8 (p. 175).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(tuberculosis or cancer | visit to Asia, dyspnoea, negative X-ray, non-smoker)",
+          "expected": 0.003,
+          "actual": 0.003254622966287986,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), Fig. 8 (p. 175).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(bronchitis | visit to Asia, dyspnoea, negative X-ray)",
+          "expected": 0.863,
+          "actual": 0.8627607730473658,
+          "passed": true,
+          "basis": "published",
+          "where": "Lauritzen & Spiegelhalter (1988), the text of §5.6 (p. 175).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(tuberculosis | visit to Asia, dyspnoea), to full precision",
+          "expected": 0.0877509649829219,
+          "actual": 0.08775096498292191,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact enumeration of all 256 joint states of the paper's Table 1 (p. 165).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(lung cancer | visit to Asia, dyspnoea), to full precision",
+          "expected": 0.0995251450945544,
+          "actual": 0.09952514509455446,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact enumeration of all 256 joint states of the paper's Table 1 (p. 165).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(bronchitis | visit to Asia, dyspnoea), to full precision",
+          "expected": 0.8114020715892366,
+          "actual": 0.8114020715892366,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact enumeration of all 256 joint states of the paper's Table 1 (p. 165).",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "asia/report.html",
+        "explorer": "asia/explorer.html"
+      }
+    },
+    {
+      "id": "bass-diffusion",
+      "title": "Bass diffusion of a new product",
+      "model_type": "sd",
+      "question": "When do sales of a new consumer durable peak, and how high?",
+      "summary": "The Bass (1969) diffusion model as a stock-and-flow simulation, with the parameters Bass estimated for clothes dryers. Latris must reproduce the peak his Table 2 predicts for them, and follow the model's exact solution along the whole adoption curve.",
+      "citation": "Bass, F. M. (1969). A new product growth for model consumer durables. Management Science, 15(5), 215-227.",
+      "doi": null,
+      "url": "http://www.jstor.org/stable/2628128",
+      "notes": [
+        "Table 1 (p. 218) gives clothes dryers m = 15,092 thousand, p = .017206, q = .35688.",
+        "Table 2 prints one decimal. For some other products in it the printed peak differs from the formula by one in the last digit (Bass calculated by hand); clothes dryers were chosen because both values round cleanly.",
+        "The model is continuous in time; Bass fitted a yearly, discrete version to the sales data, which is not replicated here.",
+        "An AI compared each expected value and formula with a copy of the paper; no person has yet."
+      ],
+      "checked": {
+        "ai": 7
+      },
+      "reproduced": 7,
+      "checks": [
+        {
+          "claim": "Predicted time of peak sales (years)",
+          "expected": 8.1,
+          "actual": 8.105254975124378,
+          "passed": true,
+          "basis": "published",
+          "where": "Bass (1969), Table 2 (p. 219), clothes dryers: T* = 8.1.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Predicted sales a year at the peak (units)",
+          "expected": 1500000.0,
+          "actual": 1479470.0609452736,
+          "passed": true,
+          "basis": "published",
+          "where": "Bass (1969), Table 2 (p. 219), clothes dryers: S(T*) = 1.5 million.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Cumulative buyers after 5 years",
+          "expected": 3043088.595178719,
+          "actual": 3043090.0,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Bass (1969), p. 218: F(T) = (1 − e^(−(p+q)T)) / ((q/p) e^(−(p+q)T) + 1), cumulative sales = m F(T); p, q and m from Table 1 (clothes dryers).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Cumulative buyers after 10 years",
+          "expected": 9873391.37136474,
+          "actual": 9873382.0,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Bass (1969), p. 218: F(T) = (1 − e^(−(p+q)T)) / ((q/p) e^(−(p+q)T) + 1), cumulative sales = m F(T); p, q and m from Table 1 (clothes dryers).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Cumulative buyers after 20 years",
+          "expected": 14909306.13674248,
+          "actual": 14909340.0,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Bass (1969), p. 218: F(T) = (1 − e^(−(p+q)T)) / ((q/p) e^(−(p+q)T) + 1), cumulative sales = m F(T); p, q and m from Table 1 (clothes dryers).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Time of peak sales, by the formula (years)",
+          "expected": 8.105466204618331,
+          "actual": 8.105254975124378,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Bass (1969), p. 218: T* = (1/(p+q)) ln(q/p).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sales a year at the peak, by the formula (units)",
+          "expected": 1479474.572542894,
+          "actual": 1479470.0609452736,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Bass (1969), p. 218: S(T*) = m (p+q)² / 4q.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "bass-diffusion/report.html",
+        "explorer": "bass-diffusion/explorer.html"
+      }
+    },
+    {
+      "id": "bernal-its",
+      "title": "Bernal et al.: the Sicilian smoking ban (interrupted time series)",
+      "model_type": "theory_of_change",
+      "question": "Did admissions for acute coronary events fall after Sicily's smoking ban?",
+      "summary": "The worked example of the standard tutorial on interrupted time series: monthly admissions for acute coronary events in Sicily before and after the 2005 smoking ban. Latris must reproduce the tutorial's rate ratios from its data: a Poisson level-change model with a population offset, the same allowing for over-dispersion, and adjusted for seasonality.",
+      "citation": "Bernal, J. L., Cummins, S. & Gasparrini, A. (2017). Interrupted time series regression for the evaluation of public health interventions: a tutorial. International Journal of Epidemiology, 46(1), 348-355. Data: Barone-Adesi et al. (2011).",
+      "doi": "10.1093/ije/dyw098",
+      "url": null,
+      "notes": [
+        "The data are the tutorial's (Supplementary Appendix 1; the article is CC BY 4.0): 59 months, 2002-2006, ACE admissions aged 0-69, the smoking ban from month 37 (January 2005), and the age-standardised population.",
+        "The tutorial's figures come from its R and Stata code (Supplementary Appendices 2 and 3), which use 2 Fourier pairs over 12 months for seasonality and a Pearson-scaled quasi-Poisson model; fitted as Latris fits them, all three published results reproduce to the printed three decimals except one interval end, 0.0007 off.",
+        "On the plain Poisson model Latris cautions that the counts are over-dispersed (Pearson dispersion 3.6), which is the tutorial's own reason for the quasi-Poisson model.",
+        "Not checked: the tutorial's figures, the seasonal model's de-seasonalised trend, and its discussion of autocorrelation, which it handles by the seasonal terms.",
+        "An AI compared the numbers with the tutorial; no person has yet."
+      ],
+      "checked": {
+        "ai": 13
+      },
+      "reproduced": 13,
+      "checks": [
+        {
+          "claim": "Poisson, level change: rate ratio 0.894",
+          "expected": 0.894,
+          "actual": 0.8943765080144376,
+          "passed": true,
+          "basis": "published",
+          "where": "Bernal, Cummins & Gasparrini (2017), Step 4, p. 352: a Poisson model with a level change, the standardised population as offset: RR 0.894 (95% CI 0.864-0.925).",
+          "checked": "ai"
+        },
+        {
+          "claim": "its 95% interval from 0.864",
+          "expected": 0.864,
+          "actual": 0.864686394732311,
+          "passed": true,
+          "basis": "published",
+          "where": "Bernal, Cummins & Gasparrini (2017), Step 4, p. 352: a Poisson model with a level change, the standardised population as offset: RR 0.894 (95% CI 0.864-0.925). Latris gives 0.8647, a Wald interval; the tutorial's R code takes it from the same fit, so the 0.0007 is how the interval is formed or rounded.",
+          "checked": "ai"
+        },
+        {
+          "claim": "to 0.925",
+          "expected": 0.925,
+          "actual": 0.925086069309249,
+          "passed": true,
+          "basis": "published",
+          "where": "Bernal, Cummins & Gasparrini (2017), Step 4, p. 352: a Poisson model with a level change, the standardised population as offset: RR 0.894 (95% CI 0.864-0.925).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Quasi-Poisson, the same model: interval from 0.839",
+          "expected": 0.839,
+          "actual": 0.8391890115072776,
+          "passed": true,
+          "basis": "published",
+          "where": "Bernal et al. (2017), Over-dispersion, p. 353: allowing for over-dispersion widens the interval to 0.839-0.953, P = 0.001.",
+          "checked": "ai"
+        },
+        {
+          "claim": "to 0.953",
+          "expected": 0.953,
+          "actual": 0.9531932939056303,
+          "passed": true,
+          "basis": "published",
+          "where": "Bernal et al. (2017), Over-dispersion, p. 353: allowing for over-dispersion widens the interval to 0.839-0.953, P = 0.001.",
+          "checked": "ai"
+        },
+        {
+          "claim": "with P = 0.001",
+          "expected": 0.001,
+          "actual": 0.0005922251258004801,
+          "passed": true,
+          "basis": "published",
+          "where": "Bernal et al. (2017), Over-dispersion, p. 353: allowing for over-dispersion widens the interval to 0.839-0.953, P = 0.001.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Adjusted for seasonality: rate ratio 0.885",
+          "expected": 0.885,
+          "actual": 0.8850715472438397,
+          "passed": true,
+          "basis": "published",
+          "where": "Bernal et al. (2017), Seasonality, p. 353: adjusted for seasonality with a Fourier term, RR 0.885 (95% CI 0.839-0.933).",
+          "checked": "ai"
+        },
+        {
+          "claim": "its 95% interval from 0.839",
+          "expected": 0.839,
+          "actual": 0.8394009696257441,
+          "passed": true,
+          "basis": "published",
+          "where": "Bernal et al. (2017), Seasonality, p. 353: adjusted for seasonality with a Fourier term, RR 0.885 (95% CI 0.839-0.933).",
+          "checked": "ai"
+        },
+        {
+          "claim": "to 0.933",
+          "expected": 0.933,
+          "actual": 0.9332269941144696,
+          "passed": true,
+          "basis": "published",
+          "where": "Bernal et al. (2017), Seasonality, p. 353: adjusted for seasonality with a Fourier term, RR 0.885 (95% CI 0.839-0.933).",
+          "checked": "ai"
+        },
+        {
+          "claim": "59 months of data",
+          "expected": 59.0,
+          "actual": 59.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Bernal et al. (2017), Step 1, p. 350: the example dataset has 59 months of routine hospital admissions data.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Poisson rate ratio, to full precision",
+          "expected": 0.8943765080144374,
+          "actual": 0.8943765080144376,
+          "passed": true,
+          "basis": "exact",
+          "where": "A Poisson log-linear model fitted by iteratively reweighted least squares from the shipped data, in the test suite, independently of statsmodels.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Pearson dispersion of the Poisson fit (counts vary 3.6 times as much as Poisson allows)",
+          "expected": 3.5591867637604047,
+          "actual": 3.5591867637604078,
+          "passed": true,
+          "basis": "exact",
+          "where": "A Poisson log-linear model fitted by iteratively reweighted least squares from the shipped data, in the test suite, independently of statsmodels. Pearson chi-squared over its 56 degrees of freedom.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Seasonally adjusted rate ratio, to full precision",
+          "expected": 0.8850715472438391,
+          "actual": 0.8850715472438397,
+          "passed": true,
+          "basis": "exact",
+          "where": "A Poisson log-linear model fitted by iteratively reweighted least squares from the shipped data, in the test suite, independently of statsmodels. With sine and cosine of 2 pi j k / 12, j = 1, 2.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "bernal-its/report.html",
+        "explorer": "bernal-its/explorer.html"
+      }
+    },
+    {
+      "id": "briggs-thr",
+      "title": "Briggs et al.: total hip replacement, with a Weibull revision hazard",
+      "model_type": "markov",
+      "question": "Is the NP1 hip prosthesis worth its extra cost over the standard one for a woman of 60?",
+      "summary": "The time-varying Markov model of Briggs, Claxton and Sculpher's Decision Modelling for Health Economic Evaluation (section 3.5): total hip replacement, where the risk of revising a primary replacement rises with time since the operation (a Weibull hazard) and other-cause mortality rises with age. Latris must reproduce the book's costs, QALYs and ICER for the standard prosthesis and the new NP1.",
+      "citation": "Briggs, A., Claxton, K. & Sculpher, M. (2006). Decision Modelling for Health Economic Evaluation, section 3.5. Oxford University Press; reproduced exactly in heemod's vignette 'Reproducing Exact Results from DMHEE' (Filipović-Pierucci, Zarca & Durand-Zaleski, CRAN, 2025).",
+      "doi": null,
+      "url": "https://cran.r-project.org/web/packages/heemod/vignettes/i_reproduction.html",
+      "notes": [
+        "Inputs are the book's as heemod writes them out: a cohort of women aged 60; operative mortality 2% at the primary and at a revision; re-revision 4% a year; the primary's revision hazard Weibull, lambda = exp(-5.490935 - 0.0367022 x 60), gamma = exp(0.3740968), NP1's hazard the standard one times the hazard ratio exp(-1.344474) (proportional hazards); other-cause mortality by ten-year age band (0.0067 from 60, 0.0193 from 65, 0.0535 from 75, 0.1548 from 85); utilities 0.85, 0.30 and 0.75; costs £394 (standard), £579 (NP1) and £5,294 a revision.",
+        "The revision hazard runs on time since the start (the cohort's primary operation is in cycle 0, so it is time since the operation); mortality is a value for each age band's cycles. Revising a revision moves to the revision state, where a revision's own operative risk applies.",
+        "Not checked here: the book's probabilistic analysis of the same model (chapter 4), and heemod's other THR vignette, which changes the mortality table and so the results.",
+        "An AI compared the inputs and results with heemod's vignette; no person has compared them with the book."
+      ],
+      "checked": {
+        "ai": 8
+      },
+      "reproduced": 8,
+      "checks": [
+        {
+          "claim": "Standard prosthesis: £512.4327",
+          "expected": 512.4327,
+          "actual": 512.4326665243475,
+          "passed": true,
+          "basis": "published",
+          "where": "heemod's vignette 'Reproducing Exact Results from DMHEE' (Filipović-Pierucci et al. 2025, CRAN), THR model: summary(res_mod), cost, standard. It reproduces Briggs et al. (2006), section 3.5, exactly, with the book's own mortality table.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Standard prosthesis: 14.65283 QALYs",
+          "expected": 14.65283,
+          "actual": 14.652830106478271,
+          "passed": true,
+          "basis": "published",
+          "where": "heemod's vignette 'Reproducing Exact Results from DMHEE' (Filipović-Pierucci et al. 2025, CRAN), THR model: summary(res_mod), utility, standard. It reproduces Briggs et al. (2006), section 3.5, exactly, with the book's own mortality table.",
+          "checked": "ai"
+        },
+        {
+          "claim": "NP1: £610.3112",
+          "expected": 610.3112,
+          "actual": 610.3112455143213,
+          "passed": true,
+          "basis": "published",
+          "where": "heemod's vignette 'Reproducing Exact Results from DMHEE' (Filipović-Pierucci et al. 2025, CRAN), THR model: summary(res_mod), cost, np1. It reproduces Briggs et al. (2006), section 3.5, exactly, with the book's own mortality table.",
+          "checked": "ai"
+        },
+        {
+          "claim": "NP1: 14.69734 QALYs",
+          "expected": 14.69734,
+          "actual": 14.697341060681115,
+          "passed": true,
+          "basis": "published",
+          "where": "heemod's vignette 'Reproducing Exact Results from DMHEE' (Filipović-Pierucci et al. 2025, CRAN), THR model: summary(res_mod), utility, np1. It reproduces Briggs et al. (2006), section 3.5, exactly, with the book's own mortality table.",
+          "checked": "ai"
+        },
+        {
+          "claim": "ICER of NP1: £2,198.977 per QALY",
+          "expected": 2198.977,
+          "actual": 2198.977324636204,
+          "passed": true,
+          "basis": "published",
+          "where": "heemod's vignette 'Reproducing Exact Results from DMHEE' (Filipović-Pierucci et al. 2025, CRAN), THR model: summary(res_mod), ICER. It reproduces Briggs et al. (2006), section 3.5, exactly, with the book's own mortality table.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Standard prosthesis: cost, to full precision",
+          "expected": 512.4326665243476,
+          "actual": 512.4326665243475,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact cohort calculation from the spec in the test suite: the Weibull probability 1 - exp(lambda((t - 1)^gamma - t^gamma)) each cycle, mortality by age band, the cohort counted at the start of each cycle, costs discounted at 6% and QALYs at 1.5% from cycle 0.",
+          "checked": "ai"
+        },
+        {
+          "claim": "NP1: QALYs, to full precision",
+          "expected": 14.697341060681111,
+          "actual": 14.697341060681115,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact cohort calculation from the spec in the test suite: the Weibull probability 1 - exp(lambda((t - 1)^gamma - t^gamma)) each cycle, mortality by age band, the cohort counted at the start of each cycle, costs discounted at 6% and QALYs at 1.5% from cycle 0.",
+          "checked": "ai"
+        },
+        {
+          "claim": "ICER, to full precision",
+          "expected": 2198.977324636658,
+          "actual": 2198.977324636204,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact cohort calculation from the spec in the test suite: the Weibull probability 1 - exp(lambda((t - 1)^gamma - t^gamma)) each cycle, mortality by age band, the cohort counted at the start of each cycle, costs discounted at 6% and QALYs at 1.5% from cycle 0.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "briggs-thr/report.html",
+        "explorer": "briggs-thr/explorer.html"
+      }
+    },
+    {
+      "id": "chancellor-hiv",
+      "title": "Chancellor's HIV model (zidovudine and lamivudine)",
+      "model_type": "markov",
+      "question": "Is adding lamivudine to zidovudine cost-effective for people with HIV?",
+      "summary": "The four-state HIV model of Chancellor et al. (1997), the teaching example of Briggs, Claxton and Sculpher. Latris must reproduce Briggs's cohort, cycle by cycle, and his totals: the discounted costs and life years of monotherapy and of combination therapy given for two years, and the ICER.",
+      "citation": "Chancellor, J. V., Hill, A. M., Sabin, C. A., Simpson, K. N. & Youle, M. (1997). Modelling the cost effectiveness of lamivudine/zidovudine combination therapy in HIV infection. PharmacoEconomics, 12(1), 54-66; as Briggs, A., Claxton, K. & Sculpher, M. (2006), Decision Modelling for Health Economic Evaluation, Exercise 2.5, uses it, reproduced in Sims (2021), the rdecision vignette.",
+      "doi": null,
+      "url": "https://cran.r-project.org/web/packages/rdecision/vignettes/SM01-HIV.html",
+      "notes": [
+        "Inputs are Briggs et al.'s Exercise 2.5 as Sims (2021) reproduces it: transition probabilities from the observed counts (1251, 350, 116 and 17 transitions from CD4 200-500, and so on), relative risk 0.509, zidovudine £2,278 and lamivudine £2,087 a year, direct medical and community costs per state, costs discounted at 6%.",
+        "As in Briggs, combination therapy is given for two years: its relative risk and lamivudine's cost apply in cycles 1-2 only (to_cycle 2), monotherapy's values after. The cohort is counted at the end of each cycle (count_at end), Briggs's convention.",
+        "Sims's reproduction of the combination arm (£50,607, 8.94 life years, ICER £6,264) is a few pounds from Briggs's: Latris gives £50,603 and 8.937 life years, and an ICER of £6,277, which matches Briggs's £6,276. The life years are checked against Sims, the ICER against Briggs; Sims's combination cost isn't checked. heemod's exact reproduction of the book (its 'Reproducing Exact Results from DMHEE' vignette) uses lamivudine at £2,086.50 and gets £50,601.65 and £6,275.96; the £2,087 here accounts for the £1 difference.",
+        "An AI compared the inputs, the cohort and the totals with the rdecision vignette; no person has compared them with Briggs et al. or Chancellor et al. directly."
+      ],
+      "checked": {
+        "ai": 29
+      },
+      "reproduced": 29,
+      "checks": [
+        {
+          "claim": "Monotherapy, after year 1: share in CD4 200-500 (721 per 1,000)",
+          "expected": 0.721,
+          "actual": 0.7214532871972319,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 1: share in CD4 under 200 (202 per 1,000)",
+          "expected": 0.202,
+          "actual": 0.20184544405997693,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 1: share in AIDS (67 per 1,000)",
+          "expected": 0.067,
+          "actual": 0.06689734717416378,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 1: share in Dead (10 per 1,000)",
+          "expected": 0.01,
+          "actual": 0.00980392156862745,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 2: share in CD4 200-500 (520 per 1,000)",
+          "expected": 0.52,
+          "actual": 0.5204948456076915,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 2: share in CD4 under 200 (263 per 1,000)",
+          "expected": 0.263,
+          "actual": 0.2629106279685176,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 2: share in AIDS (181 per 1,000)",
+          "expected": 0.181,
+          "actual": 0.18059601666774916,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 2: share in Dead (36 per 1,000)",
+          "expected": 0.036,
+          "actual": 0.035998509756041755,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 5: share in CD4 200-500 (195 per 1,000)",
+          "expected": 0.195,
+          "actual": 0.19545243383190455,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 5: share in CD4 under 200 (186 per 1,000)",
+          "expected": 0.186,
+          "actual": 0.18578457370688167,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 5: share in AIDS (364 per 1,000)",
+          "expected": 0.364,
+          "actual": 0.3635483149209096,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 5: share in Dead (255 per 1,000)",
+          "expected": 0.255,
+          "actual": 0.2552146775403042,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 10: share in CD4 200-500 (38 per 1,000)",
+          "expected": 0.038,
+          "actual": 0.038201653890815035,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 10: share in CD4 under 200 (49 per 1,000)",
+          "expected": 0.049,
+          "actual": 0.04862021266264998,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 10: share in AIDS (234 per 1,000)",
+          "expected": 0.234,
+          "actual": 0.23401642660098385,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 10: share in Dead (679 per 1,000)",
+          "expected": 0.679,
+          "actual": 0.6791617068455512,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 20: share in CD4 200-500 (1 per 1,000)",
+          "expected": 0.001,
+          "actual": 0.0014593663599936238,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 20: share in CD4 under 200 (2 per 1,000)",
+          "expected": 0.002,
+          "actual": 0.0020707675230729108,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 20: share in AIDS (28 per 1,000)",
+          "expected": 0.028,
+          "actual": 0.028233422364638775,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy, after year 20: share in Dead (968 per 1,000)",
+          "expected": 0.968,
+          "actual": 0.968236443752295,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Table 2.3, as printed in Sims (2021): the monotherapy cohort of 1,000, rounded to whole people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy: 7.991 life years",
+          "expected": 7.991,
+          "actual": 7.991206645840884,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Exercise 2.5, as Sims (2021) reports it: life years summed from the share alive at the end of each year, costs discounted at 6%.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy: £44,663",
+          "expected": 44663.0,
+          "actual": 44663.453563696676,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Exercise 2.5, as Sims (2021) reports it: life years summed from the share alive at the end of each year, costs discounted at 6%.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Combination therapy for two years: 8.94 life years",
+          "expected": 8.94,
+          "actual": 8.93738889164347,
+          "passed": true,
+          "basis": "published",
+          "where": "Sims (2021), the rdecision vignette's comparison of treatments, reproducing Briggs et al. (2006).",
+          "checked": "ai"
+        },
+        {
+          "claim": "ICER: £6,276 per life year gained",
+          "expected": 6276.0,
+          "actual": 6276.915261700084,
+          "passed": true,
+          "basis": "published",
+          "where": "Briggs et al. (2006), Exercise 2.5, as Sims (2021) cites it: £6,276 per life year (Sims's own reproduction gets £6,264).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy: discounted cost (£), to full precision",
+          "expected": 44663.45356369667,
+          "actual": 44663.453563696676,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact cohort calculation from the model's inputs: 20 annual cycles, the cohort counted at the end of each (cycles 1-20), costs discounted at 6% from there, life years undiscounted, combination therapy's effect and lamivudine's cost in the first two cycles only; the test suite repeats it.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Monotherapy: life years, to full precision",
+          "expected": 7.991206645840884,
+          "actual": 7.991206645840884,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact cohort calculation from the model's inputs: 20 annual cycles, the cohort counted at the end of each (cycles 1-20), costs discounted at 6% from there, life years undiscounted, combination therapy's effect and lamivudine's cost in the first two cycles only; the test suite repeats it.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Combination therapy: discounted cost (£), to full precision",
+          "expected": 50602.5593427246,
+          "actual": 50602.55934272459,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact cohort calculation from the model's inputs: 20 annual cycles, the cohort counted at the end of each (cycles 1-20), costs discounted at 6% from there, life years undiscounted, combination therapy's effect and lamivudine's cost in the first two cycles only; the test suite repeats it.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Combination therapy: life years, to full precision",
+          "expected": 8.937388891643472,
+          "actual": 8.93738889164347,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact cohort calculation from the model's inputs: 20 annual cycles, the cohort counted at the end of each (cycles 1-20), costs discounted at 6% from there, life years undiscounted, combination therapy's effect and lamivudine's cost in the first two cycles only; the test suite repeats it.",
+          "checked": "ai"
+        },
+        {
+          "claim": "ICER, to full precision",
+          "expected": 6276.915261700087,
+          "actual": 6276.915261700084,
+          "passed": true,
+          "basis": "exact",
+          "where": "Exact cohort calculation from the model's inputs: 20 annual cycles, the cohort counted at the end of each (cycles 1-20), costs discounted at 6% from there, life years undiscounted, combination therapy's effect and lamivudine's cost in the first two cycles only; the test suite repeats it.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "chancellor-hiv/report.html",
+        "explorer": "chancellor-hiv/explorer.html"
+      }
+    },
+    {
+      "id": "dagitty-examples",
+      "title": "DAGitty's published example diagrams",
+      "model_type": "dag",
+      "question": "Which sets of variables are enough to adjust for, in three causal diagrams from published studies?",
+      "summary": "Three diagrams from DAGitty's example library, each from a published study. Latris must find every minimal sufficient adjustment set. In two of them every such set has four or more variables, and in one the minimal sets differ in size (six and eight): a search that stops at small sets, or at the first size that works, finds none or too few.",
+      "citation": "Textor, J., van der Zander, B., Gilthorpe, M. S., Liśkiewicz, M. & Ellison, G. T. H. (2016). Robust causal inference using directed acyclic graphs: the R package 'dagitty'. International Journal of Epidemiology, 45(6), 1887-1894; the example DAGs as distributed with DAGitty and bundled in pgmpy 1.x.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The diagrams, with their exposures and outcomes, are DAGitty's examples as pgmpy 1.x bundles them (Shrier_2008, Schipf_2010 and Polzer_2012); the studies' own papers weren't consulted. The expected sets are computed, not published.",
+        "Before the fix for issue #84 the search stopped at three variables and at the first size that worked, so it found no set at all for Schipf 2010 and Polzer 2012.",
+        "An AI read the diagrams and ran the exhaustive search; no person has checked them."
+      ],
+      "checked": {
+        "ai": 3
+      },
+      "reproduced": 3,
+      "checks": [
+        {
+          "claim": "Shrier & Platt: warm-up exercises and injury: every minimal sufficient adjustment set",
+          "expected": [
+            [
+              "Coach",
+              "FitnessLevel"
+            ],
+            [
+              "Coach",
+              "PreGameProprioception"
+            ],
+            [
+              "ConnectiveTissueDisorder",
+              "NeuromuscularFatigue"
+            ],
+            [
+              "FitnessLevel",
+              "Genetics"
+            ],
+            [
+              "FitnessLevel",
+              "TeamMotivation"
+            ],
+            [
+              "NeuromuscularFatigue",
+              "TissueWeakness"
+            ],
+            [
+              "PreGameProprioception",
+              "TeamMotivation"
+            ]
+          ],
+          "actual": [
+            [
+              "Coach",
+              "FitnessLevel"
+            ],
+            [
+              "Coach",
+              "PreGameProprioception"
+            ],
+            [
+              "ConnectiveTissueDisorder",
+              "NeuromuscularFatigue"
+            ],
+            [
+              "FitnessLevel",
+              "Genetics"
+            ],
+            [
+              "FitnessLevel",
+              "TeamMotivation"
+            ],
+            [
+              "NeuromuscularFatigue",
+              "TissueWeakness"
+            ],
+            [
+              "PreGameProprioception",
+              "TeamMotivation"
+            ]
+          ],
+          "passed": true,
+          "basis": "exact",
+          "where": "Every subset of the variables that don't descend from WarmUpExercises tested against the back-door criterion (Pearl 2009, def. 3.3.1), keeping those with no valid proper subset; the test suite repeats the search with networkx.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Schipf et al.: TT and type 2 diabetes: every minimal sufficient adjustment set",
+          "expected": [
+            [
+              "A",
+              "S",
+              "U",
+              "WC"
+            ],
+            [
+              "PA",
+              "S",
+              "U",
+              "WC"
+            ]
+          ],
+          "actual": [
+            [
+              "A",
+              "S",
+              "U",
+              "WC"
+            ],
+            [
+              "PA",
+              "S",
+              "U",
+              "WC"
+            ]
+          ],
+          "passed": true,
+          "basis": "exact",
+          "where": "Every subset of the variables that don't descend from TT tested against the back-door criterion (Pearl 2009, def. 3.3.1), keeping those with no valid proper subset; the test suite repeats the search with networkx.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Polzer et al.: tooth loss and mortality: every minimal sufficient adjustment set",
+          "expected": [
+            [
+              "Age",
+              "Alcohol",
+              "Diabetes",
+              "Obesity",
+              "Psychosocial",
+              "Sex",
+              "Smoking",
+              "Sport"
+            ],
+            [
+              "Age",
+              "Alcohol",
+              "Periodontitis",
+              "Psychosocial",
+              "Sex",
+              "Smoking"
+            ]
+          ],
+          "actual": [
+            [
+              "Age",
+              "Alcohol",
+              "Diabetes",
+              "Obesity",
+              "Psychosocial",
+              "Sex",
+              "Smoking",
+              "Sport"
+            ],
+            [
+              "Age",
+              "Alcohol",
+              "Periodontitis",
+              "Psychosocial",
+              "Sex",
+              "Smoking"
+            ]
+          ],
+          "passed": true,
+          "basis": "exact",
+          "where": "Every subset of the variables that don't descend from ToothLoss tested against the back-door criterion (Pearl 2009, def. 3.3.1), keeping those with no valid proper subset; the test suite repeats the search with networkx.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "dagitty-examples/report.html",
+        "explorer": "dagitty-examples/explorer.html"
+      }
+    },
+    {
+      "id": "dung-grounded",
+      "title": "Dung's grounded semantics: reinstatement",
+      "model_type": "argument_map",
+      "question": "When does an attacked argument stand again?",
+      "summary": "Dung's grounded extension on a chain of attacks: an unattacked argument stands, defeats what it attacks, and reinstates what that attacked. Latris's argument maps use grounded labelling, so each argument must come out in or out as Dung's semantics says.",
+      "citation": "Dung, P. M. (1995). On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games. Artificial Intelligence, 77(2), 321-357.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "Every argument here is given (no reasons are offered for it), so Latris's labelling, which extends Dung's to support, reduces to his grounded semantics.",
+        "NOT YET CHECKED AGAINST THE SOURCE: the definitions are Dung's as commonly stated; compare with the paper."
+      ],
+      "checked": {
+        "no": 5
+      },
+      "reproduced": 5,
+      "checks": [
+        {
+          "claim": "A is out",
+          "expected": "out",
+          "actual": "out",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        },
+        {
+          "claim": "B is in",
+          "expected": "in",
+          "actual": "in",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        },
+        {
+          "claim": "C is out",
+          "expected": "out",
+          "actual": "out",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        },
+        {
+          "claim": "D is in",
+          "expected": "in",
+          "actual": "in",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        },
+        {
+          "claim": "The conclusion, A, is defeated",
+          "expected": "out",
+          "actual": "out",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        }
+      ],
+      "artifacts": {
+        "report": "dung-grounded/report.html",
+        "explorer": "dung-grounded/explorer.html"
+      }
+    },
+    {
+      "id": "dung-nixon-diamond",
+      "title": "Dung's Nixon diamond and an odd cycle",
+      "model_type": "argument_map",
+      "question": "What does sceptical reasoning conclude when arguments attack each other?",
+      "summary": "Dung's Nixon diamond (Quaker, so a pacifist; Republican, so not) and an odd cycle of three attacks. The grounded semantics takes the sceptical view: every argument in either cycle, and a conclusion resting on one of them, stays undecided.",
+      "citation": "Dung, P. M. (1995). On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games. Artificial Intelligence, 77(2), 321-357.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "NOT YET CHECKED AGAINST THE SOURCE: the Nixon diamond is Dung's motivating example as commonly told; compare with the paper."
+      ],
+      "checked": {
+        "no": 6
+      },
+      "reproduced": 6,
+      "checks": [
+        {
+          "claim": "Nixon is a pacifist: undecided",
+          "expected": "undecided",
+          "actual": "undecided",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        },
+        {
+          "claim": "Nixon is not a pacifist: undecided",
+          "expected": "undecided",
+          "actual": "undecided",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        },
+        {
+          "claim": "Odd A: undecided",
+          "expected": "undecided",
+          "actual": "undecided",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        },
+        {
+          "claim": "Odd B: undecided",
+          "expected": "undecided",
+          "actual": "undecided",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        },
+        {
+          "claim": "Odd C: undecided",
+          "expected": "undecided",
+          "actual": "undecided",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        },
+        {
+          "claim": "The conclusion, 'Nixon will refuse the draft': undecided",
+          "expected": "undecided",
+          "actual": "undecided",
+          "passed": true,
+          "basis": "exact",
+          "where": "The grounded extension (Dung 1995): the least fixed point of the characteristic function, computed from the attacks alone.",
+          "checked": "no"
+        }
+      ],
+      "artifacts": {
+        "report": "dung-nixon-diamond/report.html",
+        "explorer": "dung-nixon-diamond/explorer.html"
+      }
+    },
+    {
+      "id": "flexsurv-bc",
+      "title": "Breast cancer recurrence: a Weibull survival model fitted with censoring, extrapolated in a Markov model",
+      "model_type": "markov",
+      "question": "How long do women with node-positive breast cancer stay free of recurrence, by prognostic group?",
+      "summary": "The worked example of flexsurv, the R package for parametric survival modelling (Jackson 2016): a Weibull model fitted to the recurrence-free survival of 686 women in the German Breast Cancer Study Group trial, with censoring, by prognostic group. Latris must fit the same model by maximum likelihood, to the printed digits, and carry it into a Markov model as the hazard of recurrence, with each group's hazard ratio and PSA ranges from the fit.",
+      "citation": "Jackson, C. (2016). flexsurv: A Platform for Parametric Survival Modeling in R. Journal of Statistical Software 70(8), section 2 (the package vignette prints the same output). Data: the bc data distributed with flexsurv, from the German Breast Cancer Study Group trial (Schumacher et al. 1994), as Sauerbrei & Royston (1999) and Royston & Parmar (2002) analyse them.",
+      "doi": null,
+      "url": "https://doi.org/10.18637/jss.v070.i08",
+      "notes": [
+        "The data aren't shipped with Latris: the replication fetches flexsurv's bc.rda the first time it runs (pinned to a flexsurv commit and checked against its SHA-256) and keeps a CSV copy in the cache. Offline, `latris replicate check` skips it.",
+        "flexsurv prints the Weibull in its accelerated-failure-time form (shape, scale, and effects on log time). Latris fits the same model in its proportional-hazards form, the form a Markov hazard takes (rate lambda = scale^-shape, log hazard ratio = -effect x shape), and reports the AFT form beside it, so every printed number is checked.",
+        "The Markov model's recurrence-free years over ten yearly cycles are exact sums of the fitted survival curve, recomputed from survreg's printed coefficients.",
+        "The Gompertz and exponential fits aren't printed in the source, so aren't checked here; the test suite refits all three independently."
+      ],
+      "checked": {
+        "ai": 15
+      },
+      "reproduced": 15,
+      "checks": [
+        {
+          "claim": "299 events in 686 women",
+          "expected": 299.0,
+          "actual": 299.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Jackson (2016), section 2, print(fs1): N = 686, Events: 299, Censored: 387.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Total time at risk: 2113.425 years",
+          "expected": 2113.425,
+          "actual": 2113.4246575342468,
+          "passed": true,
+          "basis": "published",
+          "where": "Jackson (2016), section 2, print(fs1): Total time at risk: 2113.425.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Weibull shape 1.3797",
+          "expected": 1.3797,
+          "actual": 1.3796517761455491,
+          "passed": true,
+          "basis": "published",
+          "where": "Jackson (2016), section 2, print(fs1): shape est 1.3797.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Weibull shape, lower 95% limit 1.2548",
+          "expected": 1.2548,
+          "actual": 1.2547686400114755,
+          "passed": true,
+          "basis": "published",
+          "where": "Jackson (2016), section 2, print(fs1): shape L95% 1.2548.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Weibull shape, upper 95% limit 1.5170",
+          "expected": 1.517,
+          "actual": 1.5169641340447912,
+          "passed": true,
+          "basis": "published",
+          "where": "Jackson (2016), section 2, print(fs1): shape U95% 1.5170.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Weibull scale 11.42286 (the AFT form)",
+          "expected": 11.42286,
+          "actual": 11.422862136728751,
+          "passed": true,
+          "basis": "published",
+          "where": "Jackson (2016), section 4: fs6$res[\"scale\", \"est\"] ^ {-1 / fs6$res[\"shape\", \"est\"]} prints 11.42286 (print(fs1) gives 11.4229).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Medium group's effect on log time: -0.6135892",
+          "expected": -0.6135892,
+          "actual": -0.6135891607636781,
+          "passed": true,
+          "basis": "published",
+          "where": "Jackson (2016), section 2, survreg's coefficients: groupMedium -0.6135892 (print(fs1): -0.6136).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Poor group's effect on log time: -1.2122137",
+          "expected": -1.2122137,
+          "actual": -1.2122137417934817,
+          "passed": true,
+          "basis": "published",
+          "where": "Jackson (2016), section 2, survreg's coefficients: groupPoor -1.2122137 (print(fs1): -1.2122).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Log-likelihood -811.9419",
+          "expected": -811.9419,
+          "actual": -811.9419065292107,
+          "passed": true,
+          "basis": "published",
+          "where": "Jackson (2016), section 2, print(fs1): Log-likelihood = -811.9419, df = 4.",
+          "checked": "ai"
+        },
+        {
+          "claim": "AIC 1631.884",
+          "expected": 1631.884,
+          "actual": 1631.8838130584213,
+          "passed": true,
+          "basis": "published",
+          "where": "Jackson (2016), section 2, print(fs1): AIC = 1631.884; Table 3, Weibull (fs1), 1631.9.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Medium group's hazard ratio: 2.331564",
+          "expected": 2.331564,
+          "actual": 2.331564206209078,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "HR = exp(-beta / sigma), from survreg's printed groupMedium -0.6135892 and Scale 0.7248206 (Jackson 2016, section 2; section 4 gives the conversion).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Poor group's hazard ratio: 5.325107",
+          "expected": 5.325107,
+          "actual": 5.325107195128412,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "HR = exp(-beta / sigma), from survreg's printed groupPoor -1.2122137 and Scale 0.7248206 (Jackson 2016, section 2; section 4 gives the conversion).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Good prognosis: 7.543203 recurrence-free years in the first ten",
+          "expected": 7.543203,
+          "actual": 7.543203449809003,
+          "passed": true,
+          "basis": "exact",
+          "where": "Sum over cycles k = 0..9 of S(k) = exp(-(k / mu)^alpha), counting at each cycle's start, with mu = exp(2.4356168) and alpha = 1 / 0.7248206 from survreg's printed fit (Jackson 2016, section 2).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Medium prognosis: 5.591805 recurrence-free years in the first ten",
+          "expected": 5.591805,
+          "actual": 5.591804987068416,
+          "passed": true,
+          "basis": "exact",
+          "where": "Sum over cycles k = 0..9 of S(k) = exp(-(k / mu)^alpha), mu = exp(2.4356168 - 0.6135892), alpha = 1 / 0.7248206, from survreg's printed fit (Jackson 2016, section 2).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Poor prognosis: 3.586725 recurrence-free years in the first ten",
+          "expected": 3.586725,
+          "actual": 3.586724492904726,
+          "passed": true,
+          "basis": "exact",
+          "where": "Sum over cycles k = 0..9 of S(k) = exp(-(k / mu)^alpha), mu = exp(2.4356168 - 1.2122137), alpha = 1 / 0.7248206, from survreg's printed fit (Jackson 2016, section 2).",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "flexsurv-bc/report.html",
+        "explorer": "flexsurv-bc/explorer.html"
+      }
+    },
+    {
+      "id": "hernan-nhefs",
+      "title": "Hernán and Robins: quitting smoking and weight gain (NHEFS)",
+      "model_type": "dag",
+      "question": "How much weight does quitting smoking add, once confounding is adjusted for?",
+      "summary": "The running example of Hernán and Robins's Causal Inference: What If. Latris must estimate the effect of quitting smoking on weight gain from the NHEFS data with the book's outcome regression, adjusting for the nine confounders it names, and get the book's 3.5 kg.",
+      "citation": "Hernán, M. A. & Robins, J. M. (2025). Causal Inference: What If. Boca Raton: Chapman & Hall/CRC, sections 12.1 and 15.1.",
+      "doi": null,
+      "url": "https://miguelhernan.org/whatifbook",
+      "notes": [
+        "The data are the book's NHEFS file (1,629 cigarette smokers, as distributed with What If and mirrored in IBM's causallib), cut to the columns the model uses. The quadratic terms and the category indicators are computed in the file (age_sq, education_2 and so on), because Latris's estimate is linear and additive in the factors it adjusts for; each term is a factor of the diagram.",
+        "Latris reports HC3 robust standard errors; the book's interval comes from the model-based ones. Fitted that way the same model gives 3.46 (2.60, 4.32), the book's 3.5 (2.6, 4.3); Latris's robust interval is a little wider, (2.54, 4.39). The published interval is therefore not checked; the robust one is checked exactly (https://github.com/Shannon-Bengtson/latris/issues/103).",
+        "Only outcome regression is checked. The book's other estimates of the same effect (IP weighting 3.4, standardization 3.5, g-estimation 3.4) use methods Latris doesn't offer (https://github.com/Shannon-Bengtson/latris/issues/104).",
+        "An AI compared the numbers with the book; no person has yet."
+      ],
+      "checked": {
+        "ai": 6
+      },
+      "reproduced": 6,
+      "checks": [
+        {
+          "claim": "Effect of quitting on weight gain, adjusted (kg): 3.5",
+          "expected": 3.5,
+          "actual": 3.462621817653545,
+          "passed": true,
+          "basis": "published",
+          "where": "Hernán & Robins (2025), section 15.1, p. 195: an outcome regression with no product terms gives 3.5 kg (95% CI 2.6, 4.3). The same model as section 13.2: linear and quadratic terms for age, weight, intensity and duration of smoking; indicators for education, exercise and activity.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Difference in mean weight gain, quitters minus non-quitters, unadjusted (kg): 2.5",
+          "expected": 2.5,
+          "actual": 2.5405814416894765,
+          "passed": true,
+          "basis": "published",
+          "where": "Hernán & Robins (2025), section 12.1, p. 157: 4.5 kg in quitters and 2.0 kg in non-quitters, a difference of 2.5 (95% CI 1.7, 3.4).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Smokers with weight measured at both visits: 1,566",
+          "expected": 1566.0,
+          "actual": 1566.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Hernán & Robins (2025), section 12.1, p. 157: the analysis is restricted to the 1,566 individuals (of 1,629) whose weight was measured in 1982.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Adjusted effect, to full precision (kg)",
+          "expected": 3.462621817653692,
+          "actual": 3.462621817653545,
+          "passed": true,
+          "basis": "exact",
+          "where": "Ordinary least squares on the shipped data, solved independently in the test suite.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lower end of the 95% interval, with HC3 robust standard errors (kg)",
+          "expected": 2.535848881573185,
+          "actual": 2.535848881573079,
+          "passed": true,
+          "basis": "exact",
+          "where": "HC3 sandwich standard error (MacKinnon & White 1985) from the same fit, computed independently in the test suite; normal 95% interval.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Upper end of the 95% interval, with HC3 robust standard errors (kg)",
+          "expected": 4.389394753734198,
+          "actual": 4.389394753734011,
+          "passed": true,
+          "basis": "exact",
+          "where": "As ci-low.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "hernan-nhefs/report.html",
+        "explorer": "hernan-nhefs/explorer.html"
+      }
+    },
+    {
+      "id": "heuer-ach",
+      "title": "Heuer's ACH matrix: will Iraq retaliate?",
+      "model_type": "ach",
+      "question": "Will Iraq retaliate for the US bombing of its intelligence headquarters?",
+      "summary": "The worked example of analysis of competing hypotheses in Heuer's Psychology of Intelligence Analysis, the method's source. Latris must find the hypothesis with the least evidence against it, the item that doesn't discriminate, and the inconsistency counts Heuer's marks give.",
+      "citation": "Heuer, R. J., Jr. (1999). Psychology of Intelligence Analysis, chapter 8, Figure 15. Center for the Study of Intelligence, CIA.",
+      "doi": null,
+      "url": "https://www.cia.gov/resources/csi/static/Pyschology-of-Intelligence-Analysis.pdf",
+      "notes": [
+        "The marks are Figure 15's: + consistent, - inconsistent, -- very inconsistent, entered as Latris's C, I and II. Heuer weighs no item, so every item has high credibility and relevance (weight 1).",
+        "Counting a double minus as two inconsistencies is Latris's convention; Heuer describes -- as 'a very strong argument against H1' (p. 102) without a number.",
+        "Heuer calls E6 a linchpin assumption. Latris's linchpins are items whose removal would change which hypothesis leads, and dropping E6 leaves H2 leading, so that is not checked.",
+        "An AI compared the matrix and each claim with a copy of the book; no person has yet."
+      ],
+      "checked": {
+        "ai": 5
+      },
+      "reproduced": 5,
+      "checks": [
+        {
+          "claim": "Minor terrorist actions (H2) has the least evidence against it",
+          "expected": [
+            [
+              "Iraq will sponsor some minor terrorist actions"
+            ]
+          ],
+          "actual": [
+            "Iraq will sponsor some minor terrorist actions"
+          ],
+          "passed": true,
+          "basis": "published",
+          "where": "Heuer (1999), ch. 8, Figure 15, p. 101. H2 is the only hypothesis with no evidence marked against it; the text (p. 102) has the evidence driving the conclusion 'in favor of either H2 or H3'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Iraq will not retaliate: inconsistency",
+          "expected": 4.0,
+          "actual": 4.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Counting the marks of Figure 15 (p. 101) against H1, a double minus as two, all items weighted equally.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Iraq will sponsor some minor terrorist actions: inconsistency",
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Counting the marks of Figure 15 (p. 101) against H2, a double minus as two, all items weighted equally.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Iraq is planning a major terrorist attack: inconsistency",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Counting the marks of Figure 15 (p. 101) against H3, a double minus as two, all items weighted equally.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Saddam's statement (E1) doesn't discriminate between the hypotheses",
+          "expected": [
+            [
+              "Saddam's public statement of intent not to retaliate"
+            ]
+          ],
+          "actual": [
+            "Saddam's public statement of intent not to retaliate"
+          ],
+          "passed": true,
+          "basis": "published",
+          "where": "Heuer (1999), p. 102: evidence designated E1 is assessed as consistent with all of the hypotheses. In other words, it has no diagnostic value.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "heuer-ach/report.html",
+        "explorer": "heuer-ach/explorer.html"
+      }
+    },
+    {
+      "id": "ishigami",
+      "title": "The Ishigami function (global sensitivity)",
+      "model_type": "sd",
+      "question": "How much of the output's variance does each input explain, alone and with the others?",
+      "summary": "The standard benchmark for global sensitivity analysis. Its Sobol indices are known exactly, and X3 matters only through its interaction with X1, so it tests that an analysis separates first-order from total effects. Latris's Sobol analysis must land on the exact indices, within the sampling error of 2,048 base samples.",
+      "citation": "Ishigami, T. & Homma, T. (1990). An importance quantification technique in uncertainty analysis for computer models. Proceedings of ISUMA '90, 398-403, IEEE; the analytic indices as in Saltelli, A. et al. (2008), Global Sensitivity Analysis: The Primer, Wiley.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "Sobol indices are estimated from samples (Saltelli's scheme, 2,048 base samples, seed 1234), so the checks allow 0.03 on each index. The run is deterministic for that seed.",
+        "The function is an SD auxiliary of three constants, read at the end of a one-step run with no dynamics; the holding stock exists only because a simulation needs one.",
+        "NOT YET CHECKED AGAINST THE SOURCE: the function and its analytic indices are as commonly stated; compare with Ishigami & Homma (1990) or Saltelli et al. (2008)."
+      ],
+      "checked": {
+        "no": 8
+      },
+      "reproduced": 8,
+      "checks": [
+        {
+          "claim": "First-order index of X1",
+          "expected": 0.31390519114781146,
+          "actual": 0.305713483559127,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Analytic variance decomposition of the Ishigami function (a = 7, b = 0.1): V = a²/8 + bπ⁴/5 + b²π⁸/18 + 1/2, V1 = (1 + bπ⁴/5)²/2, V2 = a²/8, V13 = 8b²π⁸/225.",
+          "checked": "no"
+        },
+        {
+          "claim": "Total index of X1",
+          "expected": 0.5575888552099592,
+          "actual": 0.5573840571938214,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Analytic variance decomposition of the Ishigami function (a = 7, b = 0.1): V = a²/8 + bπ⁴/5 + b²π⁸/18 + 1/2, V1 = (1 + bπ⁴/5)²/2, V2 = a²/8, V13 = 8b²π⁸/225.",
+          "checked": "no"
+        },
+        {
+          "claim": "First-order index of X2",
+          "expected": 0.4424111447900409,
+          "actual": 0.44262536419013826,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Analytic variance decomposition of the Ishigami function (a = 7, b = 0.1): V = a²/8 + bπ⁴/5 + b²π⁸/18 + 1/2, V1 = (1 + bπ⁴/5)²/2, V2 = a²/8, V13 = 8b²π⁸/225.",
+          "checked": "no"
+        },
+        {
+          "claim": "Total index of X2",
+          "expected": 0.4424111447900409,
+          "actual": 0.44245692369586836,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Analytic variance decomposition of the Ishigami function (a = 7, b = 0.1): V = a²/8 + bπ⁴/5 + b²π⁸/18 + 1/2, V1 = (1 + bπ⁴/5)²/2, V2 = a²/8, V13 = 8b²π⁸/225.",
+          "checked": "no"
+        },
+        {
+          "claim": "First-order index of X3",
+          "expected": 0.0,
+          "actual": -0.0047385581711307505,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Analytic variance decomposition of the Ishigami function (a = 7, b = 0.1): V = a²/8 + bπ⁴/5 + b²π⁸/18 + 1/2, V1 = (1 + bπ⁴/5)²/2, V2 = a²/8, V13 = 8b²π⁸/225.",
+          "checked": "no"
+        },
+        {
+          "claim": "Total index of X3",
+          "expected": 0.24368366406214773,
+          "actual": 0.24313773366008665,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Analytic variance decomposition of the Ishigami function (a = 7, b = 0.1): V = a²/8 + bπ⁴/5 + b²π⁸/18 + 1/2, V1 = (1 + bπ⁴/5)²/2, V2 = a²/8, V13 = 8b²π⁸/225.",
+          "checked": "no"
+        },
+        {
+          "claim": "Mean of Y",
+          "expected": 3.5,
+          "actual": 3.4999932788715444,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "E[Y] = a/2.",
+          "checked": "no"
+        },
+        {
+          "claim": "Variance of Y",
+          "expected": 13.844587940719254,
+          "actual": 13.840934825859371,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Analytic variance decomposition of the Ishigami function (a = 7, b = 0.1): V = a²/8 + bπ⁴/5 + b²π⁸/18 + 1/2, V1 = (1 + bπ⁴/5)²/2, V2 = a²/8, V13 = 8b²π⁸/225.",
+          "checked": "no"
+        }
+      ],
+      "artifacts": {
+        "report": "ishigami/report.html",
+        "explorer": "ishigami/explorer.html"
+      }
+    },
+    {
+      "id": "kn-cancer",
+      "title": "Korb and Nicholson's lung cancer network",
+      "model_type": "bn",
+      "question": "How do beliefs about cancer, pollution and smoking change with each kind of evidence?",
+      "summary": "The introductory network of Korb and Nicholson's Bayesian Artificial Intelligence. Their Table 2.2 prints the updated beliefs for diagnostic, predictive, intercausal and combined reasoning, at two smoking rates; Latris must give every one of them. Comparing them turned up three misprints in the table, checked here against the exact values instead.",
+      "citation": "Korb, K. B. & Nicholson, A. E. (2011). Bayesian Artificial Intelligence (2nd ed.), §2.2-2.3. Chapman & Hall/CRC.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The network and its tables are Figure 2.1 (p. 31); the 50% smoking rate is a scenario that changes only the Smoker table, as in the second half of Table 2.2.",
+        "Three values in the second half of Table 2.2 are misprinted: P(cancer) with no evidence is printed .174 (the network gives .0175), and in the smoker column the X-ray and dyspnoea beliefs are swapped (.311 and .222). The book itself says the smoker column must match the first half, where those values are .222 and .311. These three checks use the exact values.",
+        "P(cancer) with no evidence at 30% is printed .011; the exact value is .0116, so the book truncated it. The published checks allow one in the third decimal.",
+        "Beliefs in the observed nodes themselves (printed as 1) are not checked.",
+        "An AI compared each value with a copy of the book; no person has yet."
+      ],
+      "checked": {
+        "ai": 46
+      },
+      "reproduced": 46,
+      "checks": [
+        {
+          "claim": "P(high pollution), smoking rate 30%",
+          "expected": 0.1,
+          "actual": 0.1,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(smoker), smoking rate 30%",
+          "expected": 0.3,
+          "actual": 0.3,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer), smoking rate 30%",
+          "expected": 0.011,
+          "actual": 0.01163,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray), smoking rate 30%",
+          "expected": 0.208,
+          "actual": 0.20814100000000002,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(dyspnoea), smoking rate 30%",
+          "expected": 0.304,
+          "actual": 0.3040705,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution | dyspnoea), smoking rate 30%",
+          "expected": 0.102,
+          "actual": 0.10199937185619781,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(smoker | dyspnoea), smoking rate 30%",
+          "expected": 0.307,
+          "actual": 0.30703405953553525,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | dyspnoea), smoking rate 30%",
+          "expected": 0.025,
+          "actual": 0.02486101085110197,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | dyspnoea), smoking rate 30%",
+          "expected": 0.217,
+          "actual": 0.21740270759577138,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution | smoker), smoking rate 30%",
+          "expected": 0.1,
+          "actual": 0.1,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | smoker), smoking rate 30%",
+          "expected": 0.032,
+          "actual": 0.032,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | smoker), smoking rate 30%",
+          "expected": 0.222,
+          "actual": 0.2224,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(dyspnoea | smoker), smoking rate 30%",
+          "expected": 0.311,
+          "actual": 0.3112,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution | cancer), smoking rate 30%",
+          "expected": 0.249,
+          "actual": 0.2493551160791058,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(smoker | cancer), smoking rate 30%",
+          "expected": 0.825,
+          "actual": 0.8254514187446259,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | cancer), smoking rate 30%",
+          "expected": 0.9,
+          "actual": 0.9,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(dyspnoea | cancer), smoking rate 30%",
+          "expected": 0.65,
+          "actual": 0.65,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution | cancer, smoker), smoking rate 30%",
+          "expected": 0.156,
+          "actual": 0.15625000000000003,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | cancer, smoker), smoking rate 30%",
+          "expected": 0.9,
+          "actual": 0.9,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(dyspnoea | cancer, smoker), smoking rate 30%",
+          "expected": 0.65,
+          "actual": 0.65,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution | dyspnoea, smoker), smoking rate 30%",
+          "expected": 0.102,
+          "actual": 0.10202442159383032,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | dyspnoea, smoker), smoking rate 30%",
+          "expected": 0.067,
+          "actual": 0.06683804627249358,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | dyspnoea, smoker), smoking rate 30%",
+          "expected": 0.247,
+          "actual": 0.2467866323907455,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution), smoking rate 50%",
+          "expected": 0.1,
+          "actual": 0.1,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(smoker), smoking rate 50%",
+          "expected": 0.5,
+          "actual": 0.5,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer), smoking rate 50%",
+          "expected": 0.01745,
+          "actual": 0.01745,
+          "passed": true,
+          "basis": "exact",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36) printed .174, a dropped zero; this is the exact value from the network of Figure 2.1.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray), smoking rate 50%",
+          "expected": 0.212,
+          "actual": 0.21221500000000001,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(dyspnoea), smoking rate 50%",
+          "expected": 0.306,
+          "actual": 0.3061075,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution | dyspnoea), smoking rate 50%",
+          "expected": 0.102,
+          "actual": 0.10200664799131025,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(smoker | dyspnoea), smoking rate 50%",
+          "expected": 0.508,
+          "actual": 0.5083181562032946,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | dyspnoea), smoking rate 50%",
+          "expected": 0.037,
+          "actual": 0.03705397613583464,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | dyspnoea), smoking rate 50%",
+          "expected": 0.226,
+          "actual": 0.22593778329508424,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution | smoker), smoking rate 50%",
+          "expected": 0.1,
+          "actual": 0.1,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | smoker), smoking rate 50%",
+          "expected": 0.032,
+          "actual": 0.032,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | smoker), smoking rate 50%",
+          "expected": 0.2224,
+          "actual": 0.2224,
+          "passed": true,
+          "basis": "exact",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36) printed .311: the X-ray and dyspnoea values in this column are swapped; this is the exact value from the network of Figure 2.1.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(dyspnoea | smoker), smoking rate 50%",
+          "expected": 0.31120000000000003,
+          "actual": 0.3112,
+          "passed": true,
+          "basis": "exact",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36) printed .222: the X-ray and dyspnoea values in this column are swapped; this is the exact value from the network of Figure 2.1.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution | cancer), smoking rate 50%",
+          "expected": 0.201,
+          "actual": 0.2005730659025788,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(smoker | cancer), smoking rate 50%",
+          "expected": 0.917,
+          "actual": 0.9169054441260746,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | cancer), smoking rate 50%",
+          "expected": 0.9,
+          "actual": 0.9,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(dyspnoea | cancer), smoking rate 50%",
+          "expected": 0.65,
+          "actual": 0.65,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution | cancer, smoker), smoking rate 50%",
+          "expected": 0.156,
+          "actual": 0.15625000000000003,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | cancer, smoker), smoking rate 50%",
+          "expected": 0.9,
+          "actual": 0.9,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(dyspnoea | cancer, smoker), smoking rate 50%",
+          "expected": 0.65,
+          "actual": 0.65,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(high pollution | dyspnoea, smoker), smoking rate 50%",
+          "expected": 0.102,
+          "actual": 0.10202442159383032,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | dyspnoea, smoker), smoking rate 50%",
+          "expected": 0.067,
+          "actual": 0.06683804627249358,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(positive X-ray | dyspnoea, smoker), smoking rate 50%",
+          "expected": 0.247,
+          "actual": 0.2467866323907455,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), Table 2.2 (p. 36).",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "kn-cancer/report.html",
+        "explorer": "kn-cancer/explorer.html"
+      }
+    },
+    {
+      "id": "kn-earthquake",
+      "title": "Korb and Nicholson's earthquake network (virtual evidence)",
+      "model_type": "bn",
+      "question": "What does an 80%-sure report of an earthquake do to the belief in one?",
+      "summary": "Pearl's burglary-and-earthquake network as Korb and Nicholson give it, used to show likelihood (virtual) evidence. A 4:1 likelihood for an earthquake raises its belief only to 7.5% when earthquakes are rare, but to 97.3% when the prior is 0.9; Latris's likelihood evidence must give both.",
+      "citation": "Korb, K. B. & Nicholson, A. E. (2011). Bayesian Artificial Intelligence (2nd ed.), §2.5.1 and §3.4.1. Chapman & Hall/CRC.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The network and its tables are Figure 2.6 (p. 43), from Pearl (1988). The report is entered as likelihood evidence of 0.8 : 0.2 on Earthquake, as the book does with a virtual node (Figure 3.6).",
+        "An AI compared each value with a copy of the book; no person has yet."
+      ],
+      "checked": {
+        "ai": 2
+      },
+      "reproduced": 2,
+      "checks": [
+        {
+          "claim": "P(earthquake) after a 4:1 report, prior 0.02",
+          "expected": 0.075,
+          "actual": 0.07547169811320754,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), §3.4.1, p. 66. Bel(E = T) = 0.075.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(earthquake) after a 4:1 report, prior 0.9",
+          "expected": 0.973,
+          "actual": 0.9729729729729729,
+          "passed": true,
+          "basis": "published",
+          "where": "Korb & Nicholson (2011), §3.4.1, p. 66. Bel(E = T) = 0.973.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "kn-earthquake/report.html",
+        "explorer": "kn-earthquake/explorer.html"
+      }
+    },
+    {
+      "id": "kosko-kissinger",
+      "title": "Kosko's Kissinger cognitive map",
+      "model_type": "fcm",
+      "question": "What does a rise in Islamic fundamentalism do to the strength of the Lebanese government?",
+      "summary": "The six-concept cognitive map Kosko builds from a Kissinger article, the first example in the paper that introduced fuzzy cognitive maps. Latris must read the map as Kosko's adjacency matrix does, and combine the signs along its causal paths by the rule he gives: the effect of fundamentalism on the Lebanese government comes out indeterminate, because its paths disagree.",
+      "citation": "Kosko, B. (1986). Fuzzy cognitive maps. International Journal of Man-Machine Studies, 24(1), 65-75.",
+      "doi": "10.1016/S0020-7373(86)80040-2",
+      "url": null,
+      "notes": [
+        "The map is Fig. 1 (p. 66) and its adjacency matrix Fig. 2; the signs and edges here are the matrix's entries.",
+        "Kosko states the sign rule and the centrality definition but doesn't apply them to this map; the expected values are his rules applied to it, so their basis is exact rather than published.",
+        "Kosko's fuzzy causal algebra (min for a path, max across paths, §5) isn't something Latris implements, so it isn't checked.",
+        "An AI compared the map, the matrix and each rule with a scan of the paper; no person has yet."
+      ],
+      "checked": {
+        "ai": 11
+      },
+      "reproduced": 11,
+      "checks": [
+        {
+          "claim": "Effect of Islamic fundamentalism on the Lebanese government",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), §5, p. 72 (Axelrod's sign rule): a path's indirect effect is negative if it has an odd number of negative edges; the total effect is negative if all indirect effects are negative, positive if all are positive, indeterminate otherwise. Paths C1-C2-C4-C6 (+), C1-C3-C5-C4-C6 (+) and C1-C3-C5-C6 (-) disagree.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Effect of Islamic fundamentalism on Syrian control of Lebanon",
+          "expected": "-",
+          "actual": "-",
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), §5, p. 72 (Axelrod's sign rule): a path's indirect effect is negative if it has an odd number of negative edges; the total effect is negative if all indirect effects are negative, positive if all are positive, indeterminate otherwise. Both paths, C1-C2-C4 and C1-C3-C5-C4, are negative.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Effect of Islamic fundamentalism on PLO terrorism",
+          "expected": "+",
+          "actual": "+",
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), §5, p. 72 (Axelrod's sign rule): a path's indirect effect is negative if it has an odd number of negative edges; the total effect is negative if all indirect effects are negative, positive if all are positive, indeterminate otherwise. One path, C1-C3-C5, positive.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Effect of Islamic fundamentalism on Soviet imperialism",
+          "expected": "-",
+          "actual": "-",
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), §5, p. 72 (Axelrod's sign rule): a path's indirect effect is negative if it has an odd number of negative edges; the total effect is negative if all indirect effects are negative, positive if all are positive, indeterminate otherwise. One edge, negative.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Effect of PLO terrorism on the Lebanese government",
+          "expected": "ambiguous",
+          "actual": "ambiguous",
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), §5, p. 72 (Axelrod's sign rule): a path's indirect effect is negative if it has an odd number of negative edges; the total effect is negative if all indirect effects are negative, positive if all are positive, indeterminate otherwise. Paths C5-C6 (-) and C5-C4-C6 (+) disagree.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Conceptual centrality of Islamic fundamentalism",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), Appendix, p. 74: CEN(Ci) = IN(Ci) + OUT(Ci), the row and column sums of |E|, applied to the matrix of Fig. 2 (p. 66).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Conceptual centrality of Soviet imperialism",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), Appendix, p. 74: CEN(Ci) = IN(Ci) + OUT(Ci), the row and column sums of |E|, applied to the matrix of Fig. 2 (p. 66).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Conceptual centrality of Arab radicalism",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), Appendix, p. 74: CEN(Ci) = IN(Ci) + OUT(Ci), the row and column sums of |E|, applied to the matrix of Fig. 2 (p. 66).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Conceptual centrality of Syrian control of Lebanon",
+          "expected": 3.0,
+          "actual": 3.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), Appendix, p. 74: CEN(Ci) = IN(Ci) + OUT(Ci), the row and column sums of |E|, applied to the matrix of Fig. 2 (p. 66).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Conceptual centrality of PLO terrorism",
+          "expected": 3.0,
+          "actual": 3.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), Appendix, p. 74: CEN(Ci) = IN(Ci) + OUT(Ci), the row and column sums of |E|, applied to the matrix of Fig. 2 (p. 66).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Conceptual centrality of Strength of Lebanese government",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Kosko (1986), Appendix, p. 74: CEN(Ci) = IN(Ci) + OUT(Ci), the row and column sums of |E|, applied to the matrix of Fig. 2 (p. 66).",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "kosko-kissinger/report.html",
+        "explorer": "kosko-kissinger/explorer.html"
+      }
+    },
+    {
+      "id": "lotka-volterra",
+      "title": "Lotka-Volterra predator and prey",
+      "model_type": "sd",
+      "question": "How do a predator and its prey cycle, and around what averages?",
+      "summary": "The Lotka-Volterra predator-prey model as a stock-and-flow simulation. The populations cycle without end, a quantity of the two densities stays exactly constant along the cycle, and, Volterra's principle, each population's average over a cycle equals its equilibrium value. Latris must keep the constant constant and land on both averages.",
+      "citation": "Gatto, M. (2009). On Volterra and D'Ancona's footsteps: the temporal and spatial complexity of ecological interactions and networks. Italian Journal of Zoology, 76(1), 3-15 (the equations, his eq. 1); and Baigent, S. (2010). Lotka-Volterra dynamics: an introduction. Lecture notes, UCL, §1.1.1 (the analysis).",
+      "doi": "10.1080/11250000802364657",
+      "url": null,
+      "notes": [
+        "The equations are Gatto's (2009) eq. (1), Lotka's and Volterra's form; Baigent writes the same model as (1/N) dN/dt = a - bP, (1/P) dP/dt = cN - d. The parameters (r = 0.5, p = 0.025, e = 0.4, m = 0.4 a year) and the starting densities (60 prey, 10 predators) are ours: neither source fits the model to data.",
+        "Baigent's notes print the interior equilibrium as (c/d, a/b); setting cN - d = 0 gives N = d/c, so the c/d is a slip. The checks use x* = m/(ep) = 40 and y* = r/p = 20.",
+        "A cycle's average is read between the first two prey peaks, from stocks that accumulate each population, so it doesn't depend on where the saved points fall.",
+        "An AI compared the equations and each result with copies of both sources; no person has yet."
+      ],
+      "checked": {
+        "ai": 6
+      },
+      "reproduced": 6,
+      "checks": [
+        {
+          "claim": "The conserved quantity H, year 0",
+          "expected": 1.9390303713858632,
+          "actual": 1.93903,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Baigent (2010), §1.1.1, p. 2: H = d log N - cN + a log P - bP is constant along every solution; in Gatto's notation H = m ln x - ep x + r ln y - p y.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The conserved quantity H, year 20",
+          "expected": 1.9390303713858632,
+          "actual": 1.93903,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Baigent (2010), §1.1.1, p. 2: H = d log N - cN + a log P - bP is constant along every solution; in Gatto's notation H = m ln x - ep x + r ln y - p y.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The conserved quantity H, year 40",
+          "expected": 1.9390303713858632,
+          "actual": 1.93903,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Baigent (2010), §1.1.1, p. 2: H = d log N - cN + a log P - bP is constant along every solution; in Gatto's notation H = m ln x - ep x + r ln y - p y.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The conserved quantity H, year 60",
+          "expected": 1.9390303713858632,
+          "actual": 1.93903,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Baigent (2010), §1.1.1, p. 2: H = d log N - cN + a log P - bP is constant along every solution; in Gatto's notation H = m ln x - ep x + r ln y - p y.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Prey, averaged over one cycle, equals the equilibrium m/(ep)",
+          "expected": 39.99999999999999,
+          "actual": 40.0003264597385,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Baigent (2010), §1.1.1, 'Volterra's Principle', p. 3: the average over a period equals the equilibrium value; with dy/dt = epxy - my (Gatto 2009, eq. 1) the prey equilibrium is x* = m/(ep).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Predators, averaged over one cycle, equal the equilibrium r/p",
+          "expected": 20.0,
+          "actual": 20.000040229295976,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Baigent (2010), §1.1.1, 'Volterra's Principle', p. 3: (1/T) ∫ P dt = a/b, in Gatto's notation r/p.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "lotka-volterra/report.html",
+        "explorer": "lotka-volterra/explorer.html"
+      }
+    },
+    {
+      "id": "lynx-hare-calibration",
+      "title": "Lynx and hares: the Lotka-Volterra model calibrated to the Hudson's Bay pelts",
+      "model_type": "sd",
+      "question": "What growth, predation and death rates make the Lotka-Volterra model match the lynx and hare pelts of 1900-1920?",
+      "summary": "The best-known calibration of a system dynamics model: the Lotka-Volterra predator-prey equations fitted to the snowshoe hare and Canadian lynx pelts the Hudson's Bay Company collected from 1900 to 1920, as in Carpenter's Stan case study. Latris must fit the four rates and the two 1900 populations by least squares and land within the case study's posterior, with standard errors that match its spread.",
+      "citation": "Carpenter, B. (2018). Predator-Prey Population Dynamics: the Lotka-Volterra model in Stan. Stan case studies. Data: Howard, P., Modeling Basics (Texas A&M University), as distributed with the case study.",
+      "doi": null,
+      "url": "https://mc-stan.org/learn-stan/case-studies/lotka-volterra-predator-prey.html",
+      "notes": [
+        "The model is the case study's: du/dt = (alpha - beta v) u for hares, dv/dt = (-gamma + delta u) v for lynx, with u and v in thousands of pelts. The case study fits it with lognormal errors (one scale per species) and weak priors; Latris fits least squares on the log scale, the same errors' maximum likelihood with a single scale, from the centres of those priors (rates 1 and 0.05, populations 10).",
+        "Howard's estimates, which the case study also quotes (alpha 0.55, beta 0.028, gamma 0.84, delta 0.026), aren't checked: they come from a different fit.",
+        "The data (Howard, via the case study's repository) are the 21 annual pelt counts of each species, in thousands; only the two comment lines of the original file are removed.",
+        "An AI compared the numbers with the case study; no person has yet."
+      ],
+      "checked": {
+        "ai": 19
+      },
+      "reproduced": 19,
+      "checks": [
+        {
+          "claim": "Hare growth rate (alpha): the posterior mean, 0.545",
+          "expected": 0.545,
+          "actual": 0.5401591730394637,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018), Solving the inverse problem: the fit's summary (4 chains, 4,000 draws), theta[1] mean 0.545, sd 0.064. Tolerance: 1.28 posterior standard deviations, the central 80% of the posterior; least squares on the log scale is the lognormal model's maximum likelihood, which the weak priors barely move.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Predation rate (beta): the posterior mean, 0.028",
+          "expected": 0.028,
+          "actual": 0.027165414100854796,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018), Solving the inverse problem: the fit's summary (4 chains, 4,000 draws), theta[2] mean 0.028, sd 0.004. Tolerance: 1.28 posterior standard deviations, the central 80% of the posterior; least squares on the log scale is the lognormal model's maximum likelihood, which the weak priors barely move.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lynx death rate (gamma): the posterior mean, 0.803",
+          "expected": 0.803,
+          "actual": 0.7963837434058175,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018), Solving the inverse problem: the fit's summary (4 chains, 4,000 draws), theta[3] mean 0.803, sd 0.092. Tolerance: 1.28 posterior standard deviations, the central 80% of the posterior; least squares on the log scale is the lognormal model's maximum likelihood, which the weak priors barely move.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lynx growth per hare (delta): the posterior mean, 0.024",
+          "expected": 0.024,
+          "actual": 0.0236945623414767,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018), Solving the inverse problem: the fit's summary (4 chains, 4,000 draws), theta[4] mean 0.024, sd 0.004. Tolerance: 1.28 posterior standard deviations, the central 80% of the posterior; least squares on the log scale is the lognormal model's maximum likelihood, which the weak priors barely move.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Hares (hares in 1900): the posterior mean, 33.956",
+          "expected": 33.956,
+          "actual": 34.602625595259084,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018), Solving the inverse problem: the fit's summary (4 chains, 4,000 draws), z_init[1] mean 33.956, sd 2.856. Tolerance: 1.28 posterior standard deviations, the central 80% of the posterior; least squares on the log scale is the lognormal model's maximum likelihood, which the weak priors barely move.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lynx (lynx in 1900): the posterior mean, 5.933",
+          "expected": 5.933,
+          "actual": 5.8445071462942835,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018), Solving the inverse problem: the fit's summary (4 chains, 4,000 draws), z_init[2] mean 5.933, sd 0.535. Tolerance: 1.28 posterior standard deviations, the central 80% of the posterior; least squares on the log scale is the lognormal model's maximum likelihood, which the weak priors barely move.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Hare growth rate: standard error near the posterior's sd, 0.064",
+          "expected": 0.064,
+          "actual": 0.05948868640341443,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018): theta[1]'s posterior sd 0.064. A least-squares standard error approximates the posterior's spread; within 20%, since the summary prints three decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Predation rate: standard error near the posterior's sd, 0.004",
+          "expected": 0.004,
+          "actual": 0.0038430526323433,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018): theta[2]'s posterior sd 0.004. A least-squares standard error approximates the posterior's spread; within 20%, since the summary prints three decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lynx death rate: standard error near the posterior's sd, 0.092",
+          "expected": 0.092,
+          "actual": 0.08385611960018029,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018): theta[3]'s posterior sd 0.092. A least-squares standard error approximates the posterior's spread; within 20%, since the summary prints three decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lynx growth per hare: standard error near the posterior's sd, 0.004",
+          "expected": 0.004,
+          "actual": 0.003286023275019492,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018): theta[4]'s posterior sd 0.004. A least-squares standard error approximates the posterior's spread; within 20%, since the summary prints three decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Hares: standard error near the posterior's sd, 2.856",
+          "expected": 2.856,
+          "actual": 2.929428179973525,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018): z_init[1]'s posterior sd 2.856. A least-squares standard error approximates the posterior's spread; within 20%, since the summary prints three decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lynx: standard error near the posterior's sd, 0.535",
+          "expected": 0.535,
+          "actual": 0.4793000969364304,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018): z_init[2]'s posterior sd 0.535. A least-squares standard error approximates the posterior's spread; within 20%, since the summary prints three decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Hare growth rate, to the fit's precision",
+          "expected": 0.5401591173610217,
+          "actual": 0.5401591730394637,
+          "passed": true,
+          "basis": "exact",
+          "where": "Least squares on the log scale refitted independently in the test suite (scipy's solve_ivp and least_squares on the same data, from the same starting values).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Predation rate, to the fit's precision",
+          "expected": 0.027165364665681837,
+          "actual": 0.027165414100854796,
+          "passed": true,
+          "basis": "exact",
+          "where": "Least squares on the log scale refitted independently in the test suite (scipy's solve_ivp and least_squares on the same data, from the same starting values).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lynx death rate, to the fit's precision",
+          "expected": 0.796385873867549,
+          "actual": 0.7963837434058175,
+          "passed": true,
+          "basis": "exact",
+          "where": "Least squares on the log scale refitted independently in the test suite (scipy's solve_ivp and least_squares on the same data, from the same starting values).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lynx growth per hare, to the fit's precision",
+          "expected": 0.023694631340248636,
+          "actual": 0.0236945623414767,
+          "passed": true,
+          "basis": "exact",
+          "where": "Least squares on the log scale refitted independently in the test suite (scipy's solve_ivp and least_squares on the same data, from the same starting values).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Hares, to the fit's precision",
+          "expected": 34.6024250325596,
+          "actual": 34.602625595259084,
+          "passed": true,
+          "basis": "exact",
+          "where": "Least squares on the log scale refitted independently in the test suite (scipy's solve_ivp and least_squares on the same data, from the same starting values).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lynx, to the fit's precision",
+          "expected": 5.84450654117454,
+          "actual": 5.8445071462942835,
+          "passed": true,
+          "basis": "exact",
+          "where": "Least squares on the log scale refitted independently in the test suite (scipy's solve_ivp and least_squares on the same data, from the same starting values).",
+          "checked": "ai"
+        },
+        {
+          "claim": "42 observations: 21 years of each series",
+          "expected": 42.0,
+          "actual": 42.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Carpenter (2018), Data: pelts collected in the 21 years from 1900 to 1920, for each species.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "lynx-hare-calibration/report.html",
+        "explorer": "lynx-hare-calibration/explorer.html"
+      }
+    },
+    {
+      "id": "manning-channel",
+      "title": "Manning's formula for open-channel flow",
+      "model_type": "equation_model",
+      "question": "How much water does this channel carry?",
+      "summary": "Manning's formula for uniform flow, the standard result of open-channel hydraulics, in SI units V = R^(2/3) S^(1/2) / n. Latris must evaluate it for a rectangular channel, with its units checked.",
+      "citation": "Manning, R. (1891). On the flow of water in open channels and pipes. Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207; in SI units as in Chow, V. T. (1959), Open-Channel Hydraulics, McGraw-Hill.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The channel (8 m wide, 1.2 m deep, slope 0.001, n = 0.035) is ours, not an example from either source.",
+        "NOT YET CHECKED AGAINST THE SOURCE: the formula is Manning's in its usual SI form; compare with Chow (1959)."
+      ],
+      "checked": {
+        "no": 2
+      },
+      "reproduced": 2,
+      "checks": [
+        {
+          "claim": "Velocity (m/s)",
+          "expected": 0.8565588727832736,
+          "actual": 0.8565588727832736,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "V = R^(2/3) S^(1/2) / n with R = A / P, A = 8 × 1.2 m², P = 8 + 2 × 1.2 m.",
+          "checked": "no"
+        },
+        {
+          "claim": "Discharge (m³/s)",
+          "expected": 8.222965178719425,
+          "actual": 8.222965178719425,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Q = V A.",
+          "checked": "no"
+        }
+      ],
+      "artifacts": {
+        "report": "manning-channel/report.html",
+        "explorer": "manning-channel/explorer.html"
+      }
+    },
+    {
+      "id": "nureg-pressure-tank",
+      "title": "The pressure tank (NRC and NASA fault tree handbooks)",
+      "model_type": "fault_tree",
+      "question": "How can the pressure tank rupture, and how likely is it?",
+      "summary": "The classic worked example of fault-tree analysis, from the NRC's Fault Tree Handbook (NUREG-0492), which NASA's 2002 handbook reproduces: a pumped pressure tank, its pressure switch, relays and timer. Latris must find the handbook's five minimal cut sets, their probabilities, the top event's probability and the share of it each single failure accounts for.",
+      "citation": "Vesely, W. E., Goldberg, F. F., Roberts, N. H. & Haasl, D. F. (1981). Fault Tree Handbook (NUREG-0492), chapter VIII. Washington, DC: U.S. Nuclear Regulatory Commission; reproduced in Stamatelatos, M. et al. (2002), Fault Tree Handbook with Aerospace Applications, v1.1, chapter 10, NASA Office of Safety and Mission Assurance.",
+      "doi": null,
+      "url": "https://www.nrc.gov/docs/ML1007/ML100780465.pdf",
+      "notes": [
+        "The structure and probabilities are NUREG-0492's Figure VIII-14 and Table VIII-1, which NASA (2002) reprints as Figure 10-14 and Table 10-1. Factor names spell out the handbook's symbols: T tank, K1 and K2 relays, S pressure switch, S1 switch, R timer relay.",
+        "The handbook's P(E1) ≅ 3.4×10-5 is checked as the exact sum, 3.5016×10-5; see the check's note.",
+        "An AI compared the tree, the table and each value with copies of both handbooks; no person has yet."
+      ],
+      "checked": {
+        "ai": 10
+      },
+      "reproduced": 10,
+      "checks": [
+        {
+          "claim": "The minimal cut sets: two singles (T, K2) and three doubles (S with S1, K1 or R)",
+          "expected": [
+            [
+              "Tank ruptures (primary)"
+            ],
+            [
+              "K2 contacts fail to open"
+            ],
+            [
+              "Pressure switch fails closed",
+              "S1 fails closed"
+            ],
+            [
+              "Pressure switch fails closed",
+              "K1 contacts fail to open"
+            ],
+            [
+              "Pressure switch fails closed",
+              "Timer relay fails to time out"
+            ]
+          ],
+          "actual": [
+            [
+              "K2 contacts fail to open"
+            ],
+            [
+              "Tank ruptures (primary)"
+            ],
+            [
+              "Pressure switch fails closed",
+              "Timer relay fails to time out"
+            ],
+            [
+              "K1 contacts fail to open",
+              "Pressure switch fails closed"
+            ],
+            [
+              "Pressure switch fails closed",
+              "S1 fails closed"
+            ]
+          ],
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, pp. VIII-12 to VIII-14 (Table VIII-1); NASA (2002), section 10.2, pp. 124-126. E1 = T + K2 + (S·S1) + (S·K1) + (S·R).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(T)",
+          "expected": 5e-06,
+          "actual": 5e-06,
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, pp. VIII-12 to VIII-14 (Table VIII-1); NASA (2002), section 10.2, pp. 124-126.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(K2)",
+          "expected": 3e-05,
+          "actual": 3e-05,
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, pp. VIII-12 to VIII-14 (Table VIII-1); NASA (2002), section 10.2, pp. 124-126.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(S·K1)",
+          "expected": 3e-09,
+          "actual": 3.0000000000000004e-09,
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, pp. VIII-12 to VIII-14 (Table VIII-1); NASA (2002), section 10.2, pp. 124-126.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(S·R)",
+          "expected": 1e-08,
+          "actual": 1e-08,
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, pp. VIII-12 to VIII-14 (Table VIII-1); NASA (2002), section 10.2, pp. 124-126.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(S·S1)",
+          "expected": 3e-09,
+          "actual": 3.0000000000000004e-09,
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, pp. VIII-12 to VIII-14 (Table VIII-1); NASA (2002), section 10.2, pp. 124-126.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Top event probability, rare-event approximation",
+          "expected": 3.5016e-05,
+          "actual": 3.5016e-05,
+          "passed": true,
+          "basis": "exact",
+          "where": "The sum of the five cut-set probabilities above, 3.5016e-5. Both handbooks print P(E1) ≅ 3.4×10-5 (NUREG-0492 p. VIII-14, NASA p. 126), a slip: its own terms sum to 3.5×10-5, and its importances (T 14%, K2 86%) match 3.5×10-5.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Top event probability, exact",
+          "expected": 3.501584875003554e-05,
+          "actual": 3.501584875003555e-05,
+          "passed": true,
+          "basis": "exact",
+          "where": "Every combination of the six basic events enumerated (2^6 states).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Share of the top event's probability that needs the tank's own failure: 14%",
+          "expected": 0.14,
+          "actual": 0.14278819730167966,
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, p. VIII-14: the cut sets' relative importance, T 14%, K2 86%, the doubles less than 0.1%. For a single-event cut set this is the event's Fussell-Vesely importance.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Share that needs relay K2 to fail: 86%",
+          "expected": 0.86,
+          "actual": 0.8567506026822395,
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, p. VIII-14.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "nureg-pressure-tank/report.html",
+        "explorer": "nureg-pressure-tank/explorer.html"
+      }
+    },
+    {
+      "id": "nureg-three-motor",
+      "title": "The three-motor system (NRC Fault Tree Handbook)",
+      "model_type": "fault_tree",
+      "question": "Which combinations of failures let Motor 2 run on past its 60-second test?",
+      "summary": "The NRC Fault Tree Handbook's second worked example, a power distribution box driving three motors. Latris must find the seven minimal cut sets the handbook derives for Motor 2 overrunning, including the quadruple of relay K3 and all three timers, where the same events sit under several gates.",
+      "citation": "Vesely, W. E., Goldberg, F. F., Roberts, N. H. & Haasl, D. F. (1981). Fault Tree Handbook (NUREG-0492), chapter IX. Washington, DC: U.S. Nuclear Regulatory Commission.",
+      "doi": null,
+      "url": "https://www.nrc.gov/docs/ML1007/ML100780465.pdf",
+      "notes": [
+        "Only Motor 2's tree is built: the handbook gives the equations for it (Figure IX-11) and only the answers for Motors 1 and 3.",
+        "The handbook's text, as scanned, writes K5 as KS and E5 as Es in places; the equations are read with the figure.",
+        "The handbook notes that if the three timers are identical a common-cause failure turns the quadruple into, in effect, a double; Latris treats basic events as independent, as the handbook's derivation does.",
+        "An AI compared the cut sets with the handbook; no person has yet."
+      ],
+      "checked": {
+        "ai": 3
+      },
+      "reproduced": 3,
+      "checks": [
+        {
+          "claim": "Seven minimal cut sets: K5 with K2, K1, KT2 or S1; K3 with K1 or S1; and K3 with all three timers",
+          "expected": [
+            [
+              "Relay K5 fails",
+              "Relay K2 fails"
+            ],
+            [
+              "Relay K5 fails",
+              "Relay K1 fails"
+            ],
+            [
+              "Relay K5 fails",
+              "Timer KT2 fails"
+            ],
+            [
+              "Relay K5 fails",
+              "Switch S1 fails"
+            ],
+            [
+              "Relay K3 fails",
+              "Relay K1 fails"
+            ],
+            [
+              "Relay K3 fails",
+              "Switch S1 fails"
+            ],
+            [
+              "Relay K3 fails",
+              "Timer KT1 fails",
+              "Timer KT2 fails",
+              "Timer KT3 fails"
+            ]
+          ],
+          "actual": [
+            [
+              "Relay K1 fails",
+              "Relay K3 fails"
+            ],
+            [
+              "Relay K1 fails",
+              "Relay K5 fails"
+            ],
+            [
+              "Relay K2 fails",
+              "Relay K5 fails"
+            ],
+            [
+              "Relay K3 fails",
+              "Switch S1 fails"
+            ],
+            [
+              "Relay K5 fails",
+              "Timer KT2 fails"
+            ],
+            [
+              "Relay K5 fails",
+              "Switch S1 fails"
+            ],
+            [
+              "Relay K3 fails",
+              "Timer KT1 fails",
+              "Timer KT2 fails",
+              "Timer KT3 fails"
+            ]
+          ],
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, chapter IX, section 2, pp. IX-7 to IX-8: E1 = {K5 + K3·K1 + K3·(KT1·KT2·KT3) + K3·S1} · {K2 + K1 + KT2 + S1}, expanded with redundancies removed.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Seven minimal cut sets in all",
+          "expected": 7.0,
+          "actual": 7.0,
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, p. IX-8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "One of them a quadruple",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "published",
+          "where": "NUREG-0492, p. IX-8: all the minimal cut sets are doubles except the last, K3·KT1·KT2·KT3.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "nureg-three-motor/report.html",
+        "explorer": "nureg-three-motor/explorer.html"
+      }
+    },
+    {
+      "id": "pearl-1985-blocking",
+      "title": "Pearl's blocking example (1985)",
+      "model_type": "dag",
+      "question": "Which sets make x2 and x3 independent?",
+      "summary": "The six-variable network from Pearl's 1985 report. x2 and x3 are independent given x1, or given x1 and x4, but not given x1 and x6, because x6 descends from the head-to-head node x5 and unblocks it. Latris's d-separation must agree with each.",
+      "citation": "Pearl, J. (1985). Bayes decision methods. Technical Report CSD-850023, Cognitive Systems Laboratory, UCLA.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The links are those of Figure 3 (p. 20). The text on p. 21 refers to it as Figure 1, a slip: Figure 1 is the three-variable Holmes diagram.",
+        "An AI compared the diagram and each claim with a scan of the report; no person has yet."
+      ],
+      "checked": {
+        "ai": 3
+      },
+      "reproduced": 3,
+      "checks": [
+        {
+          "claim": "x2 and x3 are independent given {x1}",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), p. 21, on Figure 3 (p. 20).",
+          "checked": "ai"
+        },
+        {
+          "claim": "and given {x1, x4}",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), p. 21, on Figure 3 (p. 20).",
+          "checked": "ai"
+        },
+        {
+          "claim": "but not given {x1, x6}: x6 descends from the head-to-head node x5",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), p. 21, on Figure 3 (p. 20).",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "pearl-1985-blocking/report.html",
+        "explorer": "pearl-1985-blocking/explorer.html"
+      }
+    },
+    {
+      "id": "pearl-1985-detectors",
+      "title": "Pearl's two detectors (multi-valued hypotheses)",
+      "model_type": "bn",
+      "question": "After one detector sounds high and the other stays silent, how likely is a burglary?",
+      "summary": "Pearl's 1985 example of a four-state hypothesis (burglary, equipment malfunction, both, neither) observed by two three-level detectors. Latris must give his beliefs after the first detector's high sound, and after the second detector's silence, which lowers the chance of a burglary from 30.5% to 8.14%.",
+      "citation": "Pearl, J. (1985). Bayes decision methods. Technical Report CSD-850023, Cognitive Systems Laboratory, UCLA.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The prior (.099, .009, .001, .891) is Example 3's and the detector matrix Example 2's (pp. 7-8).",
+        "Pearl's second set of beliefs is rounded by hand from α(4.95, .238, .20, 0): the exact values are .9187, .0441 and .0371, so the published checks allow one in the third decimal.",
+        "Pearl's 30.5% and 8.14% are the sums of the two burglary states; each state is checked on its own.",
+        "An AI compared each value with a scan of the report; no person has yet."
+      ],
+      "checked": {
+        "ai": 8
+      },
+      "reproduced": 8,
+      "checks": [
+        {
+          "claim": "P(no burglary, malfunction | detector 1 high)",
+          "expected": 0.694,
+          "actual": 0.694249649368864,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 3, p. 9: P(H | e1) = (.694, .277, .028, 0).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(burglary, no malfunction | detector 1 high)",
+          "expected": 0.277,
+          "actual": 0.2776998597475456,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 3, p. 9: P(H | e1) = (.694, .277, .028, 0).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(burglary and malfunction | detector 1 high)",
+          "expected": 0.028,
+          "actual": 0.028050490883590466,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 3, p. 9: P(H | e1) = (.694, .277, .028, 0).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(no burglary, no malfunction | detector 1 high)",
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 3, p. 9: P(H | e1) = (.694, .277, .028, 0).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(no burglary, malfunction | detector 1 high, detector 2 silent)",
+          "expected": 0.919,
+          "actual": 0.918776449625065,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 3, p. 9: P(H | e1, e2) = (.919, .0439, .0375, 0).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(burglary, no malfunction | detector 1 high, detector 2 silent)",
+          "expected": 0.0439,
+          "actual": 0.04410126958200312,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 3, p. 9: P(H | e1, e2) = (.919, .0439, .0375, 0).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(burglary and malfunction | detector 1 high, detector 2 silent)",
+          "expected": 0.0375,
+          "actual": 0.037122280792931915,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 3, p. 9: P(H | e1, e2) = (.919, .0439, .0375, 0).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(no burglary, no malfunction | detector 1 high, detector 2 silent)",
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 3, p. 9: P(H | e1, e2) = (.919, .0439, .0375, 0).",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "pearl-1985-detectors/report.html",
+        "explorer": "pearl-1985-detectors/explorer.html"
+      }
+    },
+    {
+      "id": "pearl-1985-holmes",
+      "title": "Pearl's burglar alarm (Mr Holmes)",
+      "model_type": "bn",
+      "question": "Has there been a burglary, and will Holmes's daughter call?",
+      "summary": "Pearl's 1985 story of Mr Holmes and his alarm: a sound alarm, then two unreliable neighbours' testimony entered as likelihood ratios, then a prediction of whether his daughter will phone. Latris must give each number Pearl works out by hand.",
+      "citation": "Pearl, J. (1985). Bayes decision methods. Technical Report CSD-850023, Cognitive Systems Laboratory, UCLA.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "P(alarm | burglary) = .95, P(alarm | no burglary) = .01 and P(burglary) = 1e-4 are Example 1 (p. 4); the daughter calls with probability .7 if the alarm sounds and never otherwise (p. 15).",
+        "Watson's and Gibbons's testimony is entered as the likelihood vector Pearl derives for it, (36, 1) on the alarm (p. 13), rather than as separate nodes, as he does.",
+        "Page numbers are the report's own. On p. 17 the complement of .2686 is misprinted .7394 and given correctly, .7314, on the next line.",
+        "An AI compared each value with a scan of the report; no person has yet."
+      ],
+      "checked": {
+        "ai": 5
+      },
+      "reproduced": 5,
+      "checks": [
+        {
+          "claim": "P(burglary | alarm sounds)",
+          "expected": 0.00941,
+          "actual": 0.009411531602932436,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 1, p. 5: P(Burglary | Alarm) = .00941.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(alarm sounds), before any testimony",
+          "expected": 0.0101,
+          "actual": 0.010094,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), p. 16: P(S) = (.0101, .9899).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(alarm sounded | Watson's and Gibbons's testimony)",
+          "expected": 0.2686,
+          "actual": 0.26851894272476706,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), p. 17: P(S | e) = (.2686, .7314).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(burglary | Watson's and Gibbons's testimony)",
+          "expected": 0.00253,
+          "actual": 0.002530869215024127,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 5, p. 14: P(H | G, W) = (.00253, .99747).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(daughter calls | the testimony)",
+          "expected": 0.188,
+          "actual": 0.1879632599073369,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (1985), Example 6, p. 17: P(D | e) = .188.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "pearl-1985-holmes/report.html",
+        "explorer": "pearl-1985-holmes/explorer.html"
+      }
+    },
+    {
+      "id": "pearl-backdoor",
+      "title": "Pearl's back-door example",
+      "model_type": "dag",
+      "question": "Which variables must be adjusted for to estimate the effect of Xi on Xj?",
+      "summary": "The eight-variable diagram Pearl uses to define the back-door criterion. Latris must accept the two adjustment sets Pearl gives, reject the two he says give a biased estimate, and find exactly the minimal sufficient sets.",
+      "citation": "Pearl, J. (2009). Causality: Models, Reasoning, and Inference (2nd ed.). Cambridge University Press. ISBN 978-0-521-89560-6.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The links are those of Figure 3.4 (p. 80).",
+        "Pearl names {X3, X4} and {X4, X5} as examples; {X1, X4} and {X2, X4} are also minimal, as the exhaustive search finds.",
+        "The X3 → Xj check is not in the book: it uses the same diagram to check that minimal sets of different sizes are all found ({X1} alone, or {X2, X4} or {X4, X5}).",
+        "An AI compared the diagram and each claim with a copy of the book; no person has yet."
+      ],
+      "checked": {
+        "ai": 6
+      },
+      "reproduced": 6,
+      "checks": [
+        {
+          "claim": "{X3, X4} meets the back-door criterion",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), §3.3.1, p. 79, on Figure 3.4.",
+          "checked": "ai"
+        },
+        {
+          "claim": "{X4, X5} meets the back-door criterion",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), §3.3.1, p. 79, on Figure 3.4.",
+          "checked": "ai"
+        },
+        {
+          "claim": "{X4} alone does not: it leaves the path Xi, X3, X1, X4, X2, X5, Xj open",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), §3.3.1, p. 79, on Figure 3.4.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Adjusting for {X6} gives a biased estimate",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), caption of Figure 3.4, p. 80.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The minimal sufficient adjustment sets Latris finds",
+          "expected": [
+            [
+              "X1",
+              "X4"
+            ],
+            [
+              "X2",
+              "X4"
+            ],
+            [
+              "X3",
+              "X4"
+            ],
+            [
+              "X4",
+              "X5"
+            ]
+          ],
+          "actual": [
+            [
+              "X1",
+              "X4"
+            ],
+            [
+              "X2",
+              "X4"
+            ],
+            [
+              "X3",
+              "X4"
+            ],
+            [
+              "X4",
+              "X5"
+            ]
+          ],
+          "passed": true,
+          "basis": "exact",
+          "where": "Every subset of the non-descendants of Xi tested against Definition 3.3.1 (p. 79), keeping those with no valid proper subset.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The minimal sufficient adjustment sets for the effect of X3 on Xj, which differ in size",
+          "expected": [
+            [
+              "X1"
+            ],
+            [
+              "X2",
+              "X4"
+            ],
+            [
+              "X4",
+              "X5"
+            ]
+          ],
+          "actual": [
+            [
+              "X1"
+            ],
+            [
+              "X2",
+              "X4"
+            ],
+            [
+              "X4",
+              "X5"
+            ]
+          ],
+          "passed": true,
+          "basis": "exact",
+          "where": "Every subset of the non-descendants of X3 tested against Definition 3.3.1 (p. 79), keeping those with no valid proper subset.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "pearl-backdoor/report.html",
+        "explorer": "pearl-backdoor/explorer.html"
+      }
+    },
+    {
+      "id": "pearl-front-door",
+      "title": "Pearl's front-door example (smoking and the genotype theory)",
+      "model_type": "bn",
+      "question": "Would smoking raise or lower the risk of lung cancer, if a hidden genotype might cause both?",
+      "summary": "Pearl's worked example of the front-door criterion. Table 3.1's hypothetical data are built into a network with a hidden genotype; Latris must reproduce the table, then, by intervening on smoking, give the effects Pearl calculates with the front-door formula: cancer in 45.25% of people made to smoke and 49.75% of people kept from it.",
+      "citation": "Pearl, J. (2009). Causality: Models, Reasoning, and Inference (2nd ed.), §3.3.3. Cambridge University Press. ISBN 978-0-521-89560-6.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The diagram is Figure 3.5 (p. 81): X → Z → Y with a hidden U → X and U → Y. Table 3.1 and the diagram don't fix the hidden genotype; here it decides who smokes (P(genotype) = .5, smoking = genotype). By Theorem 3.3.4 any choice consistent with both gives the same effect of intervening, which is what this replication checks.",
+        "Pearl calculates the effect with the front-door formula (3.29) on the observed data; Latris gets it by intervening in the network (graph surgery). The two must agree, and the test suite repeats the formula.",
+        "The contrast between observing smoking (85.25% get cancer) and intervening on it (45.25%) is the point of the example: the table was crafted to support the genotype theory.",
+        "An AI compared the data and each value with a copy of the book; no person has yet."
+      ],
+      "checked": {
+        "ai": 11
+      },
+      "reproduced": 11,
+      "checks": [
+        {
+          "claim": "P(cancer | do(smoking))",
+          "expected": 0.4525,
+          "actual": 0.45250000000000007,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), equation (3.30), p. 84.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | do(no smoking))",
+          "expected": 0.4975,
+          "actual": 0.4975,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), equation (3.30), p. 84.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | non-smokers, no tar)",
+          "expected": 0.1,
+          "actual": 0.1,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), Table 3.1 (p. 84).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | smokers, no tar)",
+          "expected": 0.9,
+          "actual": 0.9,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), Table 3.1 (p. 84).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | non-smokers, tar)",
+          "expected": 0.05,
+          "actual": 0.05,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), Table 3.1 (p. 84).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | smokers, tar)",
+          "expected": 0.85,
+          "actual": 0.85,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), Table 3.1 (p. 84).",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(tar | smoker)",
+          "expected": 0.95,
+          "actual": 0.95,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), p. 83: 95% of smokers have developed high levels of tar.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(tar | non-smoker)",
+          "expected": 0.05,
+          "actual": 0.05,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), p. 83: 5% of nonsmokers have developed high levels of tar.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | tar)",
+          "expected": 0.81,
+          "actual": 0.8099999999999999,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), p. 83: 81% of subjects with tar deposits have developed lung cancer.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | no tar)",
+          "expected": 0.14,
+          "actual": 0.14,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), p. 83: compared to only 14% among those with no tar deposits.",
+          "checked": "ai"
+        },
+        {
+          "claim": "P(cancer | smoker), as observed",
+          "expected": 0.8525,
+          "actual": 0.8525,
+          "passed": true,
+          "basis": "exact",
+          "where": "From Table 3.1: .95 × .85 + .05 × .90.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "pearl-front-door/report.html",
+        "explorer": "pearl-front-door/explorer.html"
+      }
+    },
+    {
+      "id": "pearl-sprinkler",
+      "title": "Pearl's sprinkler network",
+      "model_type": "dag",
+      "question": "When are rain and the sprinkler independent?",
+      "summary": "The five-variable network Pearl uses to introduce d-separation. Latris must agree with each independence he reads off it: the season separates rain from the sprinkler, a slippery pavement makes them dependent again, and the wet pavement shields slipperiness from everything before it.",
+      "citation": "Pearl, J. (2009). Causality: Models, Reasoning, and Inference (2nd ed.), §1.2. Cambridge University Press. ISBN 978-0-521-89560-6.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The links are those of Figure 1.2 (p. 15). Pearl draws it as a Bayesian network; only its structure is checked here, as a DAG, because the book gives no probabilities for it.",
+        "An AI compared the diagram and each claim with a copy of the book; no person has yet."
+      ],
+      "checked": {
+        "ai": 4
+      },
+      "reproduced": 4,
+      "checks": [
+        {
+          "claim": "Rain and sprinkler are d-separated by the season",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), §1.2.3, p. 17: X = {X2} and Y = {X3} are d-separated by Z = {X1}.",
+          "checked": "ai"
+        },
+        {
+          "claim": "but not by the season and a slippery pavement",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), §1.2.3, p. 17: X and Y are not d-separated by Z' = {X1, X5}.",
+          "checked": "ai"
+        },
+        {
+          "claim": "nor by the season and a wet pavement",
+          "expected": false,
+          "actual": false,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), §1.2.3, p. 17: finding that the pavement is wet or slippery renders X2 and X3 dependent.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Knowing the pavement is wet makes slipperiness independent of season, rain and sprinkler",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "basis": "published",
+          "where": "Pearl (2009), p. 15: knowing X4 renders X5 independent of {X1, X2, X3}.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "pearl-sprinkler/report.html",
+        "explorer": "pearl-sprinkler/explorer.html"
+      }
+    },
+    {
+      "id": "sir-epidemic",
+      "title": "Kermack–McKendrick SIR epidemic",
+      "model_type": "sd",
+      "question": "How many people does an epidemic with a reproduction number of 2 infect, and how high does it peak?",
+      "summary": "The classic susceptible–infectious–recovered model (Kermack and McKendrick's constant-rate case) in a population of a million. The paper shows the epidemic turns when the susceptible population falls to a threshold, and gives the relation that fixes its final size; Latris's simulation must land on both.",
+      "citation": "Kermack, W. O. & McKendrick, A. G. (1927). A contribution to the mathematical theory of epidemics. Proceedings of the Royal Society of London, Series A, 115(772), 700-721.",
+      "doi": "10.1098/rspa.1927.0118",
+      "url": null,
+      "notes": [
+        "The model is the paper's equations (29), p. 713, with κ written as a contact rate divided by the population.",
+        "A recorded run keeps 200 points (here 1.5 days apart); the peak is read from the parabola through the highest three, which adds about 1e-4 of error the simulation itself doesn't have, hence the looser tolerances there.",
+        "The final size is read at day 300, when fewer than one person is still infectious.",
+        "Not replicated: the paper's approximate solution (equations 30 to 32) and its fit to the 1905-06 Bombay plague.",
+        "An AI compared the equations and relations with a copy of the paper; no person has yet."
+      ],
+      "checked": {
+        "ai": 3
+      },
+      "reproduced": 3,
+      "checks": [
+        {
+          "claim": "Susceptible people left when infections peak (the threshold l/κ)",
+          "expected": 500000.0,
+          "actual": 499194.86522344267,
+          "passed": true,
+          "basis": "published",
+          "where": "Kermack & McKendrick (1927), p. 715: the maximum occurs when x = l/κ, the threshold density. Here l = 0.25 a day and κ = 0.5 a day / 1,000,000 people.",
+          "checked": "ai"
+        },
+        {
+          "claim": "People ever infected, once the epidemic is over (day 300)",
+          "expected": 796815.5528253908,
+          "actual": 796816.0,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "Kermack & McKendrick (1927), p. 713: log(x₀/x) = (κ/l) z. At the end nobody is infectious, so z = N − x; solved for z.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Most people infectious at once",
+          "expected": 153431.40974502754,
+          "actual": 153448.63019578313,
+          "passed": true,
+          "basis": "closed_form",
+          "where": "The same relation at the peak, where x = l/κ (p. 715): y = N − x − (l/κ) log(x₀ κ / l).",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "sir-epidemic/report.html",
+        "explorer": "sir-epidemic/explorer.html"
+      }
+    },
+    {
+      "id": "system-archetypes",
+      "title": "Senge's system archetypes",
+      "model_type": "cld",
+      "question": "Which feedback loops make up each of Senge's nine system archetypes?",
+      "summary": "All nine system archetypes from The Fifth Discipline, drawn as causal loop diagrams. Each is defined by its loops, so for each archetype Latris must find every loop and classify it as reinforcing or balancing, as Senge's diagram marks it.",
+      "citation": "Senge, P. M. (2006). The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed.; first published 1990). Doubleday/Currency. ISBN 978-0-385-51725-6.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "Factor names are Senge's. Where two archetypes use the same name (Condition, Growing action) the archetype is added in brackets, because each factor in a project needs its own name.",
+        "Senge prints no sign on the links; the + and − here are our reading of his descriptions, chosen to give the loop types he marks. What is checked is that Latris finds exactly the loops he draws and classifies them as he does.",
+        "In Escalation the two balancing loops share the factor 'Results of A relative to B'. Senge describes the whole as a reinforcing spiral, but it is not a separate elementary loop, and his diagram marks only the two balances.",
+        "Delays are recorded in the link descriptions; they don't change a loop's type and are not checked.",
+        "An AI compared each diagram with a copy of the book; no person has yet."
+      ],
+      "checked": {
+        "ai": 18
+      },
+      "reproduced": 18,
+      "checks": [
+        {
+          "claim": "Balancing Process with Delay: reinforcing loops",
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Balancing Process with Delay: the structure diagram marks no reinforcing loops (snowball symbols).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Balancing Process with Delay: balancing loops",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Balancing Process with Delay: the structure diagram marks one balancing loop (balance symbol).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Limits to Growth: reinforcing loops",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Limits to Growth: the structure diagram marks one reinforcing loop (snowball symbol).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Limits to Growth: balancing loops",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Limits to Growth: the structure diagram marks one balancing loop (balance symbol).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Shifting the Burden: reinforcing loops",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Shifting the Burden: the structure diagram marks one reinforcing loop (snowball symbol).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Shifting the Burden: balancing loops",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Shifting the Burden: the structure diagram marks two balancing loops (balance symbols).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Eroding Goals: reinforcing loops",
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Eroding Goals: the structure diagram marks no reinforcing loops (snowball symbols).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Eroding Goals: balancing loops",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Eroding Goals: the structure diagram marks two balancing loops (balance symbols).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Escalation: reinforcing loops",
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Escalation: the structure diagram marks no reinforcing loops (snowball symbols).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Escalation: balancing loops",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Escalation: the structure diagram marks two balancing loops (balance symbols).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Success to the Successful: reinforcing loops",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Success to the Successful: the structure diagram marks two reinforcing loops (snowball symbols).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Success to the Successful: balancing loops",
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Success to the Successful: the structure diagram marks no balancing loops (balance symbols).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Tragedy of the Commons: reinforcing loops",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Tragedy of the Commons: the structure diagram marks two reinforcing loops (snowball symbols).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Tragedy of the Commons: balancing loops",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Tragedy of the Commons: the structure diagram marks two balancing loops (balance symbols).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Fixes That Fail: reinforcing loops",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Fixes That Fail: the structure diagram marks one reinforcing loop (snowball symbol).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Fixes That Fail: balancing loops",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Fixes That Fail: the structure diagram marks one balancing loop (balance symbol).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Growth and Underinvestment: reinforcing loops",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Growth and Underinvestment: the structure diagram marks one reinforcing loop (snowball symbol).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Growth and Underinvestment: balancing loops",
+          "expected": 2.0,
+          "actual": 2.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Senge (2006), Appendix 2, Growth and Underinvestment: the structure diagram marks two balancing loops (balance symbols).",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "system-archetypes/report.html",
+        "explorer": "system-archetypes/explorer.html"
+      }
+    },
+    {
+      "id": "texaco-pennzoil",
+      "title": "Clemen's Texaco-Pennzoil decision",
+      "model_type": "decision_tree",
+      "question": "Should Pennzoil accept Texaco's $2 billion, or counteroffer?",
+      "summary": "The decision-analysis classic of Hugh Liedtke, Pennzoil's chairman, weighing Texaco's $2 billion settlement offer against a $5 billion counteroffer and the risk of a final court award. Latris must roll the tree back to Clemen's expected value and choices.",
+      "citation": "Clemen, R. T. & Reilly, T. (2014). Making Hard Decisions with DecisionTools (3rd ed.), the Texaco-Pennzoil example. South-Western Cengage Learning; first published in Clemen, R. T. (1991), Making Hard Decisions, PWS-Kent.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "NOT YET CHECKED AGAINST THE SOURCE. The structure, probabilities and amounts are Clemen's as commonly cited, entered from memory; Clemen's own expected value for the counteroffer, about $4.63 billion, should be added as a published check once compared with the book.",
+        "The expected values are exact roll-backs of the tree, repeated in the test suite without Latris."
+      ],
+      "checked": {
+        "no": 4
+      },
+      "reproduced": 4,
+      "checks": [
+        {
+          "claim": "Expected value of counteroffering $5bn ($bn)",
+          "expected": 4.6348,
+          "actual": 4.6348,
+          "passed": true,
+          "basis": "exact",
+          "where": "Rolling back the tree: a court award is worth 0.2 × 10.3 + 0.5 × 5 + 0.3 × 0; the counteroffer 0.17 × 5 + 0.50 × court + 0.33 × max(3, court).",
+          "checked": "no"
+        },
+        {
+          "claim": "Expected value of a final court award ($bn)",
+          "expected": 4.5600000000000005,
+          "actual": 4.5600000000000005,
+          "passed": true,
+          "basis": "exact",
+          "where": "Rolling back the tree: a court award is worth 0.2 × 10.3 + 0.5 × 5 + 0.3 × 0; the counteroffer 0.17 × 5 + 0.50 × court + 0.33 × max(3, court).",
+          "checked": "no"
+        },
+        {
+          "claim": "Liedtke's best first move",
+          "expected": "Counteroffer $5bn",
+          "actual": "Counteroffer $5bn",
+          "passed": true,
+          "basis": "exact",
+          "where": "Rolling back the tree: a court award is worth 0.2 × 10.3 + 0.5 × 5 + 0.3 × 0; the counteroffer 0.17 × 5 + 0.50 × court + 0.33 × max(3, court).",
+          "checked": "no"
+        },
+        {
+          "claim": "If Texaco counteroffers $3bn",
+          "expected": "Refuse",
+          "actual": "Refuse",
+          "passed": true,
+          "basis": "exact",
+          "where": "Rolling back the tree: a court award is worth 0.2 × 10.3 + 0.5 × 5 + 0.3 × 0; the counteroffer 0.17 × 5 + 0.50 × court + 0.33 × max(3, court). Refusing (4.56) beats $3bn.",
+          "checked": "no"
+        }
+      ],
+      "artifacts": {
+        "report": "texaco-pennzoil/report.html",
+        "explorer": "texaco-pennzoil/explorer.html"
+      }
+    },
+    {
+      "id": "van-evera-tests",
+      "title": "Van Evera's four process-tracing tests",
+      "model_type": "theory_of_change",
+      "question": "How much does each kind of test move belief in a causal link?",
+      "summary": "Van Evera's straw-in-the-wind, hoop, smoking-gun and doubly decisive tests, read as likelihood ratios as Bennett sets out. Each link starts at even odds; passing or failing its test must give the exact posterior, and each test must be classified as its type.",
+      "citation": "Van Evera, S. (1997). Guide to Methods for Students of Political Science. Cornell University Press (the four tests); Bennett, A. (2015). Disciplining our conjectures: systematizing process tracing with Bayesian analysis. In Bennett & Checkel (eds), Process Tracing, Cambridge University Press (the Bayesian reading).",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The tests' probabilities are illustrative, chosen to fall in each of Van Evera's four corners.",
+        "NOT YET CHECKED AGAINST THE SOURCE: the test typology and its Bayesian reading are as commonly stated; compare with Van Evera (1997) and Bennett (2015)."
+      ],
+      "checked": {
+        "no": 8
+      },
+      "reproduced": 8,
+      "checks": [
+        {
+          "claim": "P(E|H) = 0.6, P(E|not H) = 0.4 is a straw in the wind test",
+          "expected": "straw in the wind",
+          "actual": "straw in the wind",
+          "passed": true,
+          "basis": "exact",
+          "where": "Van Evera's types by certainty P(E|H) and uniqueness 1 - P(E|not H); Latris's thresholds are certain at 0.8 or more, unique at 0.2 or less.",
+          "checked": "no"
+        },
+        {
+          "claim": "Posterior after the straw in the wind test is passed",
+          "expected": 0.5999999999999999,
+          "actual": 0.5999999999999999,
+          "passed": true,
+          "basis": "exact",
+          "where": "Odds 1 × P(E|H)/P(E|not H) = 1.5; posterior = odds / (1 + odds).",
+          "checked": "no"
+        },
+        {
+          "claim": "P(E|H) = 0.95, P(E|not H) = 0.6 is a hoop test",
+          "expected": "hoop",
+          "actual": "hoop",
+          "passed": true,
+          "basis": "exact",
+          "where": "Van Evera's types by certainty P(E|H) and uniqueness 1 - P(E|not H); Latris's thresholds are certain at 0.8 or more, unique at 0.2 or less.",
+          "checked": "no"
+        },
+        {
+          "claim": "Posterior after the hoop test is failed",
+          "expected": 0.11111111111111122,
+          "actual": 0.11111111111111122,
+          "passed": true,
+          "basis": "exact",
+          "where": "Odds 1 × (1-P(E|H))/(1-P(E|not H)) = 0.125; posterior = odds / (1 + odds).",
+          "checked": "no"
+        },
+        {
+          "claim": "P(E|H) = 0.3, P(E|not H) = 0.02 is a smoking gun test",
+          "expected": "smoking gun",
+          "actual": "smoking gun",
+          "passed": true,
+          "basis": "exact",
+          "where": "Van Evera's types by certainty P(E|H) and uniqueness 1 - P(E|not H); Latris's thresholds are certain at 0.8 or more, unique at 0.2 or less.",
+          "checked": "no"
+        },
+        {
+          "claim": "Posterior after the smoking gun test is passed",
+          "expected": 0.9375,
+          "actual": 0.9375,
+          "passed": true,
+          "basis": "exact",
+          "where": "Odds 1 × P(E|H)/P(E|not H) = 15; posterior = odds / (1 + odds).",
+          "checked": "no"
+        },
+        {
+          "claim": "P(E|H) = 0.9, P(E|not H) = 0.1 is a doubly decisive test",
+          "expected": "doubly decisive",
+          "actual": "doubly decisive",
+          "passed": true,
+          "basis": "exact",
+          "where": "Van Evera's types by certainty P(E|H) and uniqueness 1 - P(E|not H); Latris's thresholds are certain at 0.8 or more, unique at 0.2 or less.",
+          "checked": "no"
+        },
+        {
+          "claim": "Posterior after the doubly decisive test is passed",
+          "expected": 0.9,
+          "actual": 0.9,
+          "passed": true,
+          "basis": "exact",
+          "where": "Odds 1 × P(E|H)/P(E|not H) = 9; posterior = odds / (1 + odds).",
+          "checked": "no"
+        }
+      ],
+      "artifacts": {
+        "report": "van-evera-tests/report.html",
+        "explorer": "van-evera-tests/explorer.html"
+      }
+    }
+  ]
+}
