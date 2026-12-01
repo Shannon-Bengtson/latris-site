@@ -372,7 +372,7 @@ img { max-width: 100%; }
 }
 .menu-btn svg { width: 18px; height: 18px; }
 
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .header-inner { flex-wrap: wrap; padding-block: 14px; }
   .menu-btn { display: inline-flex; }
   .nav {
