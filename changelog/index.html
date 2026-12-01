@@ -68,6 +68,105 @@
       <article class="prose-card prose">
         <!-- @changelog:start -->
 <!-- Generated from the latris repo's git history by tools/build.py --changelog. Don't edit by hand. -->
+<h2 id="v0.21.0"><a href="https://github.com/Shannon-Bengtson/latris/commit/a53f98d9f07dd210fd67de6e6bc7fd8d1d1a45c1">0.21.0</a> <span class="status-pill">1 December 2026</span></h2>
+<ul>
+  <li>Worked example: remove steps for timed Markov values; describe the survival clock option</li>
+  <li>Markov, estimation and adjustment sets: fixes from review (#108, #109, #111)</li>
+  <li>Library: a failed load can be tried again; the catalogue says what a model needs</li>
+  <li>Roadmap: effect-estimation hand-off and reusable library models; help on chat links</li>
+  <li>Help: connected chat apps in Accounts &amp; Signing In</li>
+  <li>Library: a project started from a textbook model records nothing as a person's</li>
+  <li>Docs catch up with the week's merges</li>
+  <li>Flexsurv-bc: fetch the GPL data from flexsurv instead of shipping them</li>
+  <li>Library help: the app's Frame stage shows the model a project started from</li>
+  <li>Survival extrapolation for Markov models, and ranges on hazards</li>
+  <li>Markov: probabilities from survival distributions, and tunnel states</li>
+  <li>Replications: a built project records nothing as a person's</li>
+  <li>System dynamics: calibration to data (#35); the lynx-hare replication</li>
+  <li>Library: start a project from a textbook model (init --from, /api/library)</li>
+  <li>Markov: values for a range of cycles (#38), counting at each cycle's end (#89)</li>
+  <li>Markov values for a range of cycles (#38) and counting at each cycle's end</li>
+  <li>ITS count models and seasonality (#91); build specs learn BN tables from data (#92)</li>
+  <li>Build specs learn Bayesian network tables from data (#92); ALARM replication</li>
+  <li>Interrupted time series: count models, the impact model, and seasonality</li>
+  <li>Replications: a seminal model for every kind of analysis (26 replications, 240 checks)</li>
+  <li>Docs: roadmap keeps only planned work, linked to issues; every PR updates the docs</li>
+  <li>Replications: Hernán &amp; Robins's NHEFS estimate, the NRC three-motor tree, and a record of the work</li>
+  <li>Docs catch up with November's changes</li>
+  <li>Chancellor-hiv: point the counting note at #89</li>
+  <li>Replications: Heuer's ACH matrix; pressure tank and Chancellor checked against fetched sources</li>
+  <li>Help: the home page's top bar, sidebar and folders that open</li>
+  <li>Replications: a seminal model for every remaining kind of analysis</li>
+  <li>Cite Tian, Paz &amp; Pearl's Theorem 2 for the adjustment-set search</li>
+  <li>DAG: find every minimal adjustment set, of any size</li>
+  <li>Share links: carry source checks, re-verify them, and mark prose stale</li>
+  <li>DAG: return every minimal adjustment set, of any size</li>
+  <li>Replications: Lotka-Volterra and Kosko's Kissinger cognitive map</li>
+  <li>Replications: Korb &amp; Nicholson's networks and Pearl's 1985 examples</li>
+  <li>Replications: Pearl's front-door and sprinkler examples, all nine archetypes</li>
+  <li>Replications: expected values checked against the original sources</li>
+  <li>Replications: textbook models checked against their known results</li>
+  <li>Worked example regenerated after merging main</li>
+  <li>Type checks give the same answer on Python 3.11 and 3.12</li>
+  <li>FCM weight: a Formalise value in the manifest and its own route</li>
+  <li>Narrow the last broad excepts; load_model reports bad YAML as a ValueError</li>
+  <li>Coverage floor 92 (measured 93.4%); every route is tested</li>
+  <li>Worked example regenerated on the merged hardening work</li>
+  <li>Report tables: escape a driver's reason and a quantity's source once</li>
+  <li>Argument map: type the decisive-objection check for a map with no conclusion</li>
+  <li>Markov rewards refuse a non-finite cost or utility</li>
+  <li>Lineage index: the fallback parent is the branch split from most recently</li>
+  <li>Server: --reload reloads</li>
+  <li>Plugin tests for the bow-tie; no empty barrier ranking</li>
+  <li>Operations tests for elicitation; same-day sessions keep their own files</li>
+  <li>Type the interaction adoption filter with "failed"</li>
+  <li>Plugin tests for Markov and the shared PSA sections; two report fixes</li>
+  <li>Completeness mark-added refuses a factor that doesn't exist</li>
+  <li>Say a target matched neither a factor nor a link</li>
+  <li>Choose a/an properly in generated messages</li>
+  <li>Plugin tests for FCM steady state, DAG estimate, ACH, argument map and md helpers</li>
+  <li>Chain follow-up steps target an element, not a bound assumption</li>
+  <li>Element history keeps one entry per line when it trims to the word budget</li>
+  <li>Name the model type's own command when Monte Carlo has no ranges</li>
+  <li>latris doctor reports the identity commits will use</li>
+  <li>Check AI call inputs against the prompt schema in run_call</li>
+  <li>Refuse a non-finite decision-tree payoff or branch value</li>
+  <li>Refuse a blank node label when adding or renaming</li>
+  <li>Fault tree: split load_tree() into inputs, event problems and reach (#76, #77)</li>
+  <li>Type fixes: a variable reused for a different record type</li>
+  <li>Narrow the broad except clauses, and log the deliberate ones</li>
+  <li>Event tree plugin: one claims function per report section</li>
+  <li>Process tracing: split analyse() into link and pathway rows (#76, #77)</li>
+  <li>Theory of change: split analyse() into links, sources, reach and pathways (#76, #77)</li>
+  <li>Event tree: split load_tree() and analyse() into named steps (#76, #77)</li>
+  <li>Markov PSA: split markov_psa() into CEAC, rows, decision and drivers (#76, #77)</li>
+  <li>SD Monte Carlo: split monte_carlo() into sampling, runs and summaries (#76, #77)</li>
+  <li>Worked example covers 33 more commands</li>
+  <li>Decision tree: split load_tree() into its structure checks</li>
+  <li>Share link: split export_spec() into the spec's parts (#76, #77)</li>
+  <li>Equation model: split load() into its checks (#76, #77)</li>
+  <li>Risk uncertainty: one target resolver per model type (#76, #77)</li>
+  <li>Argument map: split analyse() and label() into named steps (#76, #77)</li>
+  <li>AI command tests: prompts, interactions, keys, config and the confirm paths</li>
+  <li>Estimation: split estimate() into its checks, adjustment and fit steps (#76, #77)</li>
+  <li>Compose routes tested; data links are committed, unknown methods refused</li>
+  <li>Fetch-source route tested; an unreachable source is a 422, not a 500</li>
+  <li>Markov, decision-tree, ACH, MCDA, event-tree and fault-tree routes tested; roles refuse links</li>
+  <li>Bow-tie routes tested; a range missing a bound is a 422, not a 404</li>
+  <li>SD fast path: send a non-finite literal to the pint path</li>
+  <li>Bow-tie: split load_bow_tie and analyse into named steps</li>
+  <li>Type fixes: read-only edge protocols, typed validators and provenance helpers</li>
+  <li>Elicit commands: tests for flags and errors; an unknown session id no longer matches</li>
+  <li>SD fast path re-checks every equation node before generating code</li>
+  <li>Data engine: test every transform; fix the bugs the tests found</li>
+  <li>Test every CLI command's --help and bad-argument path; fix three crashes</li>
+  <li>Telemetry upload accepts only https, or http to localhost</li>
+  <li>Test semantic diffs of the substrate and evidence; fix three gaps</li>
+  <li>Test maturity round trips across every artifact store</li>
+  <li>Health check: audit only what latris installs; list the least-covered files; coverage floor 86</li>
+  <li>BN explanation and Monte Carlo analyses take interventions in a spec</li>
+  <li>Readiness starts at Frame; help describes the seven stages</li>
+</ul>
 <h2 id="v0.20.0"><a href="https://github.com/Shannon-Bengtson/latris/commit/0e6df1bf96ecc8cc1be9248dd009f1c4c94b39f6">0.20.0</a> <span class="status-pill">27 November 2026</span></h2>
 <ul>
   <li>Worked example regenerated; result-heading tests follow the step grouping</li>
