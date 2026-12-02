@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>System dynamics in Latris: simulation, uncertainty and loop dominance</title>
-  <meta name="description" content="How Latris treats system dynamics: the Forrester and Sterman tradition, unit-checked stock-and-flow simulation, delays, Latin-hypercube uncertainty, sensitivity, Loops That Matter, model testing, and the limits." />
+  <meta name="description" content="How Latris treats system dynamics: the Forrester and Sterman tradition, unit-checked stock-and-flow simulation, delays, Latin-hypercube uncertainty, sensitivity, Loops That Matter, calibration to data, model testing, and the limits." />
   <link rel="canonical" href="https://latris.app/formalisms/sd/" />
   <meta property="og:site_name" content="Latris" />
   <meta property="og:title" content="System dynamics: the scientific basis" />
@@ -77,7 +77,7 @@
           <tr><th scope="row">Numbers</th><td>Initial values, constants, lookup tables and equations, all unit-checked.</td></tr>
           <tr><th scope="row">Output</th><td>Trajectories over time, under scenarios, with uncertainty bands, sensitivities and the loops that drive the behaviour.</td></tr>
           <tr><th scope="row">Causal standing</th><td>Quantitative simulation of the claimed mechanism. A scenario intervenes on the model; whether the world would respond the same way depends on the structure being right.</td></tr>
-          <tr><th scope="row">In Latris</th><td>Unit-checked simulation, standard delay structures, scenarios with provenance, Latin-hypercube Monte Carlo, one-at-a-time sensitivity, and Loops That Matter.</td></tr>
+          <tr><th scope="row">In Latris</th><td>Unit-checked simulation, standard delay structures, scenarios with provenance, Latin-hypercube Monte Carlo, one-at-a-time sensitivity, Loops That Matter, and calibration to data.</td></tr>
         </table>
 
         <h2 id="lineage">Where it comes from</h2>
@@ -143,8 +143,12 @@
           link argued, sourced, checkable and open to challenge.
           <strong>Parameter verification</strong> is supported by provenance on
           every value, and <strong>sensitivity</strong> by the analyses above.
-          Behaviour-reproduction tests against historical data, extreme-condition
-          tests and calibration are not implemented.
+          <strong>Calibration</strong> fits chosen constants and starting values
+          to a dataset's series, with each fitted series set against the data
+          and a caution where the fit stays far off (Oliva 2003 treats
+          calibration as a test in its own right). Formal
+          behaviour-reproduction statistics and extreme-condition tests are
+          not implemented.
         </p>
 
         <h2 id="implemented">What Latris implements</h2>
@@ -155,11 +159,12 @@
           <li><strong>Uncertainty:</strong> seeded Latin-hypercube sampling with percentile bands and Spearman rank correlations.</li>
           <li><strong>Sensitivity:</strong> one-at-a-time swings across each uncertain value's 5th to 95th percentile.</li>
           <li><strong>Loop dominance:</strong> Loops That Matter scores at every step, with dominant loops flagged.</li>
+          <li><strong>Calibration:</strong> least squares (trust-region reflective; Branch, Coleman and Li 1999), on the linear or log scale, fits named constants and stocks' starting values to a dataset's series, with standard errors and cautions for too few points, values at a bound and parameters the data can't tell apart. Values a person elicited or verified are never fitted; an applied estimate is marked data-derived and cites the fit. The lynx-hare replication reproduces Carpenter's (2018) fit of the Lotka-Volterra model to the Hudson's Bay pelts.</li>
         </ul>
 
         <h2 id="limits">What it doesn't do</h2>
         <ul>
-          <li>No calibration to data and no behaviour-reproduction or extreme-condition testing.</li>
+          <li>Calibration fits numbers, not structure. Its intervals are local approximations, errors are assumed independent over time, and there are no priors or time-varying parameters. No formal behaviour-reproduction statistics or extreme-condition testing.</li>
           <li>The adaptive option is RK45 under a step cap, not the classical fixed-step RK4 of Vensim and Stella.</li>
           <li>Monte Carlo is capped at 1,000 runs and reports rank correlations only. Sensitivity here is one-at-a-time; apportioning the result's variance among the uncertain values is the separate global sensitivity analysis (Sobol indices, Morris screening).</li>
           <li>Loop dominance enumerates loops exhaustively up to 500; larger models would need the strongest-path search, which isn't implemented. Scores are zero when stocks stop changing: the method explains change, not equilibrium.</li>
@@ -182,6 +187,8 @@
           <li><span class="status-pill on">Implemented</span>Schoenberg, W., Davidsen, P., &amp; Eberlein, R. (2020). Understanding model behavior using the Loops that Matter method. <em>System Dynamics Review</em>, 36(2), 158–190.</li>
           <li><span class="status-pill on">Implemented</span>Schoenberg, W., Hayward, J., &amp; Eberlein, R. (2023). Revised flow-to-stock link score for Loops That Matter. <em>System Dynamics Review</em>.</li>
           <li><span class="status-pill on">Implemented</span>McKay, M. D., Beckman, R. J., &amp; Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. <em>Technometrics</em>, 21(2), 239–245.</li>
+          <li><span class="status-pill on">Implemented</span>Branch, M. A., Coleman, T. F., &amp; Li, Y. (1999). A subspace, interior, and conjugate gradient method for large-scale bound-constrained minimization problems. <em>SIAM Journal on Scientific Computing</em>, 21(1), 1–23.</li>
+          <li><span class="status-pill on">Implemented</span>Oliva, R. (2003). Model calibration as a testing strategy for system dynamics models. <em>European Journal of Operational Research</em>, 151(3), 552–568.</li>
           <li><span class="status-pill later">Context</span>Forrester, J. W., &amp; Senge, P. M. (1980). Tests for building confidence in system dynamics models. <em>TIMS Studies in the Management Sciences</em>, 14, 209–228.</li>
           <li><span class="status-pill later">Context</span>Barlas, Y. (1996). Formal aspects of model validity and validation in system dynamics. <em>System Dynamics Review</em>, 12(3), 183–210.</li>
           <li><span class="status-pill later">Context</span>Sterman, J. D. (2000). <em>Business Dynamics</em>, ch. 21, Truth and beauty: validation and model testing.</li>

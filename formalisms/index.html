@@ -95,7 +95,7 @@
               <tr><td>Once this happens, how does it play out, and how often does it end badly?</td><td><a href="#event-tree">Event tree</a></td><td>Risk and safety</td><td>Yes/no branches; dependence only where stated</td></tr>
               <tr><td>Which option should we choose, given what we care about?</td><td><a href="#mcda">Multi-criteria decision analysis</a></td><td>Decisions</td><td>Additive and linear; weights are judgements</td></tr>
               <tr><td>What should we do, given what we don't know, and is it worth finding out more first?</td><td><a href="#decision-tree">Decision tree</a></td><td>Decisions</td><td>Risk-neutral expected value</td></tr>
-              <tr><td>What does each option cost and achieve over years?</td><td><a href="#markov">Markov cohort model</a></td><td>Decisions</td><td>Memoryless; a cohort average</td></tr>
+              <tr><td>What does each option cost and achieve over years?</td><td><a href="#markov">Markov cohort model</a></td><td>Decisions</td><td>A cohort average; time in a state counts only where you say</td></tr>
               <tr><td>Which explanation does the evidence fail to rule out?</td><td><a href="#ach">Analysis of competing hypotheses</a></td><td>Arguments</td><td>Orders hypotheses; doesn't say how likely</td></tr>
               <tr><td>Does the case hold up, and what does it rest on?</td><td><a href="#argument-map">Argument map</a></td><td>Arguments</td><td>Qualitative; reasons aren't weighed</td></tr>
               <tr><td>What do the equations give for these inputs, and how far can the answer be trusted?</td><td><a href="#equation-model">Equation model</a></td><td>Equations</td><td>Balanced units don't make a formula right</td></tr>
@@ -194,7 +194,7 @@
         <ul>
           <li><strong>Reach for it when:</strong> the behaviour over time is the question (accumulation, delays, tipping points, capacity trade-offs) and you're prepared to defend equations and parameters.</li>
           <li><strong>You'll need:</strong> stocks and flows with units that check out, scenario definitions, and, for uncertainty, which parameters are uncertain and by how much.</li>
-          <li><strong>What you get:</strong> trajectories under scenarios, Monte Carlo uncertainty bands, which values the result is most sensitive to, which feedback loop dominates when (the Loops That Matter method), and charts a board can interrogate. Every parameter carries where it came from.</li>
+          <li><strong>What you get:</strong> trajectories under scenarios, Monte Carlo uncertainty bands, which values the result is most sensitive to, which feedback loop dominates when (the Loops That Matter method), calibration of chosen values to observed data, and charts a board can interrogate. Every parameter carries where it came from.</li>
           <li><strong>Honest limit:</strong> the most commitment in this family. A precise answer to the wrong structure is worse than a vague one, so build the CLD first and quantify it once the structure has survived review.</li>
         </ul>
         <p><a href="/formalisms/sd/">Scientific basis: what the arrows mean, lineage, known pitfalls, references →</a></p>
@@ -212,7 +212,7 @@
         <ul>
           <li><strong>Reach for it when:</strong> you have (or are about to collect) observational data and someone will ask whether the estimate is confounded.</li>
           <li><strong>You'll need:</strong> a graph you can defend, every edge a causal claim, plus clarity about what could be measured.</li>
-          <li><strong>What you get:</strong> an identification strategy: d-separation checks and valid adjustment sets, meaning what to control for, or a statement that no small set suffices. With a dataset, the effect itself by adjusted regression, shown beside the unadjusted association.</li>
+          <li><strong>What you get:</strong> an identification strategy: d-separation checks and valid adjustment sets, meaning what to control for, or a statement that no set will do. With a dataset, the effect itself by adjusted regression, shown beside the unadjusted association.</li>
           <li><strong>Honest limit:</strong> identification comes first, and an estimate is causal only if the graph leaves out no common cause and the regression's form is right; the report says so every time. No counterfactuals.</li>
         </ul>
         <p><a href="/formalisms/dag/">Scientific basis: what the arrows mean, lineage, known pitfalls, references →</a></p>
@@ -222,7 +222,7 @@
         <ul>
           <li><strong>Reach for it when:</strong> the question is decision-making under uncertainty over discrete conditions (pass/fail, present/absent, low/medium/high) and evidence arrives piece by piece.</li>
           <li><strong>You'll need:</strong> states for each factor and conditional probability tables, elicited from experts, learned from data, or mixed. Latris keeps the provenance of every cell.</li>
-          <li><strong>What you get:</strong> exact probabilities that update as you enter evidence, including uncertain evidence ("80% sure"); the most likely explanation for what you observed; which unknowns matter most; and, when the tables are estimates, how sure each probability is.</li>
+          <li><strong>What you get:</strong> exact probabilities that update as you enter evidence, including uncertain evidence ("80% sure"); the most likely explanation for what you observed; what follows if you set a factor rather than observe it; which unknowns matter most; and, when the tables are estimates, how sure each probability is.</li>
           <li><strong>Honest limit:</strong> discrete states and exact inference on modest networks. If your variables are continuous and tightly coupled over time, system dynamics is the better fit.</li>
         </ul>
         <p><a href="/formalisms/bn/">Scientific basis: what the arrows mean, lineage, known pitfalls, references →</a></p>
@@ -313,9 +313,9 @@
         <p class="q">"What does each option cost and achieve over years, and is the better one worth its price?"</p>
         <ul>
           <li><strong>Reach for it when:</strong> the options play out over years across a population moving between states, such as well, ill and dead, and the question is what each strategy costs and achieves.</li>
-          <li><strong>You'll need:</strong> the states, transition probabilities per cycle for each strategy, a cost and a utility for each state, a discount rate and a willingness to pay.</li>
+          <li><strong>You'll need:</strong> the states, transition probabilities per cycle for each strategy (typed in, or from a survival curve that can be fitted to patient-level data), a cost and a utility for each state, a discount rate and a willingness to pay.</li>
           <li><strong>What you get:</strong> the cohort's trace over time, discounted costs and outcomes per strategy, and incremental cost-effectiveness: ICERs, dominance and net benefit. With ranges, acceptability curves and the value of information.</li>
-          <li><strong>Honest limit:</strong> memoryless: the chance of moving depends on the current state, not on how long the cohort has been in it. It is a cohort average, not a simulation of individuals.</li>
+          <li><strong>Honest limit:</strong> memoryless unless you say otherwise: the chance of moving depends on the current state, and on how long the cohort has been in it only where a value counts time since entering it (a tunnel state). It is a cohort average, not a simulation of individuals.</li>
         </ul>
         <p><a href="/formalisms/markov/">Scientific basis: methods, references, limits →</a></p>
 

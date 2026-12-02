@@ -269,7 +269,7 @@
               <tr><th scope="row">Fuzzy cognitive map</th><td>A semi-quantitative simulation of the claimed mechanism.</td></tr>
               <tr><th scope="row">System dynamics</th><td>A quantitative simulation of the claimed mechanism. Scenarios intervene on the model, not the world.</td></tr>
               <tr><th scope="row">Causal DAG</th><td>Identification: what would have to be measured for an effect to be estimable. With data, an average effect by adjusted regression, valid only under the graph's assumptions. No counterfactuals.</td></tr>
-              <tr><th scope="row">Bayesian network</th><td>Observational queries: what is likely, given what has been observed.</td></tr>
+              <tr><th scope="row">Bayesian network</th><td>Observational queries: what is likely, given what has been observed. Setting a factor (the do-operator) intervenes on the model, computed from its tables, and is only as causal as its arrows.</td></tr>
               <tr><th scope="row">Equation model</th><td>A quantitative mechanism computed from stated formulas. Changing an input intervenes on the model, and the answer is only as causal as the formulas' sources make it.</td></tr>
               <tr><th scope="row">Theory of change</th><td>Claims about mechanism laid out as a results chain, each step read against its evidence. With data, an impact estimate valid only under its design's assumptions.</td></tr>
               <tr><th scope="row">Fault tree, bow-tie, event tree</th><td>The logic of how a failure occurs, what protects against it and what follows, under stated probabilities. No causal estimation.</td></tr>
@@ -309,9 +309,13 @@
             predictions to check later, and the sensitivity analyses run.
           </p>
           <p>
-            What it doesn't yet do is evaluate a model's performance against
-            data: there's no calibration, no behaviour-reproduction testing and
-            no predictive validation. The model-type pages say where that bites.
+            Testing a model against data is partial. A system dynamics model
+            can be calibrated to observed series, a Markov model's survival
+            curves fitted to patient-level data, a Bayesian network's tables
+            learned from data, and an effect estimated from a dataset on a
+            causal DAG or a theory of change. There's no formal
+            behaviour-reproduction testing and no predictive validation
+            against held-out data. The model-type pages say where that bites.
           </p>
         </div>
       </div>
@@ -330,9 +334,11 @@
             Black-box predictors you can run but can't inspect or defend
             (random forests, gradient boosting, neural networks) and opaque
             structure learning are excluded by design: a method is admitted only
-            if its reasoning stays inspectable. Interventional and
-            counterfactual estimation on DAGs isn't implemented, and Vensim and
-            XMILE import is off the roadmap.
+            if its reasoning stays inspectable. Counterfactual estimation isn't
+            implemented, and interventional estimation goes no further than
+            back-door adjusted regression on a DAG and the two impact designs
+            on a theory of change (interrupted time series and
+            difference-in-differences).
           </p>
         </div>
       </div>

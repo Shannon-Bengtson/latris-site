@@ -75,8 +75,8 @@
         <table class="glance">
           <tr><th scope="row">An arrow claims</th><td>The parent's state changes the probability distribution of the child's state. Together with the child's conditional probability table, the arrows define the joint distribution.</td></tr>
           <tr><th scope="row">Numbers</th><td>Discrete states for every factor and a conditional probability table for each.</td></tr>
-          <tr><th scope="row">Causal standing</th><td>Observational: posterior probabilities given evidence. A causal reading of the arrows is an assumption the modeller makes, not something the network establishes.</td></tr>
-          <tr><th scope="row">In Latris</th><td>Exact inference; hard, soft and likelihood evidence; most likely explanations; parameter learning that respects elicited values; one-way sensitivity; Monte Carlo over uncertain tables.</td></tr>
+          <tr><th scope="row">Causal standing</th><td>Observational: posterior probabilities given evidence. Setting a factor (the do-operator) asks what follows if you make it so, computed from the tables: a causal reading of the arrows is an assumption the modeller makes, not something the network establishes.</td></tr>
+          <tr><th scope="row">In Latris</th><td>Exact inference; hard, soft and likelihood evidence; most likely explanations; interventions and saved scenarios, compared as options; parameter learning that respects elicited values; one-way sensitivity; Monte Carlo over uncertain tables.</td></tr>
         </table>
 
         <h2 id="lineage">Where it comes from</h2>
@@ -137,6 +137,8 @@
           <li><strong>Exact inference</strong> by variable elimination (via pgmpy): posterior marginals for every node given the evidence.</li>
           <li><strong>Evidence:</strong> hard, soft (Jeffrey's rule) and likelihood evidence, per node.</li>
           <li><strong>Most likely explanation:</strong> the most probable joint states (MPE, or MAP over chosen nodes), with how much more likely each state is than its runner-up.</li>
+          <li><strong>Interventions:</strong> setting a factor to a state by Pearl's do-operator: its table becomes certainty in that state, cutting the links from its causes, so its causes' probabilities don't move. Query, explanation, sensitivity and Monte Carlo all take them.</li>
+          <li><strong>Scenarios and options:</strong> saved what-ifs (changed table rows, observations and set factors) that leave the model's own tables untouched, compared with the baseline and each other on the same Monte Carlo draws, so each difference comes with the share of draws where it holds.</li>
           <li><strong>Parameter learning</strong> from discrete data by maximum likelihood or a Bayesian estimator (BDeu prior), protecting elicited rows.</li>
           <li><strong>Noisy-OR</strong> canonical tables.</li>
           <li><strong>Sensitivity:</strong> one-way (tornado) sensitivity of a target over table cells, with each cell's provenance shown; probabilistic sensitivity by Monte Carlo over uncertain rows.</li>
@@ -153,16 +155,20 @@
 
         <h2 id="ladder">On the ladder of causation</h2>
         <p>
-          Latris uses Bayesian networks for the first rung: what is likely,
-          given what has been observed. It doesn't compute interventional
-          (do-operator) queries on them. If you need to know what to adjust
-          for to estimate an effect, that's a question for a
+          Latris uses Bayesian networks mainly for the first rung: what is
+          likely, given what has been observed. A factor can also be set
+          (the do-operator) to ask what follows if you make it so: that's
+          the second rung, but answered from the network's own tables, so
+          it is only as causal as the arrows and the numbers in them. No
+          counterfactuals. If you need to know what to adjust for to
+          estimate an effect from data, that's a question for a
           <a href="/formalisms/dag/">causal DAG</a> on the same factors.
         </p>
 
         <h2 id="references">References</h2>
         <ul class="refs">
           <li><span class="status-pill on">Implemented</span>Pearl, J. (1988). <em>Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference</em>. Morgan Kaufmann.</li>
+          <li><span class="status-pill on">Implemented</span>Pearl, J. (2009). <em>Causality: Models, Reasoning and Inference</em> (2nd ed.). Cambridge University Press. (Interventions: the do-operator.)</li>
           <li><span class="status-pill on">Implemented</span>Fenton, N., &amp; Neil, M. (2018). <em>Risk Assessment and Decision Analysis with Bayesian Networks</em> (2nd ed.). CRC Press.</li>
           <li><span class="status-pill on">Implemented</span>Jeffrey, R. (1965). <em>The Logic of Decision</em>. McGraw-Hill.</li>
           <li><span class="status-pill on">Implemented</span>McKay, M. D., Beckman, R. J., &amp; Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. <em>Technometrics</em>, 21(2), 239–245. (Sampling practice for the Monte Carlo.)</li>
