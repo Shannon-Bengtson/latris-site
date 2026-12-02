@@ -130,6 +130,22 @@
       }
     },
     {
+      "slug": "river-cld",
+      "title": "River health and where to spend on restoration",
+      "domain": "Environment",
+      "formalisms": [
+        "cld"
+      ],
+      "summary": "A causal loop diagram of a stressed river: one reinforcing loop, one openly challenged link, and every cited link checked against a quoted passage of its source.",
+      "question": "What's driving this river's poor condition, and where would restoration money do the most good?",
+      "featured": false,
+      "artifacts": {
+        "report": "river-cld/report.html",
+        "explorer": "river-cld/explorer.html",
+        "story": "river-cld/story.html"
+      }
+    },
+    {
       "slug": "screening-markov",
       "title": "Is the screening programme worth its cost?",
       "domain": "Health economics",
