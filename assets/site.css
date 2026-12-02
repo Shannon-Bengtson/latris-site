@@ -144,6 +144,10 @@ section.band { padding: 60px 0; }
   background: #fff; box-shadow: 0 2px 0 rgba(31, 80, 69, 0.08);
 }
 .shot img { width: 100%; height: auto; display: block; }
+.example-grid.single { display: block; max-width: 760px; }
+/* A live page (an explorer or a report) in the place of a screenshot. */
+.shot.live { margin: 0; }
+.shot.live iframe { display: block; width: 100%; height: 640px; border: 0; background: #f3f1ea; }
 .live-intro { margin-top: 48px; }
 .live-intro h3 { font-size: 24px; margin: 0; }
 .live-demo { margin: 24px 0 0; }
