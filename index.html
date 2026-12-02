@@ -254,6 +254,45 @@
 
     <hr class="rule" />
 
+    <!-- ── From model to pipeline ── -->
+    <section class="band" id="pipeline">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">From model to pipeline</p>
+          <h2 class="reveal">No rewrite between the expert and production.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            A model usually reaches production by being rewritten. The
+            analyst's spreadsheet, or the scientist's research script, becomes
+            a developer's code, written by someone who wasn't there when the
+            formula was chosen. From then on there are two models, and they
+            drift apart.
+          </p>
+          <p>
+            In Latris, the model the expert built is the one the pipeline
+            runs. It declares a contract: the inputs a caller may set and the
+            outputs it returns, with units and valid ranges. A developer
+            calls it by name, pinned to the version someone signed off.
+          </p>
+<div class="prose"><pre><code>import latris
+
+model = latris.load("channel", ref="Signed off")
+model.predict({"flow_depth": 2.5}, require="approved")</code></pre></div>
+          <p>
+            The expert doesn't write production code, and the developer
+            doesn't re-derive the science. The project is a git repository,
+            so it is cloned, pinned and diffed like any other dependency, and
+            a change that would break the calling code is caught before it
+            is deployed.
+          </p>
+          <p><a href="/open-source/pipelines/">Use a model in a pipeline →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
     <!-- ── Who it's for ── -->
     <section class="band">
       <div class="wrap">
@@ -291,7 +330,8 @@
             <p class="who">You write code</p>
             <h3>Developers and agents</h3>
             <p>The engine is open source: a git-native Python CLI and library
-              an agent can drive with no API key.</p>
+              an agent can drive with no API key. Call a finished model from
+              your pipeline, pinned to the version someone signed off.</p>
             <span class="more">Open source →</span>
           </a>
         </div>

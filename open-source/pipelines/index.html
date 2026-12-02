@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Use a Latris model in a pipeline: contract, predict and pinned versions</title>
-  <meta name="description" content="A Latris model can be called from a script or a scheduled job. It declares a contract of inputs and outputs, runs without recording anything, and can be pinned to the version a person signed off." />
+  <meta name="description" content="The model an analyst or scientist built in Latris is the one your code runs, with no rewrite. It declares a contract of inputs and outputs, runs from a script or a scheduled job, and can be pinned to the version a person signed off." />
   <link rel="canonical" href="https://latris.app/open-source/pipelines/" />
   <meta property="og:site_name" content="Latris" />
   <meta property="og:title" content="Use a Latris model in a pipeline" />
@@ -61,11 +61,12 @@
         <p class="eyebrow">Pipelines</p>
         <h1>Use a model in a pipeline.</h1>
         <p class="lead">
-          A model you have built and argued for in Latris can be called from
-          a script, a notebook or a scheduled job. It says which values a
-          caller may set and which results it returns, it runs without
-          recording anything, and every result says which version of the
-          model produced it.
+          The model an expert built and argued for in Latris is the model
+          your code runs. Nobody rewrites it for production. It says which
+          values a caller may set and which results it returns, it runs from
+          a script, a notebook or a scheduled job without recording
+          anything, and every result says which version of the model
+          produced it.
         </p>
       </div>
     </section>
@@ -73,7 +74,36 @@
     <div class="wrap">
       <article class="prose-card prose">
 
-        <h2 id="contract" style="margin-top:0">1. Declare the contract</h2>
+        <h2 id="why" style="margin-top:0">Why not rewrite it?</h2>
+        <p>
+          A model usually reaches production by being rewritten. An analyst
+          builds it in a spreadsheet or a modelling tool, or a scientist
+          writes a script that was never meant to run unattended, and a
+          developer turns it into production code. The developer wasn't
+          there when the formula was chosen, so can't tell a mistake from a
+          deliberate choice. The expert can't review the rewrite. From then
+          on there are two models, and nobody can say which one produced a
+          given number.
+        </p>
+        <p>
+          Latris takes the rewrite out. Each person does the part they know:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Who</th><th scope="col">Does what</th><th scope="col">Doesn't need</th></tr></thead>
+            <tbody>
+              <tr><td>The model's author: an analyst, a scientist, or an AI agent working for one</td><td>Builds the model with its evidence, declares the contract, and marks the version that was signed off</td><td>To write code. In the app, the contract is a form (<strong>Communicate &amp; Use → Use</strong>)</td></tr>
+              <tr><td>The developer</td><td>Clones the project, installs <code>latris</code>, and calls the model by the contract's names</td><td>To know the domain. Units, valid ranges and the review state come with every result</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The project is a git repository of plain text files, so it fits
+          what a software team already does: clone it, pin a version, read
+          the diff, check it in CI.
+        </p>
+
+        <h2 id="contract">1. Declare the contract</h2>
         <p>
           A contract names the model's <strong>inputs</strong> (what a caller
           may set, with units, a default and the range the value is valid
@@ -129,7 +159,14 @@ result["provenance"]["commit"]             # the version that produced it</code>
         </p>
 
         <h2 id="upgrade">4. Move to a newer version safely</h2>
-<pre><code>latris contract diff "Signed off"     # that version against the latest</code></pre>
+<pre><code>$ latris contract diff "Signed off"     # that version against the latest
+Breaking: a caller written against the first version may fail on the second.
+  ✗ input flow_depth was removed
+  + input depth was added</code></pre>
+        <p>
+          Here the model's author renamed an input. Nothing in the pipeline
+          has failed yet: the diff says it would, and why.
+        </p>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">Verdict</th><th scope="col">What it means for a caller</th></tr></thead>
