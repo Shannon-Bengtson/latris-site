@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=b6028b9876" />
+  <link rel="stylesheet" href="/assets/site.css?v=56133ef078" />
   <script src="/assets/site.js?v=18e2c2c135" defer></script>
   <!-- @head:end -->
 </head>
@@ -43,6 +43,7 @@
         <a href="/formalisms/">Models</a>
         <a href="/methods/">Science</a>
         <a href="/ai/">Use with AI</a>
+        <a href="/deploy/">Deploy</a>
         <a href="/examples/">Examples</a>
         <a href="/library/">Library</a>
         <a href="/open-source/" aria-current="page">Open source</a>
@@ -74,33 +75,10 @@
     <div class="wrap">
       <article class="prose-card prose">
 
-        <h2 id="why" style="margin-top:0">Why not rewrite it?</h2>
-        <p>
-          A model usually reaches production by being rewritten. An analyst
-          builds it in a spreadsheet or a modelling tool, or a scientist
-          writes a script that was never meant to run unattended, and a
-          developer turns it into production code. The developer wasn't
-          there when the formula was chosen, so can't tell a mistake from a
-          deliberate choice. The expert can't review the rewrite. From then
-          on there are two models, and nobody can say which one produced a
-          given number.
-        </p>
-        <p>
-          Latris takes the rewrite out. Each person does the part they know:
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Who</th><th scope="col">Does what</th><th scope="col">Doesn't need</th></tr></thead>
-            <tbody>
-              <tr><td>The model's author: an analyst, a scientist, or an AI agent working for one</td><td>Builds the model with its evidence, declares the contract, and marks the version that was signed off</td><td>To write code. In the app, the contract is a form (<strong>Communicate &amp; Use → Use</strong>)</td></tr>
-              <tr><td>The developer</td><td>Clones the project, installs <code>latris</code>, and calls the model by the contract's names</td><td>To know the domain. Units, valid ranges and the review state come with every result</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          The project is a git repository of plain text files, so it fits
-          what a software team already does: clone it, pin a version, read
-          the diff, check it in CI.
+        <p class="callout" style="margin-top:0">
+          New to this? <a href="/deploy/">Deploy a model</a> explains why
+          running the expert's own model beats rewriting it, and who does
+          what. This page is the detail, for the person writing the code.
         </p>
 
         <h2 id="contract">1. Declare the contract</h2>
@@ -122,10 +100,22 @@ latris contract check                 # does it still fit the model?</code></pre
           <strong>Communicate &amp; Use → Use</strong>.
         </p>
 
-        <h2 id="predict">2. Run it</h2>
+        <h2 id="clone">2. Get the project</h2>
+<pre><code>pip install latris
+latris sync login --email you@example.com    # once: a code is emailed to you
+latris sync clone "Channel capacity" channel</code></pre>
+        <p>
+          A project shared from the app is cloned by anyone who has been
+          added to it. What arrives is an ordinary git repository, with
+          every version and milestone. A project that started with
+          <code>latris init</code> already is one: push it wherever your
+          pipeline can clone it from.
+        </p>
+
+        <h2 id="predict">3. Run it</h2>
 <pre><code>import latris
 
-model = latris.load("path/to/project", ref="Signed off")
+model = latris.load("channel", ref="Signed off")
 
 result = model.predict({"flow_depth": 2.5})
 result["outputs"]["discharge"]["value"]    # 24.08
@@ -144,7 +134,7 @@ result["provenance"]["commit"]             # the version that produced it</code>
           <li><strong>A value outside its valid range is used as given, and flagged.</strong> The result carries a warning that it is an extrapolation. Nothing is clamped silently.</li>
         </ul>
 
-        <h2 id="pin">3. Pin a version</h2>
+        <h2 id="pin">4. Pin a version</h2>
         <p>
           A Latris project is a git repository, so a pipeline can run the
           model exactly as it was when someone signed it off, whatever has
@@ -158,7 +148,7 @@ result["provenance"]["commit"]             # the version that produced it</code>
           or <code>--require approved</code>.
         </p>
 
-        <h2 id="upgrade">4. Move to a newer version safely</h2>
+        <h2 id="upgrade">5. Move to a newer version safely</h2>
 <pre><code>$ latris contract diff "Signed off"     # that version against the latest
 Breaking: a caller written against the first version may fail on the second.
   ✗ input flow_depth was removed
@@ -206,7 +196,7 @@ Breaking: a caller written against the first version may fail on the second.
         <ul>
           <li>Inputs are single values. A caller who needs a time series loops over values in their own code.</li>
           <li>A prediction returns the model's point answer. Run the model's Monte Carlo analysis for the spread.</li>
-          <li>There is no hosted endpoint: a pipeline clones the project and calls the library. Pin the latris version as well as the model's.</li>
+          <li>There is no hosted endpoint: a pipeline clones the project and calls the library. Pin the latris version as well as the model's (<code>result["provenance"]["latris_version"]</code> says which one ran).</li>
           <li>A contract doesn't make a model right for a use it wasn't built for. Valid ranges are how a caller learns it has left the ground the evidence covers, so state them.</li>
         </ul>
         <p>
@@ -235,6 +225,7 @@ Breaking: a caller written against the first version may fail on the second.
             <li><a href="/examples/">Examples</a></li>
             <li><a href="/library/">Model library</a></li>
             <li><a href="/for-reviewers/">For reviewers</a></li>
+            <li><a href="/deploy/">Deploy a model</a></li>
             <li><a href="/ai/">Use with AI</a></li>
             <li><a href="https://app.latris.app/">Open Latris</a></li>
           </ul>

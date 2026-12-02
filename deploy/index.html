@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deploy a Latris model: from the expert to production without a rewrite</title>
+  <meta name="description" content="The model an analyst or scientist builds in Latris is the one production runs. It declares its inputs and outputs, a developer clones it and calls it from a pipeline, pinned to the version that was signed off. Nobody rewrites it." />
+  <link rel="canonical" href="https://latris.app/deploy/" />
+  <meta property="og:site_name" content="Latris" />
+  <meta property="og:title" content="Deploy a model without rewriting it" />
+  <meta property="og:description" content="The expert builds and signs off the model. The developer clones it and calls it from a pipeline. It is the same model, so nothing is lost in between." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://latris.app/deploy/" />
+  <meta property="og:image" content="https://latris.app/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- @head:start -->
+  <script>document.documentElement.classList.add('js')</script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f91a76ef1e8144e9bbbbe3bd2412cd1a"}'></script><!-- End Cloudflare Web Analytics -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.png" />
+  <meta name="theme-color" content="#f4f1eb" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css?v=56133ef078" />
+  <script src="/assets/site.js?v=18e2c2c135" defer></script>
+  <!-- @head:end -->
+</head>
+<body>
+  <!-- @header:start -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Latris home">
+        <img src="/latris-wordmark.svg" alt="Latris" width="85" height="26" />
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/formalisms/">Models</a>
+        <a href="/methods/">Science</a>
+        <a href="/ai/">Use with AI</a>
+        <a href="/deploy/" aria-current="page">Deploy</a>
+        <a href="/examples/">Examples</a>
+        <a href="/library/">Library</a>
+        <a href="/open-source/">Open source</a>
+        <a href="/about/">About</a>
+        <a class="btn-nav" href="https://app.latris.app/">Open Latris</a>
+      </nav>
+    </div>
+  </header>
+  <!-- @header:end -->
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Deploy</p>
+        <h1>The model the expert built is the model production runs.</h1>
+        <p class="lead">
+          A model usually reaches production by being rewritten. Someone who
+          knows the domain builds it, and someone who knows the systems
+          builds it again. Latris takes the second build out: the model
+          says what it takes and what it returns, and a developer calls it
+          from a pipeline exactly as it was signed off.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/open-source/pipelines/">The developer's guide →</a>
+          <a class="btn btn-ghost" href="https://app.latris.app/">Open Latris</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── The problem ── -->
+    <section class="band" id="rewrite">
+      <div class="wrap">
+        <p class="eyebrow reveal">The usual handover</p>
+        <h2 class="sec-h reveal">The rewrite is where models go wrong.</h2>
+        <p class="sec-p reveal">
+          An analyst's spreadsheet, or a scientist's script that was never
+          meant to run unattended, is handed to a developer to turn into
+          production code.
+        </p>
+        <div class="points" style="margin-top:28px">
+          <div class="point reveal">
+            <div class="dot"><span style="background:#2a6b5e"></span></div>
+            <h3>The reasons don't come across</h3>
+            <p>The developer wasn't there when the formula was chosen, so
+              can't tell a mistake from a deliberate choice. Tidying up the
+              code can quietly change the science.</p>
+          </div>
+          <div class="point reveal" style="transition-delay:.09s">
+            <div class="dot"><span style="background:#3d8b7a"></span></div>
+            <h3>The expert can't check the result</h3>
+            <p>The person who could spot the error is the one person who
+              can't read the production code. Review stops at the
+              handover.</p>
+          </div>
+          <div class="point reveal" style="transition-delay:.18s">
+            <div class="dot"><span style="background:#c9845e"></span></div>
+            <h3>Two models, drifting apart</h3>
+            <p>The original keeps changing and the rewrite doesn't, or the
+              other way round. Later, nobody can say which one produced a
+              given number.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Who does what ── -->
+    <section class="band" id="roles">
+      <div class="wrap">
+        <p class="eyebrow reveal">With Latris</p>
+        <h2 class="sec-h reveal">Each person does the part they know.</h2>
+        <p class="sec-p reveal">
+          There is one model. The person who built it keeps owning it, and
+          the person who runs it never has to open it.
+        </p>
+        <div class="cards reveal">
+          <div class="card">
+            <p class="who">You know the domain</p>
+            <h3>Analysts and scientists</h3>
+            <p>Build the model with its evidence, in the app or with your AI.
+              In <strong>Use</strong>, say which values a caller may set and
+              which results come back: Latris drafts this from the model and
+              you prune it. Mark the version you signed off.</p>
+            <p><strong>No code.</strong> The contract is a form.</p>
+          </div>
+          <div class="card">
+            <p class="who">You run the systems</p>
+            <h3>Developers and engineers</h3>
+            <p>Clone the project, install the open-source library, and call
+              the model by the names in its contract. Units, valid ranges
+              and the review state come back with every result.</p>
+            <p><strong>No domain knowledge.</strong> You don't read the
+              model, and you don't re-derive it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── The steps ── -->
+    <section class="band" id="steps">
+      <div class="wrap">
+        <p class="eyebrow reveal">From model to pipeline</p>
+        <h2 class="sec-h reveal">Four steps, and none of them is a rewrite.</h2>
+        <div class="cards reveal">
+          <div class="card">
+            <div class="step-n">1</div>
+            <p class="who">The model's author</p>
+            <h3>Declare the contract</h3>
+            <p>The inputs a caller may set, each with units, a default and
+              the range it is valid over, and the outputs that come back.
+              The names stay the same when a factor is renamed.</p>
+          </div>
+          <div class="card">
+            <div class="step-n">2</div>
+            <p class="who">The model's author</p>
+            <h3>Sign off a version</h3>
+            <p>Mark a milestone, such as "Signed off", and say whether it
+              is reviewed or approved. The model can keep changing: the
+              milestone doesn't move.</p>
+          </div>
+          <div class="card">
+            <div class="step-n">3</div>
+            <p class="who">The developer</p>
+            <h3>Clone it and call it</h3>
+            <p>One command fetches the project. A few lines of Python, or
+              one on the command line, run the model on the signed-off
+              version. Nothing is written back.</p>
+          </div>
+          <div class="card">
+            <div class="step-n">4</div>
+            <p class="who">The developer</p>
+            <h3>Upgrade on purpose</h3>
+            <p>When the model moves on, one command says whether the new
+              version would break the calling code, change its answers, or
+              neither.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── What the developer writes ── -->
+    <section class="band" id="code">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">What the developer writes</p>
+          <h2 class="reveal">Clone, load, predict.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            The example is a real model from the
+            <a href="/library/">library</a>, Manning's formula for the flow
+            a channel can carry, in a project called Channel capacity.
+          </p>
+<div class="prose"><pre><code>pip install latris
+latris sync clone "Channel capacity" channel</code></pre></div>
+<div class="prose"><pre><code>import latris
+
+model = latris.load("channel", ref="Signed off")
+result = model.predict({"flow_depth": 2.5}, require="approved")
+
+result["outputs"]["discharge"]["value"]    # 24.08
+result["outputs"]["discharge"]["units"]    # "m**3/s"
+result["warnings"]                         # [] here
+result["provenance"]["commit"]             # the version that produced it</code></pre></div>
+          <p>
+            <code>require="approved"</code> is the gate: the call is refused
+            unless that version was approved. Leave it out and the review
+            state is reported with the result instead.
+          </p>
+          <p>
+            There is no service to call and nothing to keep running. The
+            engine is <a href="/open-source/">open source</a>, and the
+            pipeline runs the model itself, wherever Python runs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── What comes back ── -->
+    <section class="band" id="result">
+      <div class="wrap">
+        <p class="eyebrow reveal">With every number</p>
+        <h2 class="sec-h reveal">A result that says what it is.</h2>
+        <div class="points" style="margin-top:28px">
+          <div class="point reveal">
+            <div class="dot"><span style="background:#2a6b5e"></span></div>
+            <h3>Units are checked</h3>
+            <p>Give a depth as <code>"250 cm"</code> where the model works
+              in metres and it is converted. Give it in seconds and the call
+              is refused.</p>
+          </div>
+          <div class="point reveal" style="transition-delay:.09s">
+            <div class="dot"><span style="background:#3d8b7a"></span></div>
+            <h3>Extrapolation is flagged</h3>
+            <p>A value outside the range the author said the model is valid
+              over is used as given, with a warning. Nothing is clamped
+              silently. An impossible value, such as a probability above 1,
+              is refused.</p>
+          </div>
+          <div class="point reveal" style="transition-delay:.18s">
+            <div class="dot"><span style="background:#c9845e"></span></div>
+            <h3>The version is on the record</h3>
+            <p>Each result names the exact version of the model that
+              produced it, the contract it was called through, and whether
+              that version was reviewed or approved.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Fits engineering ── -->
+    <section class="band" id="engineering">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">For the engineering team</p>
+          <h2 class="reveal">It behaves like any other dependency.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            A Latris project is a git repository of plain text files. A
+            model made by someone who has never used git still has a
+            commit for every change, and the developer gets all of it:
+            clone it, pin a version, read the diff, check it in CI.
+          </p>
+          <p>
+            When the model's author changes something, the contract says
+            what kind of change it is:
+          </p>
+<div class="prose"><pre><code>$ latris contract diff "Signed off"
+Breaking: a caller written against the first version may fail on the second.
+  ✗ input flow_depth was removed
+  + input depth was added</code></pre></div>
+          <p>
+            The command exits 1 on a breaking change, so a CI job can
+            refuse the upgrade. A change that adds something optional is
+            reported as compatible, and a change to the model behind an
+            unchanged contract as internal: the code still works, and the
+            answers may differ.
+          </p>
+          <p><a href="/open-source/pipelines/">Contracts, pinning and upgrades in detail →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Which models, limits ── -->
+    <section class="band" id="scope">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">What can be deployed</p>
+          <h2 class="reveal">Every model that computes an answer.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            Ten of the fifteen <a href="/formalisms/">model types</a> can be
+            called this way: equation models, system dynamics, Bayesian
+            networks, fuzzy cognitive maps, fault trees, bow-ties, event
+            trees, decision trees, Markov cohort models and multi-criteria
+            decision analysis. The other five (causal loop diagrams, causal
+            DAGs, theories of change, competing hypotheses and argument
+            maps) have nothing to compute from inputs, so they have no
+            contract.
+            <a href="/open-source/pipelines/#types">What each one takes and returns</a>.
+          </p>
+          <p>
+            The limits are stated too. Inputs are single values, not time
+            series. A call returns the model's point answer, not its
+            spread. And a contract doesn't make a model right for a use it
+            wasn't built for: the valid ranges are how a caller learns it
+            has left the ground the evidence covers.
+            <a href="/open-source/pipelines/#limits">Honest limits</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2>Build it once. Run it as built.</h2>
+        <p>
+          Start with a model you already have to hand over, or open one
+          from the library and call it from a script.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://app.latris.app/">Open Latris →</a>
+          <a class="btn btn-ghost" href="/open-source/pipelines/">The developer's guide</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- @footer:start -->
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <img src="/latris-wordmark.svg" alt="Latris" width="72" height="22" />
+        <p>Models that show their evidence.</p>
+        <p>© 2026 Latris · Made in Australia</p>
+      </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/how-it-works/">How it works</a></li>
+            <li><a href="/formalisms/">Which model?</a></li>
+            <li><a href="/methods/">Scientific basis</a></li>
+            <li><a href="/examples/">Examples</a></li>
+            <li><a href="/library/">Model library</a></li>
+            <li><a href="/for-reviewers/">For reviewers</a></li>
+            <li><a href="/deploy/" aria-current="page">Deploy a model</a></li>
+            <li><a href="/ai/">Use with AI</a></li>
+            <li><a href="https://app.latris.app/">Open Latris</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open source</h2>
+          <ul>
+            <li><a href="/open-source/">Library and CLI</a></li>
+            <li><a href="/open-source/pipelines/">Use in a pipeline</a></li>
+            <li><a href="/methods/reference/">Methods reference</a></li>
+            <li><a href="/changelog/">Changelog</a></li>
+            <li><a href="https://github.com/Shannon-Bengtson/latris">GitHub</a></li>
+            <li><a href="https://pypi.org/project/latris/">PyPI</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Latris</h2>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/about/#contact">Contact</a></li>
+            <li><a href="/support/">Support</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
+          </ul>
+        </div>
+    </div>
+  </footer>
+  <!-- @footer:end -->
+</body>
+</html>
