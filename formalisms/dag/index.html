@@ -78,7 +78,7 @@
           <tr><th scope="row">A missing arrow claims</th><td>No direct effect. These absences are the graph's strongest assumptions.</td></tr>
           <tr><th scope="row">Numbers</th><td>None for identification. With a dataset, an average effect with its confidence interval.</td></tr>
           <tr><th scope="row">Causal standing</th><td>Identification of interventional questions: which variables to condition on so that an effect could be estimated from observational data. An estimate from data is causal only under the graph's assumptions.</td></tr>
-          <tr><th scope="row">In Latris</th><td>Acyclicity enforced; d-separation queries; Markov blankets; path enumeration with each path classified; minimal backdoor adjustment sets; effect estimation by adjusted regression.</td></tr>
+          <tr><th scope="row">In Latris</th><td>Acyclicity enforced; d-separation queries; Markov blankets; path enumeration with each path classified; every minimal backdoor adjustment set; effect estimation by adjusted regression.</td></tr>
         </table>
 
         <h2 id="lineage">Where it comes from</h2>
@@ -134,7 +134,7 @@
           <li><strong>d-separation:</strong> whether two variables are independent given a conditioning set, by Bayes-Ball (Shachter 1998).</li>
           <li><strong>Markov blankets</strong> of any variable.</li>
           <li><strong>Path enumeration</strong> between two variables, each path classified by its chain, fork and collider structure.</li>
-          <li><strong>Adjustment sets:</strong> minimal sufficient sets by the backdoor criterion (Pearl 2009), or a statement that no adjustment is needed.</li>
+          <li><strong>Adjustment sets:</strong> every minimal sufficient set by the backdoor criterion (Pearl 2009), of any size, searched among the ancestors of treatment and outcome (Tian, Paz &amp; Pearl 1998, Theorem 2); or a statement that no adjustment is needed, or that no set exists.</li>
           <li><strong>Effect estimation:</strong> with a dataset, the average effect of one factor on another by backdoor adjustment: the smallest valid set made only of measured factors (or a set you give, checked against the graph), then outcome regression (Hernán &amp; Robins 2020). Ordinary least squares with robust standard errors (MacKinnon &amp; White 1985) for a numeric outcome; logistic regression, as an odds ratio and an average marginal effect, for a two-valued one. The unadjusted association is reported beside it. If every valid set needs a factor the dataset doesn't measure, Latris names what to measure and estimates nothing.</li>
         </ul>
 
@@ -142,7 +142,7 @@
         <ul>
           <li>An estimate is causal only if the graph leaves out no common cause of treatment and outcome, the regression's form is right (linear or logistic, additive, no effect modification) and positivity holds. The report states these every time.</li>
           <li>Complete cases only, and one numeric or two-valued treatment at a time. No g-computation, inverse-probability weighting or instrumental variables, and no counterfactuals.</li>
-          <li>Minimal adjustment sets are listed up to three variables; the search for a set the dataset measures goes to six. If none exists, Latris says so rather than searching further.</li>
+          <li>The search for every minimal adjustment set stops at sets of 10 variables or after 50,000 candidate sets, and says so when it does: a larger minimal set may then exist. The search for a set the dataset measures goes to six variables.</li>
           <li>No latent or unobserved variables, and no front-door or instrumental-variable identification.</li>
           <li>Analyses run on the causal links only; other kinds of link in the model are ignored.</li>
         </ul>
@@ -163,6 +163,7 @@
           <li><span class="status-pill on">Implemented</span>Hernán, M. A., &amp; Robins, J. M. (2020). <em>Causal Inference: What If</em>. Chapman &amp; Hall/CRC.</li>
           <li><span class="status-pill on">Implemented</span>MacKinnon, J. G., &amp; White, H. (1985). Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties. <em>Journal of Econometrics</em>, 29(3), 305–325.</li>
           <li><span class="status-pill on">Implemented</span>Seabold, S., &amp; Perktold, J. (2010). statsmodels: Econometric and statistical modeling with Python. <em>Proceedings of the 9th Python in Science Conference</em>.</li>
+          <li><span class="status-pill on">Implemented</span>Tian, J., Paz, A., &amp; Pearl, J. (1998). <em>Finding Minimal D-separators</em>. Technical Report R-254, Cognitive Systems Laboratory, UCLA.</li>
           <li><span class="status-pill on">Implemented</span>Shachter, R. D. (1998). Bayes-Ball: The rational pastime. <em>Proceedings of the 14th Conference on Uncertainty in Artificial Intelligence</em>.</li>
           <li><span class="status-pill later">Context</span>Greenland, S., Pearl, J., &amp; Robins, J. M. (1999). Causal diagrams for epidemiologic research. <em>Epidemiology</em>, 10(1), 37–48.</li>
           <li><span class="status-pill later">Context</span>Textor, J., van der Zander, B., Gilthorpe, M. S., Liśkiewicz, M., &amp; Ellison, G. T. H. (2016). Robust causal inference using directed acyclic graphs: the R package "dagitty". <em>International Journal of Epidemiology</em>, 45(6), 1887–1894.</li>
