@@ -106,6 +106,7 @@
         <noscript>
           <ul>
             <li><a href="/examples/gallery/sepsis-bn/report.html">Sepsis risk on the ward</a> (Bayesian network)</li>
+            <li><a href="/examples/gallery/river-cld/report.html">River health and where to spend on restoration</a> (causal loop diagram)</li>
             <li><a href="/examples/gallery/fisheries-sd/report.html">A fishery under quota pressure</a> (system dynamics)</li>
             <li><a href="/examples/gallery/air-quality-dag/report.html">Traffic restrictions and respiratory health</a> (causal DAG)</li>
             <li><a href="/examples/gallery/policy-fcm/report.html">An EV subsidy in the regional transport system</a> (fuzzy cognitive map)</li>
@@ -177,17 +178,10 @@
             </p>
           </div>
         </div>
-        <div class="reveal" style="transition-delay:.08s">
-          <div class="shot crop">
-            <picture>
-              <source srcset="/assets/nhefs-estimate.webp" type="image/webp" />
-              <img src="/assets/nhefs-estimate.png" width="1365" height="1706" loading="lazy"
-                   alt="The results section of the report: the effect of quitting smoking on weight gain, adjusted (3.463, 95% interval 2.536 to 4.389) and unadjusted (2.541, 1.584 to 3.497), with what was adjusted for and the assumptions the estimate depends on" />
-            </picture>
-          </div>
-          <p class="shot-cap">The report's result: the adjusted and unadjusted
-            estimates, what was adjusted for, and what the answer assumes.</p>
-        </div>
+        <figure class="shot live reveal" style="transition-delay:.08s">
+          <iframe src="/library/models/hernan-nhefs/report.html#what-the-analysis-shows" title="The live report: the effect of quitting smoking on weight gain"
+            loading="lazy"></iframe>
+        </figure>
       </div>
       <div class="wrap">
         <h3 class="cluster-h reveal" style="margin-top:48px">Where to look in the live model</h3>
