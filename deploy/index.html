@@ -167,7 +167,8 @@
             <p class="who">The model's author</p>
             <h3>Sign off a version</h3>
             <p>Mark a milestone, such as "Signed off", and say whether it
-              is reviewed or approved. The model can keep changing: the
+              is reviewed or approved. The model can keep changing, and
+              alternatives can branch off as versions of their own: the
               milestone doesn't move.</p>
           </div>
           <div class="card">
@@ -175,8 +176,9 @@
             <p class="who">The developer</p>
             <h3>Clone it and call it</h3>
             <p>One command fetches the project. A few lines of Python, or
-              one on the command line, run the model on the signed-off
-              version. Nothing is written back.</p>
+              one on the command line, run the model, naming the version
+              and the milestone that was signed off. Nothing is written
+              back.</p>
           </div>
           <div class="card">
             <div class="step-n">4</div>
@@ -209,7 +211,7 @@
 latris sync clone "Channel capacity" channel</code></pre></div>
 <div class="prose"><pre><code>import latris
 
-model = latris.load("channel", ref="Signed off")
+model = latris.load("channel", version="Baseline", milestone="Signed off")
 result = model.predict({"flow_depth": 2.5}, require="approved")
 
 result["outputs"]["discharge"]["value"]    # 24.08
@@ -225,6 +227,59 @@ result["provenance"]["commit"]             # the version that produced it</code>
             There is no service to call and nothing to keep running. The
             engine is <a href="/open-source/">open source</a>, and the
             pipeline runs the model itself, wherever Python runs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Naming exactly what runs ── -->
+    <section class="band" id="pin">
+      <div class="wrap">
+        <p class="eyebrow reveal">Pinning</p>
+        <h2 class="sec-h reveal">Say exactly which model you mean.</h2>
+        <p class="sec-p reveal">
+          "The channel model" isn't a specification. A pipeline names three
+          things, and Latris records each one so that it can.
+        </p>
+        <div class="cards reveal">
+          <div class="card">
+            <p class="who">Which line of work</p>
+            <h3>The version</h3>
+            <p>A model can have several versions side by side: the
+              baseline, a what-if, the option the client preferred. Each
+              has a name, and each is a branch in the project's git
+              history.</p>
+            <p><code>version="Baseline"</code></p>
+          </div>
+          <div class="card">
+            <p class="who">Which save of it</p>
+            <h3>The milestone</h3>
+            <p>The point on that version someone put their name to, with
+              whether it was reviewed or approved. Work carries on after
+              it; the milestone stays where it was.</p>
+            <p><code>milestone="Signed off"</code></p>
+          </div>
+          <div class="card">
+            <p class="who">Which engine</p>
+            <h3>The latris version</h3>
+            <p>Every milestone records the latris it was marked with, so
+              the pipeline installs the engine the model was signed off
+              on. Run an older one and every result says so.</p>
+            <p><code>latris==0.23.0</code></p>
+          </div>
+        </div>
+        <div class="prose reveal" style="max-width:860px;margin-top:22px">
+<pre><code>$ latris contract show --version "Baseline" --milestone "Signed off"
+  …
+version 'Baseline'
+milestone 'Signed off' (approved)
+commit 72d071aabc · written with latris 0.23.0</code></pre>
+          <p>
+            One command prints all of it, ready to copy into the
+            pipeline's configuration. The same names work in a fresh
+            clone, with nothing checked out by hand.
           </p>
         </div>
       </div>
@@ -256,9 +311,10 @@ result["provenance"]["commit"]             # the version that produced it</code>
           <div class="point reveal" style="transition-delay:.18s">
             <div class="dot"><span style="background:#c9845e"></span></div>
             <h3>The version is on the record</h3>
-            <p>Each result names the exact version of the model that
-              produced it, the contract it was called through, and whether
-              that version was reviewed or approved.</p>
+            <p>Each result names the exact commit that produced it, the
+              contract it was called through, whether that version was
+              reviewed or approved, and the latris it was written with
+              beside the one that ran it.</p>
           </div>
         </div>
       </div>
@@ -278,7 +334,8 @@ result["provenance"]["commit"]             # the version that produced it</code>
             A Latris project is a git repository of plain text files. A
             model made by someone who has never used git still has a
             commit for every change, and the developer gets all of it:
-            clone it, pin a version, read the diff, check it in CI.
+            clone it, pin a version and a milestone, read the diff, check
+            it in CI.
           </p>
           <p>
             When the model's author changes something, the contract says

@@ -274,11 +274,12 @@
             In Latris, the model the expert built is the one the pipeline
             runs. It declares a contract: the inputs a caller may set and the
             outputs it returns, with units and valid ranges. A developer
-            calls it by name, pinned to the version someone signed off.
+            calls it by name, pinned to the version and the milestone
+            someone signed off.
           </p>
 <div class="prose"><pre><code>import latris
 
-model = latris.load("channel", ref="Signed off")
+model = latris.load("channel", version="Baseline", milestone="Signed off")
 model.predict({"flow_depth": 2.5}, require="approved")</code></pre></div>
           <p>
             The expert doesn't write production code, and the developer

@@ -115,7 +115,7 @@ latris sync clone "Channel capacity" channel</code></pre>
         <h2 id="predict">3. Run it</h2>
 <pre><code>import latris
 
-model = latris.load("channel", ref="Signed off")
+model = latris.load("channel", version="Baseline", milestone="Signed off")
 
 result = model.predict({"flow_depth": 2.5})
 result["outputs"]["discharge"]["value"]    # 24.08
@@ -138,9 +138,29 @@ result["provenance"]["commit"]             # the version that produced it</code>
         <p>
           A Latris project is a git repository, so a pipeline can run the
           model exactly as it was when someone signed it off, whatever has
-          changed since. <code>ref</code> takes a milestone's name, a
-          version's name or a commit.
+          changed since. Name three things:
         </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">What</th><th scope="col">How you name it</th><th scope="col">What it is</th></tr></thead>
+            <tbody>
+              <tr><td>The version</td><td><code>version="Baseline"</code><br /><code>--version "Baseline"</code></td><td>One line of work on the model, by its name. A project can hold several side by side; each is a git branch.</td></tr>
+              <tr><td>The milestone</td><td><code>milestone="Signed off"</code><br /><code>--milestone "Signed off"</code></td><td>The save on that version someone signed off. Left out, you get the version's latest save.</td></tr>
+              <tr><td>The latris version</td><td><code>latris==0.23.0</code> in your requirements</td><td>The engine the milestone was marked with. Latris records it; <code>model.written_with</code> and <code>result["provenance"]["written_with"]</code> report it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+<pre><code>$ latris contract show --version "Baseline" --milestone "Signed off"
+  …
+version 'Baseline'
+milestone 'Signed off' (approved)
+commit 72d071aabc · written with latris 0.23.0</code></pre>
+        <ul>
+          <li><strong>A milestone alone</strong> works when only one version has a milestone of that name. If two do, the call is refused until you name the version: it never picks one for you.</li>
+          <li><strong>A fresh clone resolves the same names.</strong> Versions other than the default one aren't checked out by a clone; they are found all the same.</li>
+          <li><strong>Running an older latris</strong> than the model was signed off with adds a warning to every result, naming the version to install. It isn't refused.</li>
+          <li><strong><code>ref</code> is the loose form</strong>: a milestone's name, a version's name or a commit, whichever matches.</li>
+        </ul>
         <p>
           Predict never refuses a version for being unreviewed. It reports
           the review state with the result, and a pipeline that wants a gate
@@ -149,7 +169,7 @@ result["provenance"]["commit"]             # the version that produced it</code>
         </p>
 
         <h2 id="upgrade">5. Move to a newer version safely</h2>
-<pre><code>$ latris contract diff "Signed off"     # that version against the latest
+<pre><code>$ latris contract diff "Signed off"     # that milestone against the latest
 Breaking: a caller written against the first version may fail on the second.
   ✗ input flow_depth was removed
   + input depth was added</code></pre>
@@ -196,7 +216,8 @@ Breaking: a caller written against the first version may fail on the second.
         <ul>
           <li>Inputs are single values. A caller who needs a time series loops over values in their own code.</li>
           <li>A prediction returns the model's point answer. Run the model's Monte Carlo analysis for the spread.</li>
-          <li>There is no hosted endpoint: a pipeline clones the project and calls the library. Pin the latris version as well as the model's (<code>result["provenance"]["latris_version"]</code> says which one ran).</li>
+          <li>There is no hosted endpoint: a pipeline clones the project and calls the library. Pin the latris version as well as the model's.</li>
+          <li>A model signed off before latris 0.23 has no recorded latris version: <code>written_with</code> is empty, and you ask its author.</li>
           <li>A contract doesn't make a model right for a use it wasn't built for. Valid ranges are how a caller learns it has left the ground the evidence covers, so state them.</li>
         </ul>
         <p>
