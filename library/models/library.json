@@ -1,6 +1,6 @@
 {
   "generated_by": "latris-examples tools/build_library.py",
-  "latris_version": "0.21.0",
+  "latris_version": "0.23.0",
   "models": [
     {
       "id": "alarm-learning",
@@ -207,6 +207,187 @@
       "artifacts": {
         "report": "alarm-learning/report.html",
         "explorer": "alarm-learning/explorer.html"
+      }
+    },
+    {
+      "id": "angelis-colorectal-mcda",
+      "title": "Angelis et al.: three treatments for metastatic colorectal cancer (MCDA)",
+      "model_type": "mcda",
+      "question": "Which of three treatments for metastatic colorectal cancer offers the most value?",
+      "summary": "The decision-conference model of Angelis, Montibeller, Hochhauser & Kanavos (2017): cetuximab, panitumumab and aflibercept with FOLFIRI valued on nine criteria, with swing weights between a lower and a higher reference level. Latris must give the paper's overall values and ranking from its printed scores and weights, and the weights at which the ranking changes.",
+      "citation": "Angelis, A., Montibeller, G., Hochhauser, D. & Kanavos, P. (2017). Multiple criteria decision analysis in the context of health technology assessment: a simulation exercise on metastatic colorectal cancer with multiple stakeholders in the English setting. BMC Medical Informatics and Decision Making 17(1), 149.",
+      "doi": "10.1186/s12911-017-0524-3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5658981/",
+      "notes": [
+        "The scores entered are the paper's value scores (Table 6), not the raw performances (Table 5). The paper's value functions were elicited with MACBETH and most are not straight lines, and Latris scores on straight lines only, so it cannot derive them from the raw measures.",
+        "The paper's scales run between two reference levels, not limits: aflibercept's rate of grade 4 adverse events is worse than the lower level and scores -117.9. Latris held a score beyond its scale at the end of the scale; a criterion can now say its ends are reference levels (`extend: true`, `latris mcda criterion --extend`), added for this replication (https://github.com/Shannon-Bengtson/latris/issues/106).",
+        "Table 6 prints the weights as whole numbers (29, 13, 5, 23, 6, 2, 3, 7, 12), which give totals of 14.5, 45.8 and 42.7, not the printed 14.4, 45.7 and 42.3. The sensitivity analysis prints eight of them to one decimal (28.9, 4.8, 23.3, 5.8, 2.3, 3.5, 7, 11.6); those are used, with health-related quality of life as the remainder, 12.8. They give 45.7 and 42.3, and 14.3 for aflibercept.",
+        "The switching weights agree with the paper's to within 0.6 of a percentage point, as far as weights rounded to one decimal allow. The paper also prints the weights at which aflibercept overtakes panitumumab, and overtakes cetuximab on other criteria; Latris reports only the nearest change of the top option in each direction, so those aren't checked here. They are recomputed in the test suite.",
+        "The paper's cost per unit of value (2,046, 394 and 638 pounds) isn't checked: Latris's MCDA has no cost-value ratio.",
+        "Read as the full text PubMed Central serves (PMC5658981; CC BY 4.0), which has the tables but no page numbers or figures. An AI compared the numbers; no person has yet."
+      ],
+      "checked": {
+        "ai": 17
+      },
+      "reproduced": 17,
+      "checks": [
+        {
+          "claim": "Cetuximab's overall weighted preference value: 45.7",
+          "expected": 45.7,
+          "actual": 45.6779,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Table 6 ('Overall weighted preference value scores, partial preference value scores, relative weights, costs and cost per unit of value'): row 'Overall WPV score'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Panitumumab's overall weighted preference value: 42.3",
+          "expected": 42.3,
+          "actual": 42.3095,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Table 6 ('Overall weighted preference value scores, partial preference value scores, relative weights, costs and cost per unit of value'): row 'Overall WPV score'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Aflibercept with FOLFIRI's overall weighted preference value: 14.4, within the 0.15 that weights rounded to one decimal allow",
+          "expected": 14.4,
+          "actual": 14.292799999999994,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Table 6 ('Overall weighted preference value scores, partial preference value scores, relative weights, costs and cost per unit of value'): row 'Overall WPV score'. With the weights as printed to one decimal the total is 14.29.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Cetuximab ranks first",
+          "expected": 45.7,
+          "actual": 45.6779,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Table 6 ('Overall weighted preference value scores, partial preference value scores, relative weights, costs and cost per unit of value'), and the text of the Results. Place 1 in Latris's ranking must hold Cetuximab's total.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Panitumumab ranks second",
+          "expected": 42.3,
+          "actual": 42.3095,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Table 6 ('Overall weighted preference value scores, partial preference value scores, relative weights, costs and cost per unit of value'), and the text of the Results. Place 2 in Latris's ranking must hold Panitumumab's total.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Aflibercept with FOLFIRI ranks third",
+          "expected": 14.4,
+          "actual": 14.292799999999994,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Table 6 ('Overall weighted preference value scores, partial preference value scores, relative weights, costs and cost per unit of value'), and the text of the Results. Place 3 in Latris's ranking must hold Aflibercept with FOLFIRI's total.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Aflibercept's grade 4 adverse events count against it: -117.9 value points at a weight of 23.3%, so -27.47",
+          "expected": -27.470700000000004,
+          "actual": -27.4707,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py from Table 6's -117.9 and the weight of 23.3.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Panitumumab overtakes cetuximab when the weight of overall survival reaches 59.8%",
+          "expected": 0.598,
+          "actual": 0.5933734939759034,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Results, sensitivity analysis of the weights: the weight at which panitumumab becomes better ranked than cetuximab, printed 59.8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Panitumumab overtakes cetuximab when the weight of progression-free survival reaches 47.7%",
+          "expected": 0.47700000000000004,
+          "actual": 0.4716981132075468,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Results, sensitivity analysis of the weights: the weight at which panitumumab becomes better ranked than cetuximab, printed 47.7.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Panitumumab overtakes cetuximab when the weight of grade 4 adverse events reaches 7.5%",
+          "expected": 0.075,
+          "actual": 0.07765939536785389,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Results, sensitivity analysis of the weights: the weight at which panitumumab becomes better ranked than cetuximab, printed 7.5.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Panitumumab overtakes cetuximab when the weight of atc level 4 novelty reaches 2.5%",
+          "expected": 0.025,
+          "actual": 0.025163611075465993,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Results, sensitivity analysis of the weights: the weight at which panitumumab becomes better ranked than cetuximab, printed 2.5.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Panitumumab overtakes cetuximab when the weight of posology reaches 11.8%",
+          "expected": 0.11800000000000001,
+          "actual": 0.11755864724207667,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Results, sensitivity analysis of the weights: the weight at which panitumumab becomes better ranked than cetuximab, printed 11.8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Panitumumab overtakes cetuximab when the weight of medical costs impact reaches 21.0%",
+          "expected": 0.21,
+          "actual": 0.20827806770710652,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Results, sensitivity analysis of the weights: the weight at which panitumumab becomes better ranked than cetuximab, printed 21.0.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Aflibercept with FOLFIRI overtakes cetuximab when the weight of marketing authorisation spill-over reaches 33.3%",
+          "expected": 0.33299999999999996,
+          "actual": 0.33372852618382787,
+          "passed": true,
+          "basis": "published",
+          "where": "Angelis et al. (2017), Results, sensitivity analysis of the weights: the weight at which aflibercept with folfiri becomes better ranked than cetuximab, printed 33.3.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Aflibercept with FOLFIRI's total from the one-decimal weights: 14.2928",
+          "expected": 14.2928,
+          "actual": 14.292799999999994,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: the weighted sum of the printed value scores, with the weights as printed to one decimal.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Cetuximab's total from the one-decimal weights: 45.6779",
+          "expected": 45.6779,
+          "actual": 45.6779,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: the weighted sum of the printed value scores, with the weights as printed to one decimal.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Panitumumab's total from the one-decimal weights: 42.3095",
+          "expected": 42.3095,
+          "actual": 42.3095,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: the weighted sum of the printed value scores, with the weights as printed to one decimal.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "angelis-colorectal-mcda/report.html",
+        "explorer": "angelis-colorectal-mcda/explorer.html"
       }
     },
     {
@@ -1252,6 +1433,188 @@
       }
     },
     {
+      "id": "dclg-toaster-mcda",
+      "title": "The Jones family's toaster (the UK government's MCA manual)",
+      "model_type": "mcda",
+      "question": "Which of seven toasters suits the family best, on price, features, evenness and drawbacks?",
+      "summary": "The worked example of chapter 6 of the UK government's 'Multi-criteria analysis: a manual' (2009, first published 2000): seven toasters from Which? magazine, six criteria, relative preference scales and swing weights. Latris must give the manual's total for every toaster, from the prices and features as its performance matrix lists them, and find the toaster the manual says is dominated.",
+      "citation": "Department for Communities and Local Government (2009). Multi-criteria analysis: a manual. London: DCLG (written by J. S. Dodgson, M. Spackman, A. Pearman and L. D. Phillips; first published 2000). Chapter 6, section 6.2, Tables 6.2 to 6.4.",
+      "doi": null,
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/7612/1132618.pdf",
+      "notes": [
+        "Price, the three features and evenness of toasting are entered as the performance matrix gives them (Table 6.2: pounds, a tick or none, a solid or an open star) and Latris scales each between its worst and best, which is the manual's relative scaling. The drawbacks are the family's direct preference scores (Table 6.3), not the counts in Table 6.2: the manual says the number of drawbacks 'can't easily be converted to preferences'.",
+        "The manual prints the price scores as whole numbers: 100, 25, 42, 67, 67, 0 and 84. A straight line from 30 pounds (0) to 18 pounds (100) gives 83.3 for the Tefal's 20 pounds, which rounds to 83, not 84. The manual's check of consistency (p. 62) depends on the 84: it says the Kenwood TT825 and the Marks & Spencer differ by 42 points, 'the same as between the Marks & Spencer and the Tefal', both pairs being 5 pounds apart. On the line each gap is 41.7. No total changes: the Tefal's is 70.0 here and 70.2 from the 84.",
+        "Two totals fall on a half before rounding: the Kenwood TT350's 60.5 (printed 61) and the Marks & Spencer's 52.5 (printed 53, from 52.6 with the price score of 42). The published checks allow for it.",
+        "Table 6.2's ticks were lost in the copy read; the features are taken from Table 6.3, where a toaster with the feature scores 100 and one without scores 0. Evenness is entered as 5 for a solid star and 4 for an open one.",
+        "The manual's two graphs of benefits against cost (pp. 68 and 69) are not printed as numbers. The test recomputes what the text says of them: without price the Tefal has more benefit at less cost than four of the others, and with the weight on evenness doubled, than every toaster but the Boots.",
+        "The family buy the Kenwood TT350 in the end, for its size and its warming rack: 'the final decision was theirs to take' (p. 71).",
+        "Read from the manual's PDF on the UK government's publishing site. An AI compared the numbers; no person has yet."
+      ],
+      "checked": {
+        "ai": 17
+      },
+      "reproduced": 17,
+      "checks": [
+        {
+          "claim": "Tefal Thick'n'Thin 8780 scores 70 overall",
+          "expected": 70.0,
+          "actual": 70.0,
+          "passed": true,
+          "basis": "published",
+          "where": "DCLG (2009), Table 6.4 'Calculating overall scores' (p. 66), column 'Total', printed as a whole number. The tolerance is half a point for that, and 0.15 more because the manual rounds the price scores to whole numbers before weighting them (0.30 x 0.5).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Kenwood TT350 scores 61 overall",
+          "expected": 61.0,
+          "actual": 60.5,
+          "passed": true,
+          "basis": "published",
+          "where": "DCLG (2009), Table 6.4 'Calculating overall scores' (p. 66), column 'Total', printed as a whole number. The tolerance is half a point for that, and 0.15 more because the manual rounds the price scores to whole numbers before weighting them (0.30 x 0.5).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Marks & Spencer 2235 scores 53 overall",
+          "expected": 53.0,
+          "actual": 52.5,
+          "passed": true,
+          "basis": "published",
+          "where": "DCLG (2009), Table 6.4 'Calculating overall scores' (p. 66), column 'Total', printed as a whole number. The tolerance is half a point for that, and 0.15 more because the manual rounds the price scores to whole numbers before weighting them (0.30 x 0.5).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Philips HD4807 scores 49 overall",
+          "expected": 49.0,
+          "actual": 49.0,
+          "passed": true,
+          "basis": "published",
+          "where": "DCLG (2009), Table 6.4 'Calculating overall scores' (p. 66), column 'Total', printed as a whole number. The tolerance is half a point for that, and 0.15 more because the manual rounds the price scores to whole numbers before weighting them (0.30 x 0.5).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Boots 2-slice scores 35 overall",
+          "expected": 35.0,
+          "actual": 35.0,
+          "passed": true,
+          "basis": "published",
+          "where": "DCLG (2009), Table 6.4 'Calculating overall scores' (p. 66), column 'Total', printed as a whole number. The tolerance is half a point for that, and 0.15 more because the manual rounds the price scores to whole numbers before weighting them (0.30 x 0.5).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Morphy Richards Coolstyle scores 30 overall",
+          "expected": 30.0,
+          "actual": 30.0,
+          "passed": true,
+          "basis": "published",
+          "where": "DCLG (2009), Table 6.4 'Calculating overall scores' (p. 66), column 'Total', printed as a whole number. The tolerance is half a point for that, and 0.15 more because the manual rounds the price scores to whole numbers before weighting them (0.30 x 0.5).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Kenwood TT825 scores 9 overall",
+          "expected": 9.0,
+          "actual": 9.000000000000002,
+          "passed": true,
+          "basis": "published",
+          "where": "DCLG (2009), Table 6.4 'Calculating overall scores' (p. 66), column 'Total', printed as a whole number. The tolerance is half a point for that, and 0.15 more because the manual rounds the price scores to whole numbers before weighting them (0.30 x 0.5).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Tefal Thick'n'Thin 8780 ranks first",
+          "expected": 70.0,
+          "actual": 70.0,
+          "passed": true,
+          "basis": "published",
+          "where": "DCLG (2009), Table 6.4 'Calculating overall scores' (p. 66), column 'Total', printed as a whole number. The tolerance is half a point for that, and 0.15 more because the manual rounds the price scores to whole numbers before weighting them (0.30 x 0.5). Place 1 in Latris's ranking must hold this toaster's total. The family 'are surprised to see the Tefal as the overall winner with a total score of 70' (p. 68).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Kenwood TT350 ranks second",
+          "expected": 61.0,
+          "actual": 60.5,
+          "passed": true,
+          "basis": "published",
+          "where": "DCLG (2009), Table 6.4 'Calculating overall scores' (p. 66), column 'Total', printed as a whole number. The tolerance is half a point for that, and 0.15 more because the manual rounds the price scores to whole numbers before weighting them (0.30 x 0.5). Place 2 in Latris's ranking must hold this toaster's total.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Marks & Spencer 2235 ranks third",
+          "expected": 53.0,
+          "actual": 52.5,
+          "passed": true,
+          "basis": "published",
+          "where": "DCLG (2009), Table 6.4 'Calculating overall scores' (p. 66), column 'Total', printed as a whole number. The tolerance is half a point for that, and 0.15 more because the manual rounds the price scores to whole numbers before weighting them (0.30 x 0.5). Place 3 in Latris's ranking must hold this toaster's total.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The Kenwood TT825 is dominated",
+          "expected": "Morphy Richards Coolstyle",
+          "actual": "Morphy Richards Coolstyle",
+          "passed": true,
+          "basis": "exact",
+          "where": "DCLG (2009), section 6.2.12 (p. 66): 'the Philips toaster is in every respect at least as good as the Kenwood TT825, and on three criteria better'. Latris names the first toaster it finds that dominates it, the Morphy Richards, which does too (cheaper, and fewer serious drawbacks); the test confirms both, and that no other toaster is dominated.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The Tefal's 20 pounds is worth 83.3 points between 30 and 18 pounds, 25 of its total",
+          "expected": 25.0,
+          "actual": 25.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: (30 - 20) / (30 - 18) x 30. The manual prints the price score as 84 (see the notes).",
+          "checked": "ai"
+        },
+        {
+          "claim": "The Marks & Spencer's 25 pounds is worth 41.7 points, 12.5 of its total",
+          "expected": 12.5,
+          "actual": 12.5,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: (30 - 25) / (30 - 18) x 30. The manual prints the price score as 42.",
+          "checked": "ai"
+        },
+        {
+          "claim": "No weight on evenness of toasting short of all of it displaces the Tefal",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "DCLG (2009), section 6.2.14 (p. 69): doubling the weight on evenness from 15 to 30 improves the Philips, 'but ... the Tefal's overall score increases as well', the Tefal having the best rating too. Recomputed in tests/operations/test_replications.py, which also doubles the weight as the family do.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The Boots overtakes the Tefal when price carries 77.4% of the weight",
+          "expected": 0.7741935483870968,
+          "actual": 0.7741935483870969,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: the weight on price, the rest keeping their proportions, at which the two totals are equal.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The Kenwood TT350 overtakes the Tefal when price carries less than 16.4% of the weight",
+          "expected": 0.16382252559726967,
+          "actual": 0.16382252559726967,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py, as above.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The Tefal leads the Kenwood TT350 by 9.5 points",
+          "expected": 9.5,
+          "actual": 9.499999999999996,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py. The manual's whole-number totals give 70 - 61 = 9.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "dclg-toaster-mcda/report.html",
+        "explorer": "dclg-toaster-mcda/explorer.html"
+      }
+    },
+    {
       "id": "dung-grounded",
       "title": "Dung's grounded semantics: reinstatement",
       "model_type": "argument_map",
@@ -1559,6 +1922,467 @@
       }
     },
     {
+      "id": "fme-bacterial-growth",
+      "title": "Soetaert and Petzoldt: bacterial growth with an uncertain respiration rate",
+      "model_type": "sd",
+      "question": "How far does uncertainty in the respiration rate spread the bacteria's growth?",
+      "summary": "The example model of the FME package (Soetaert & Petzoldt 2010): bacteria growing on a substrate in a closed vessel. With the respiration rate anywhere from 0 to 0.02 per hour, Latris's Monte Carlo must give the mean, range and quartiles of the bacteria over the first hours that the package's vignette prints.",
+      "citation": "Soetaert, K. & Petzoldt, T. (2010). Inverse Modelling, Sensitivity and Monte Carlo Analysis in R Using Package FME. Journal of Statistical Software 33(3), 1-28; the model and the table are in the package's vignette 'R Package FME: Inverse Modelling, Sensitivity, Monte Carlo - Applied to a Dynamic Simulation Model' (Soetaert, FME 1.3.6.4), which takes the model from Soetaert & Herman (2009), A Practical Guide to Ecological Modelling.",
+      "doi": "10.18637/jss.v033.i03",
+      "url": "https://cran.r-project.org/web/packages/FME/vignettes/FMEdyna.pdf",
+      "notes": [
+        "The vignette varies the respiration rate over a regular grid of 50 values (sensRange, dist = 'grid'); Latris draws 1,000 values from a uniform distribution on the same range by Latin hypercube. The mean, extremes and quartiles of the two agree to the tolerances here (the grid's quartiles are the uniform distribution's, by interpolation). Its standard deviation is the grid's, about 2% above the uniform distribution's, and its 5th and 95th percentiles are not ones Latris reports (it gives 2.5, 12.5, 87.5 and 97.5), so those three columns are not checked.",
+        "The vignette's text says the model is run 100 times; its code, and the printed table, use 50.",
+        "The vignette solves to 50 hours and prints the table's first 2.5. The analysis here runs 10 hours: enough for the printed rows and exact checks at its end, in a few seconds. The model's own clock is the vignette's 50 hours, with a step small enough for the hours after the substrate runs out, when the equations are stiff.",
+        "The vignette solves with lsoda at its default tolerance (1e-6); Latris with fourth-order Runge-Kutta.",
+        "An AI compared the numbers with the vignette; no person has yet."
+      ],
+      "checked": {
+        "ai": 37
+      },
+      "reproduced": 37,
+      "checks": [
+        {
+          "claim": "Bacteria at 0.5 hours, mean over the respiration rate's range: 0.1121194",
+          "expected": 0.1121194,
+          "actual": 0.112118,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact0.5, column Mean.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 0.5 hours, lowest over the respiration rate's range: 0.1115597",
+          "expected": 0.1115597,
+          "actual": 0.111559,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact0.5, column Min.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 0.5 hours, highest over the respiration rate's range: 0.1126809",
+          "expected": 0.1126809,
+          "actual": 0.112679,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact0.5, column Max.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 0.5 hours, 25th percentile over the respiration rate's range: 0.1118390",
+          "expected": 0.111839,
+          "actual": 0.111838,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact0.5, column q25.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 0.5 hours, median over the respiration rate's range: 0.1121189",
+          "expected": 0.1121189,
+          "actual": 0.112117,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact0.5, column q50.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 0.5 hours, 75th percentile over the respiration rate's range: 0.1123996",
+          "expected": 0.1123996,
+          "actual": 0.112398,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact0.5, column q75.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1 hours, mean over the respiration rate's range: 0.1257062",
+          "expected": 0.1257062,
+          "actual": 0.125706,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1, column Mean.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1 hours, lowest over the respiration rate's range: 0.1244532",
+          "expected": 0.1244532,
+          "actual": 0.124455,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1, column Min.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1 hours, highest over the respiration rate's range: 0.1269674",
+          "expected": 0.1269674,
+          "actual": 0.126966,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1, column Max.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1 hours, 25th percentile over the respiration rate's range: 0.1250770",
+          "expected": 0.125077,
+          "actual": 0.125078,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1, column q25.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1 hours, median over the respiration rate's range: 0.1257040",
+          "expected": 0.125704,
+          "actual": 0.125703,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1, column q50.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1 hours, 75th percentile over the respiration rate's range: 0.1263341",
+          "expected": 0.1263341,
+          "actual": 0.126332,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1, column q75.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1.5 hours, mean over the respiration rate's range: 0.1409422",
+          "expected": 0.1409422,
+          "actual": 0.140941,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1.5, column Mean.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1.5 hours, lowest over the respiration rate's range: 0.1388384",
+          "expected": 0.1388384,
+          "actual": 0.13884,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1.5, column Min.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1.5 hours, highest over the respiration rate's range: 0.1430668",
+          "expected": 0.1430668,
+          "actual": 0.143064,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1.5, column Max.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1.5 hours, 25th percentile over the respiration rate's range: 0.1398836",
+          "expected": 0.1398836,
+          "actual": 0.139885,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1.5, column q25.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1.5 hours, median over the respiration rate's range: 0.1409367",
+          "expected": 0.1409367,
+          "actual": 0.140935,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1.5, column q50.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 1.5 hours, 75th percentile over the respiration rate's range: 0.1419978",
+          "expected": 0.1419978,
+          "actual": 0.141994,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact1.5, column q75.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2 hours, mean over the respiration rate's range: 0.1580263",
+          "expected": 0.1580263,
+          "actual": 0.158024,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2, column Mean.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2 hours, lowest over the respiration rate's range: 0.1548863",
+          "expected": 0.1548863,
+          "actual": 0.154889,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2, column Min.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2 hours, highest over the respiration rate's range: 0.1612075",
+          "expected": 0.1612075,
+          "actual": 0.161204,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2, column Max.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2 hours, 25th percentile over the respiration rate's range: 0.1564430",
+          "expected": 0.156443,
+          "actual": 0.156445,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2, column q25.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2 hours, median over the respiration rate's range: 0.1580153",
+          "expected": 0.1580153,
+          "actual": 0.158013,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2, column q50.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2 hours, 75th percentile over the respiration rate's range: 0.1596034",
+          "expected": 0.1596034,
+          "actual": 0.159598,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2, column q75.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2.5 hours, mean over the respiration rate's range: 0.1771819",
+          "expected": 0.1771819,
+          "actual": 0.177179,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2.5, column Mean.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2.5 hours, lowest over the respiration rate's range: 0.1727886",
+          "expected": 0.1727886,
+          "actual": 0.172793,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2.5, column Min.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2.5 hours, highest over the respiration rate's range: 0.1816476",
+          "expected": 0.1816476,
+          "actual": 0.181643,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2.5, column Max.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2.5 hours, 25th percentile over the respiration rate's range: 0.1749620",
+          "expected": 0.174962,
+          "actual": 0.174965,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2.5, column q25.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2.5 hours, median over the respiration rate's range: 0.1771627",
+          "expected": 0.1771627,
+          "actual": 0.17716,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2.5, column q50.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 2.5 hours, 75th percentile over the respiration rate's range: 0.1793911",
+          "expected": 0.1793911,
+          "actual": 0.179384,
+          "passed": true,
+          "basis": "published",
+          "where": "FME vignette 'FMEdyna', section 3 (Global sensitivity), the printed head(summary(sR)): row Bact2.5, column q75.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 10 hours, lowest (respiration rate 0.02)",
+          "expected": 0.8912807403981425,
+          "actual": 0.89141,
+          "passed": true,
+          "basis": "exact",
+          "where": "The bacteria fall as the respiration rate rises, so each percentile of the bacteria is the model solved at the matching percentile of the rate; solved with a separate Runge-Kutta integrator in the test suite.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 10 hours, 25th percentile (respiration rate 0.015)",
+          "expected": 0.9369760370278815,
+          "actual": 0.937074,
+          "passed": true,
+          "basis": "exact",
+          "where": "The bacteria fall as the respiration rate rises, so each percentile of the bacteria is the model solved at the matching percentile of the rate; solved with a separate Runge-Kutta integrator in the test suite.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 10 hours, median (respiration rate 0.01)",
+          "expected": 0.9850140426613408,
+          "actual": 0.984996,
+          "passed": true,
+          "basis": "exact",
+          "where": "The bacteria fall as the respiration rate rises, so each percentile of the bacteria is the model solved at the matching percentile of the rate; solved with a separate Runge-Kutta integrator in the test suite.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 10 hours, 75th percentile (respiration rate 0.005)",
+          "expected": 1.0355148585423224,
+          "actual": 1.03539,
+          "passed": true,
+          "basis": "exact",
+          "where": "The bacteria fall as the respiration rate rises, so each percentile of the bacteria is the model solved at the matching percentile of the rate; solved with a separate Runge-Kutta integrator in the test suite.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 10 hours, highest (respiration rate 0)",
+          "expected": 1.0886047425741572,
+          "actual": 1.08853,
+          "passed": true,
+          "basis": "exact",
+          "where": "The bacteria fall as the respiration rate rises, so each percentile of the bacteria is the model solved at the matching percentile of the rate; solved with a separate Runge-Kutta integrator in the test suite.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Bacteria at 10 hours, mean",
+          "expected": 0.9866564,
+          "actual": 0.986657,
+          "passed": true,
+          "basis": "exact",
+          "where": "The mean over the uniform range: the model solved at 2,001 respiration rates and averaged by the trapezium rule, in the test suite.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Substrate at 10 hours, mean",
+          "expected": 98.11226019,
+          "actual": 98.1123,
+          "passed": true,
+          "basis": "exact",
+          "where": "As end-mean, for the substrate.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "fme-bacterial-growth/report.html",
+        "explorer": "fme-bacterial-growth/explorer.html"
+      }
+    },
+    {
+      "id": "harsono-lopa-drainage",
+      "title": "Harsono et al.: a blocked drain in a high-containment laboratory (LOPA)",
+      "model_type": "bow_tie",
+      "question": "How often would a blocked drain end in an animal disease outbreak?",
+      "summary": "The worked layers of protection analysis of Harsono, Waters, Tearle & Harkess (2025), drawn as a bow-tie: four ways the drainage of a high-containment biological facility can back up, three protection layers before the building floods, and the probability of infection between the flood and an outbreak. Latris must give the paper's total mitigated event frequency of 1.4 × 10⁻⁵ per year.",
+      "citation": "Harsono, A., Waters, R., Tearle, J. & Harkess, G. (2025). Applying the layers of protection analysis (LOPA) method to high containment level biological facilities. Scientific Reports 15(1), 4428.",
+      "doi": "10.1038/s41598-025-88546-8",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799415/",
+      "notes": [
+        "The paper's own caution: the frequencies and probabilities are illustrative, chosen to show the calculation.",
+        "Latris reports the frequency of the top event and of each consequence, not each cause's own mitigated frequency (the table's last column: 1.00E-06, 1.00E-05, 1.00E-06, 2.00E-06). Those are recomputed in the test suite and sum to the total checked here.",
+        "The paper goes on to the probability of failure a new safety function would need to reach the target of 10⁻⁶ per year (7.14E-02, SIL 1). Latris has no target frequency on a bow-tie, so that step isn't checked.",
+        "The conditional modifier D (probability of infection, 0.01) is entered as a mitigation barrier with that probability of failure; a bow-tie has no separate kind for it.",
+        "The paper's Table 2, a generic example whose layers apply to some causes and not others, is not replicated: its causes and layers are unnamed.",
+        "The body text says the worked example is 'illustrated in Table 3'; it is Table 4, as the conclusion says.",
+        "Read as the full text PubMed Central serves (PMC11799415), which has the tables but no page numbers. An AI compared the numbers; no person has yet."
+      ],
+      "checked": {
+        "ai": 8
+      },
+      "reproduced": 8,
+      "checks": [
+        {
+          "claim": "Total mitigated event frequency: 1.40E-05 per year",
+          "expected": 1.4e-05,
+          "actual": 1.4000000000000005e-05,
+          "passed": true,
+          "basis": "published",
+          "where": "Harsono et al. (2025), Table 4 ('Complete worked example of a LOPA study'): 'Total Mitigated Event Frequency (yr-1) 1.40E-05'; the text gives 1.4 × 10^-5.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The building floods 1.4E-03 times a year: the four causes through layers A, B and C, before the conditional modifier",
+          "expected": 0.0014,
+          "actual": 0.0014000000000000004,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: the sum over the four causes of frequency × 0.1 × 0.1 × 0.1. The paper doesn't print it.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Four initiating causes",
+          "expected": 4.0,
+          "actual": 4.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Harsono et al. (2025), Table 4 ('Complete worked example of a LOPA study'): rows 1 to 4.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Three protection layers and one conditional modifier",
+          "expected": 4.0,
+          "actual": 4.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Harsono et al. (2025), Table 4 ('Complete worked example of a LOPA study'): rows A to D of the lower table.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Initiating cause 1: 0.1 per year",
+          "expected": 0.1,
+          "actual": 0.1,
+          "passed": true,
+          "basis": "published",
+          "where": "Harsono et al. (2025), Table 4 ('Complete worked example of a LOPA study'): row 1, column 'Frequency (yr-1)'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Initiating cause 2: 1 per year",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "published",
+          "where": "Harsono et al. (2025), Table 4 ('Complete worked example of a LOPA study'): row 2, column 'Frequency (yr-1)'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Initiating cause 3: 0.1 per year",
+          "expected": 0.1,
+          "actual": 0.1,
+          "passed": true,
+          "basis": "published",
+          "where": "Harsono et al. (2025), Table 4 ('Complete worked example of a LOPA study'): row 3, column 'Frequency (yr-1)'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Initiating cause 4: 0.2 per year",
+          "expected": 0.2,
+          "actual": 0.2,
+          "passed": true,
+          "basis": "published",
+          "where": "Harsono et al. (2025), Table 4 ('Complete worked example of a LOPA study'): row 4, column 'Frequency (yr-1)'.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "harsono-lopa-drainage/report.html",
+        "explorer": "harsono-lopa-drainage/explorer.html"
+      }
+    },
+    {
       "id": "hernan-nhefs",
       "title": "Hernán and Robins: quitting smoking and weight gain (NHEFS)",
       "model_type": "dag",
@@ -1569,14 +2393,14 @@
       "url": "https://miguelhernan.org/whatifbook",
       "notes": [
         "The data are the book's NHEFS file (1,629 cigarette smokers, as distributed with What If and mirrored in IBM's causallib), cut to the columns the model uses. The quadratic terms and the category indicators are computed in the file (age_sq, education_2 and so on), because Latris's estimate is linear and additive in the factors it adjusts for; each term is a factor of the diagram.",
-        "Latris reports HC3 robust standard errors; the book's interval comes from the model-based ones. Fitted that way the same model gives 3.46 (2.60, 4.32), the book's 3.5 (2.6, 4.3); Latris's robust interval is a little wider, (2.54, 4.39). The published interval is therefore not checked; the robust one is checked exactly (https://github.com/Shannon-Bengtson/latris/issues/103).",
-        "Only outcome regression is checked. The book's other estimates of the same effect (IP weighting 3.4, standardization 3.5, g-estimation 3.4) use methods Latris doesn't offer (https://github.com/Shannon-Bengtson/latris/issues/104).",
+        "The spec runs the estimate twice. Analysis 0 uses Latris's default, HC3 robust standard errors: (2.54, 4.39), checked exactly. Analysis 1 uses model-based ones (`se: model`), as the book does: (2.60, 4.32), the book's (2.6, 4.3), and the unadjusted difference's (1.7, 3.4). Before issue #103 Latris offered only HC3, so the published intervals weren't checked (https://github.com/Shannon-Bengtson/latris/issues/103).",
+        "Only outcome regression runs in Latris. The book's other estimates of the same effect (IP weighting 3.4, standardization 3.5, g-estimation 3.4) are run outside it: `latris analyse brief` writes the estimand and adjustment set for an analyst or agent, and `latris analyse record-estimate` records what comes back beside Latris's own (https://github.com/Shannon-Bengtson/latris/issues/104).",
         "An AI compared the numbers with the book; no person has yet."
       ],
       "checked": {
-        "ai": 6
+        "ai": 12
       },
-      "reproduced": 6,
+      "reproduced": 12,
       "checks": [
         {
           "claim": "Effect of quitting on weight gain, adjusted (kg): 3.5",
@@ -1617,7 +2441,7 @@
         {
           "claim": "Lower end of the 95% interval, with HC3 robust standard errors (kg)",
           "expected": 2.535848881573185,
-          "actual": 2.535848881573185,
+          "actual": 2.5358488815731857,
           "passed": true,
           "basis": "exact",
           "where": "HC3 sandwich standard error (MacKinnon & White 1985) from the same fit, computed independently in the test suite; normal 95% interval.",
@@ -1630,6 +2454,60 @@
           "passed": true,
           "basis": "exact",
           "where": "As ci-low.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lower end of the 95% interval, with model-based standard errors (kg): 2.6",
+          "expected": 2.6,
+          "actual": 2.602593962700494,
+          "passed": true,
+          "basis": "published",
+          "where": "Hernán & Robins (2025), section 15.1, p. 195: 3.5 kg (95% CI 2.6, 4.3).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Upper end of the 95% interval, with model-based standard errors (kg): 4.3",
+          "expected": 4.3,
+          "actual": 4.3226496726068895,
+          "passed": true,
+          "basis": "published",
+          "where": "As model-ci-low.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lower end of the unadjusted difference's 95% interval, model-based (kg): 1.7",
+          "expected": 1.7,
+          "actual": 1.6557963572396606,
+          "passed": true,
+          "basis": "published",
+          "where": "Hernán & Robins (2025), section 12.1, p. 157: a difference of 2.5 (95% CI 1.7, 3.4).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Upper end of the unadjusted difference's 95% interval, model-based (kg): 3.4",
+          "expected": 3.4,
+          "actual": 3.4253665261392925,
+          "passed": true,
+          "basis": "published",
+          "where": "As unadjusted-ci-low.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Lower end of the model-based 95% interval, to full precision (kg)",
+          "expected": 2.602593962700494,
+          "actual": 2.602593962700494,
+          "passed": true,
+          "basis": "exact",
+          "where": "Classical OLS standard error, sigma^2 (X'X)^-1 with sigma^2 the residual sum of squares over n - k, and a t interval on n - k degrees of freedom; computed independently in the test suite.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Upper end of the model-based 95% interval, to full precision (kg)",
+          "expected": 4.3226496726068895,
+          "actual": 4.3226496726068895,
+          "passed": true,
+          "basis": "exact",
+          "where": "As model-ci-low-exact.",
           "checked": "ai"
         }
       ],
@@ -1719,6 +2597,116 @@
       "artifacts": {
         "report": "heuer-ach/report.html",
         "explorer": "heuer-ach/explorer.html"
+      }
+    },
+    {
+      "id": "hse-tank-overfill-lopa",
+      "title": "Overfilling a fuel storage tank (a LOPA from HSE's post-Buncefield review)",
+      "model_type": "bow_tie",
+      "question": "How often would overfilling a tank of flammable liquid kill someone, with the protection claimed?",
+      "summary": "One of the layers of protection analyses of tank overfill that the Health and Safety Laboratory reviewed for the UK Health and Safety Executive after Buncefield (RR716, 2009), drawn as a bow-tie: four initiating events, three protection layers and four conditional modifiers. Latris must give the frequency the review's summary table prints, 1.92 × 10⁻³ a year.",
+      "citation": "Chambers, C., Wilday, J. & Turner, S. (2009). A review of Layers of Protection Analysis (LOPA) analyses of overfill of fuel storage tanks. Research Report RR716. Health and Safety Laboratory, for the Health and Safety Executive. Chapter 8 ('Company G') and Appendix A, Tables 24 to 27, row 8.",
+      "doi": null,
+      "url": "https://webarchive.nationalarchives.gov.uk/ukgwa/20220701154114mp_/https:/www.hse.gov.uk/research/rrhtm/rr716.htm",
+      "notes": [
+        "The report says of all its data: 'not endorsed by HSL or HSE; they are subject to criticisms as detailed in the body text'. Its criticisms of this analysis: the gauging system is counted as an initiating event and again as a protection layer; the layers share too many components to be independent; staff training and emergency procedures are not valid conditional modifiers; and none of the values is supported by data. The replication checks that Latris does the arithmetic the review did, not that the analysis is sound.",
+        "The case is 'Company G; LOPA ID 7' in chapter 8 and row 8 of the appendix's tables: the values of Tables 22 and 23 and section 8.5 are those of row 8 (initiating events summing to 0.95, modifiers multiplying to 0.04, layers to 0.0504), not row 7.",
+        "Table 27 also prints a 'frequency of unmitigated consequence' of 3.80E-02: the initiating events times the conditional modifiers, without the protection layers (0.95 x 0.04). A bow-tie has no such figure; the test recomputes it.",
+        "The company's own figure, 4.8 x 10^-5 a year, is the frequency after the improvements it proposed, which the report doesn't itemise. It is not checked.",
+        "A conditional modifier is entered as a barrier whose probability of failure on demand is the modifier's probability. 'Nobody in the affected area' has a probability of 1: the analysis takes someone to be there.",
+        "The target the review infers for this case is an individual risk of 10^-6 a year; a bow-tie has no target frequency to compare with.",
+        "Read from the report's PDF, supplied by a person from the UK National Archives' copy of HSE's site. An AI compared the numbers; no person has yet."
+      ],
+      "checked": {
+        "ai": 9
+      },
+      "reproduced": 9,
+      "checks": [
+        {
+          "claim": "Frequency of the mitigated consequence: 1.92E-03 a year",
+          "expected": 0.00192,
+          "actual": 0.0019152000000000004,
+          "passed": true,
+          "basis": "published",
+          "where": "RR716 (2009), Table 27 ('Table to summarise key figures from the LOPA case analysis', p. 55), row 8, column 'Freq of Mitigated Consequence': 1.92E-03. The tolerance is half a unit of the last digit printed.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The same, unrounded: 0.95 x 0.0504 x 0.04 = 1.9152E-03",
+          "expected": 0.0019152,
+          "actual": 0.0019152000000000004,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The tank overfills 0.048 times a year: the four initiating events through the three protection layers",
+          "expected": 0.04787999999999999,
+          "actual": 0.04788,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: Table 25's total of the initiating events (9.50E-01) times Table 26's product of the protection layers (5.04E-02). The report doesn't print the product.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Operator fails to monitor the tank contents: 0.05 a year",
+          "expected": 0.05,
+          "actual": 0.05,
+          "passed": true,
+          "basis": "published",
+          "where": "RR716 (2009), Table 22 (p. 43), IE1, and Table 25 (p. 53), row 8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Level instrument fails: 0.2 a year",
+          "expected": 0.2,
+          "actual": 0.2,
+          "passed": true,
+          "basis": "published",
+          "where": "RR716 (2009), Table 22 (p. 43), IE2, and Table 25 (p. 53), row 8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Tank gauging system fails: 0.5 a year",
+          "expected": 0.5,
+          "actual": 0.5,
+          "passed": true,
+          "basis": "published",
+          "where": "RR716 (2009), Table 22 (p. 43), IE3, and Table 25 (p. 53), row 8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Inlet valve fails: 0.2 a year",
+          "expected": 0.2,
+          "actual": 0.2,
+          "passed": true,
+          "basis": "published",
+          "where": "RR716 (2009), Table 22 (p. 43), IE4, and Table 25 (p. 53), row 8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Four initiating events",
+          "expected": 4.0,
+          "actual": 4.0,
+          "passed": true,
+          "basis": "published",
+          "where": "RR716 (2009), Table 22 (pp. 43-44).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Seven barriers: three protection layers and four conditional modifiers",
+          "expected": 7.0,
+          "actual": 7.0,
+          "passed": true,
+          "basis": "published",
+          "where": "RR716 (2009), section 8.5 (p. 45) and Table 23 (p. 44).",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "hse-tank-overfill-lopa/report.html",
+        "explorer": "hse-tank-overfill-lopa/explorer.html"
       }
     },
     {
@@ -2507,6 +3495,178 @@
       }
     },
     {
+      "id": "ltm-bass",
+      "title": "Schoenberg, Davidsen and Eberlein: loop dominance in the Bass diffusion model",
+      "model_type": "sd",
+      "question": "When does the saturation loop take over from word of mouth?",
+      "summary": "The Bass diffusion example of the Loops That Matter paper (Schoenberg, Davidsen & Eberlein 2020): a market of a million with one adopter, where a reinforcing word-of-mouth loop drives growth until a balancing loop, the shrinking pool of potential adopters, takes over at the inflection point. Latris's loop dominance analysis must give the relative loop scores the paper's Table 3 prints and the same moment of the shift.",
+      "citation": "Schoenberg, W., Davidsen, P. & Eberlein, R. (2020). Understanding model behavior using the Loops that Matter method. System Dynamics Review 36(2). Read in the authors' arXiv copy (arXiv:1908.11434v2), whose page numbers the checks cite.",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1908.11434",
+      "notes": [
+        "The paper prints the parameters (market of 1,000,000 with 1 adopter, contact rate 100, adoption fraction 0.015, time 0 to 15) and the variables in each loop, but not the equations ('the standard formulation') and not the time step. The equations here are the standard ones over the variables it names; Euler integration at dt = 0.0625 was found by trying step sizes: it reproduces all eight middle entries of Table 3 to the three digits printed, and puts the inflection where the paper says.",
+        "The paper labels a column by the time its step starts; Latris labels a step by the time it ends. Its T9.5 is Latris's 9.5625, and so on. The first analysis runs to 15, where Latris keeps at most 200 points of the series and drops the step ending at 9.6875; the second runs the same model to 12 (193 points, none dropped) so every step around the shift can be checked.",
+        "The paper's T15 column (R1 0.000, B1 -1.000) is the step from 15 to 15.0625, one past the end of the run. Latris's last step, ending at 15, gives 0.0002 and -0.9998; these are checked against the recomputation, not against the paper.",
+        "The paper's raw loop scores (11.46, 9806, 10.41 for R1) are not checked: Latris reports relative scores and shares only.",
+        "Every stock here has one flow, so the 2020 paper's flow-to-stock link score and the revised one Latris uses (Schoenberg, Hayward & Eberlein 2023) agree; this replication does not test the difference between them.",
+        "The checks were compared with the source by an AI, not yet by a person. The journal's typeset version was not read; the arXiv copy is the authors' own."
+      ],
+      "checked": {
+        "ai": 16
+      },
+      "reproduced": 16,
+      "checks": [
+        {
+          "claim": "R1's relative loop score at the paper's T1: 1.000",
+          "expected": 1.0,
+          "actual": 0.999996,
+          "passed": true,
+          "basis": "published",
+          "where": "Schoenberg, Davidsen & Eberlein (2020), Table 3 (pp. 18-19 of the arXiv copy, v2), column T1: row 'R1 Relative Loop Score'. The paper labels a column by the time a step starts; Latris labels the same step by the time it ends (1.0625).",
+          "checked": "ai"
+        },
+        {
+          "claim": "B1's relative loop score at the paper's T1: 0.000",
+          "expected": 0.0,
+          "actual": -4.19457e-06,
+          "passed": true,
+          "basis": "published",
+          "where": "Schoenberg, Davidsen & Eberlein (2020), Table 3 (pp. 18-19 of the arXiv copy, v2), column T1: row 'B1 Relative Loop Score'. The paper labels a column by the time a step starts; Latris labels the same step by the time it ends (1.0625).",
+          "checked": "ai"
+        },
+        {
+          "claim": "R1's relative loop score at the paper's T9.5: 0.535",
+          "expected": 0.535,
+          "actual": 0.535009,
+          "passed": true,
+          "basis": "published",
+          "where": "Schoenberg, Davidsen & Eberlein (2020), Table 3 (pp. 18-19 of the arXiv copy, v2), column T9.5: row 'R1 Relative Loop Score'. The paper labels a column by the time a step starts; Latris labels the same step by the time it ends (9.5625).",
+          "checked": "ai"
+        },
+        {
+          "claim": "B1's relative loop score at the paper's T9.5: -0.465",
+          "expected": -0.465,
+          "actual": -0.464991,
+          "passed": true,
+          "basis": "published",
+          "where": "Schoenberg, Davidsen & Eberlein (2020), Table 3 (pp. 18-19 of the arXiv copy, v2), column T9.5: row 'B1 Relative Loop Score'. The paper labels a column by the time a step starts; Latris labels the same step by the time it ends (9.5625).",
+          "checked": "ai"
+        },
+        {
+          "claim": "R1's relative loop score at the paper's T9.5625: 0.512",
+          "expected": 0.512,
+          "actual": 0.511686,
+          "passed": true,
+          "basis": "published",
+          "where": "Schoenberg, Davidsen & Eberlein (2020), Table 3 (pp. 18-19 of the arXiv copy, v2), column T9.5625: row 'R1 Relative Loop Score'. The paper labels a column by the time a step starts; Latris labels the same step by the time it ends (9.625).",
+          "checked": "ai"
+        },
+        {
+          "claim": "B1's relative loop score at the paper's T9.5625: -0.488",
+          "expected": -0.488,
+          "actual": -0.488314,
+          "passed": true,
+          "basis": "published",
+          "where": "Schoenberg, Davidsen & Eberlein (2020), Table 3 (pp. 18-19 of the arXiv copy, v2), column T9.5625: row 'B1 Relative Loop Score'. The paper labels a column by the time a step starts; Latris labels the same step by the time it ends (9.625).",
+          "checked": "ai"
+        },
+        {
+          "claim": "R1's relative loop score at the paper's T9.625: 0.488",
+          "expected": 0.488,
+          "actual": 0.488262,
+          "passed": true,
+          "basis": "published",
+          "where": "Schoenberg, Davidsen & Eberlein (2020), Table 3 (pp. 18-19 of the arXiv copy, v2), column T9.625: row 'R1 Relative Loop Score'. The paper labels a column by the time a step starts; Latris labels the same step by the time it ends (9.6875).",
+          "checked": "ai"
+        },
+        {
+          "claim": "B1's relative loop score at the paper's T9.625: -0.512",
+          "expected": -0.512,
+          "actual": -0.511738,
+          "passed": true,
+          "basis": "published",
+          "where": "Schoenberg, Davidsen & Eberlein (2020), Table 3 (pp. 18-19 of the arXiv copy, v2), column T9.625: row 'B1 Relative Loop Score'. The paper labels a column by the time a step starts; Latris labels the same step by the time it ends (9.6875).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Dominance passes from the reinforcing loop to the balancing loop between the step that starts at 9.5625 and the step that starts at 9.625: the last step R1 dominates ends at 9.625",
+          "expected": 9.625,
+          "actual": 9.625,
+          "passed": true,
+          "basis": "published",
+          "where": "Schoenberg, Davidsen & Eberlein (2020), p. 18 of the arXiv copy: 'the two loops shift in dominance during the time between time 9.5625 and 9.625 which is when the inflection occurs'; Table 3 has R1 at 0.512 in column T9.5625 and at 0.488 in column T9.625.",
+          "checked": "ai"
+        },
+        {
+          "claim": "R1's relative loop score over the step ending at 9.5625",
+          "expected": 0.535008855675507,
+          "actual": 0.535009,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: forward Euler at dt = 0.0625 and the link scores of the paper's equation 1, written out for this model.",
+          "checked": "ai"
+        },
+        {
+          "claim": "R1's relative loop score over the step ending at 9.625",
+          "expected": 0.5116862575482289,
+          "actual": 0.511686,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: forward Euler at dt = 0.0625 and the link scores of the paper's equation 1, written out for this model.",
+          "checked": "ai"
+        },
+        {
+          "claim": "B1's relative loop score over the step ending at 9.6875",
+          "expected": -0.5117384391440688,
+          "actual": -0.511738,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: forward Euler at dt = 0.0625 and the link scores of the paper's equation 1, written out for this model.",
+          "checked": "ai"
+        },
+        {
+          "claim": "R1's relative loop score over the last step, ending at 15 (the paper's T15, the step after, prints 0.000)",
+          "expected": 0.00023727291407203425,
+          "actual": 0.000237273,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: forward Euler at dt = 0.0625 and the link scores of the paper's equation 1, written out for this model.",
+          "checked": "ai"
+        },
+        {
+          "claim": "B1's relative loop score over the last step, ending at 15 (the paper's T15 prints -1.000)",
+          "expected": -0.999762727085928,
+          "actual": -0.999763,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: forward Euler at dt = 0.0625 and the link scores of the paper's equation 1, written out for this model.",
+          "checked": "ai"
+        },
+        {
+          "claim": "R1's share of the loop scores, averaged over the 240 steps to 15",
+          "expected": 0.6403751806255703,
+          "actual": 0.640375,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: forward Euler at dt = 0.0625 and the link scores of the paper's equation 1, written out for this model.",
+          "checked": "ai"
+        },
+        {
+          "claim": "B1's share of the loop scores, averaged over the 240 steps to 15",
+          "expected": 0.3596248193744297,
+          "actual": 0.359625,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: forward Euler at dt = 0.0625 and the link scores of the paper's equation 1, written out for this model.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "ltm-bass/report.html",
+        "explorer": "ltm-bass/explorer.html"
+      }
+    },
+    {
       "id": "lynx-hare-calibration",
       "title": "Lynx and hares: the Lotka-Volterra model calibrated to the Hudson's Bay pelts",
       "model_type": "sd",
@@ -2743,6 +3903,297 @@
       "artifacts": {
         "report": "manning-channel/report.html",
         "explorer": "manning-channel/explorer.html"
+      }
+    },
+    {
+      "id": "nasa-lunar-base-smoldering",
+      "title": "A smoldering wire in a lunar base (NASA's PRA Procedures Guide event tree)",
+      "model_type": "event_tree",
+      "question": "After a wire smolders in a crewed lunar base, how often are the crew or the mission lost?",
+      "summary": "The smoldering-wire event tree of the lunar base example in NASA's 'Probabilistic Risk Assessment Procedures Guide for NASA Managers and Practitioners' (second edition, 2011): two smoldering events a year, six questions, thirteen sequences. Latris must give the loss-of-crew frequency of the guide's SAPHIRE cut sets.",
+      "citation": "Stamatelatos, M. & Dezfuli, H. (eds.) (2011). Probabilistic Risk Assessment Procedures Guide for NASA Managers and Practitioners, second edition (NASA/SP-2011-3421). Washington, DC: National Aeronautics and Space Administration. Appendix D.1: Figures D-5 and D-9, Tables D-5, D-7, D-8 and D-10.",
+      "doi": null,
+      "url": "https://ntrs.nasa.gov/citations/20120001369",
+      "notes": [
+        "The guide prints the tree as a figure without numbers and quantifies it with SAPHIRE, linking each heading to a fault tree; it prints the basic events and their probabilities in the cut set reports. Each heading's failure probability here is read from those: toxics not removed 0.1 (either of two air filters failing, 0.05 each, one cut set apiece), problem not detected 0.1 (failure to calibrate the mass spectrometer), crew injured by the toxics 0.5, short circuits develop 0.2, critical equipment fails 0.3, crew fail to escape 0.01; the initiating event is 2 a year.",
+        "A cut set multiplies failures only. Table D-7 gives sequence 4 as 2 x 0.2 x 0.3 x 0.01 = 1.2e-3, leaving out the 0.9 chance that the toxics were removed, which Latris's branch carries: 1.08e-3. Sequences 8 and 12 end the same way after the toxics are not removed; their cut sets contain sequence 4's, so the end-state report (Table D-8) absorbs them into it. The three together are 1.2e-3 x (0.9 + 0.09 + 0.005) = 1.194e-3 here, and loss of crew 1.1194e-2 against the cut sets' 1.12e-2.",
+        "The sum of the two filters' cut sets, 0.1, is used for 'toxics removed', as the report's 5.000E-003 + 5.000E-003 implies. The chance that at least one of two independent filters fails is 0.0975.",
+        "Table D-10 also lists a second mass spectrometer failure (SI-MASPC-FF, 1e-6), too small to appear in the cut sets of Table D-8; it is left out.",
+        "Table D-8's total for loss of crew, 1.134e-2, includes the base's other initiating events (the energetic hazard and the atmosphere leak), which are separate event trees.",
+        "The guide's lunar base is a teaching example ('PRA-COURSE' in the SAPHIRE reports); its numbers are illustrative.",
+        "Read from NASA's Technical Reports Server; Figure D-9 was read as an image. An AI compared the numbers; no person has yet."
+      ],
+      "checked": {
+        "ai": 8
+      },
+      "reproduced": 8,
+      "checks": [
+        {
+          "claim": "Sequence 13 (toxics not removed, not detected, crew injured): 1.0x10^-2 a year",
+          "expected": 0.01,
+          "actual": 0.009999999999999995,
+          "passed": true,
+          "basis": "published",
+          "where": "NASA/SP-2011-3421 (2011), Table D-8 'Cut Set Report for Loss of Crew' (p. D-24): cut sets 1 and 2, one for each air filter, 5.000E-003 each. Every branch on this sequence is a failure, so nothing is approximated.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Loss of crew after a smoldering wire: 1.12x10^-2 a year",
+          "expected": 0.0112,
+          "actual": 0.011193999999999996,
+          "passed": true,
+          "basis": "published",
+          "where": "NASA/SP-2011-3421 (2011), Table D-8 'Cut Set Report for Loss of Crew' (p. D-24): the three cut sets that start with the smoldering wire, 5.000E-003 + 5.000E-003 + 1.200E-003. Latris's four sequences give 1.1194e-2: the third cut set stands for sequences 4, 8 and 12 together, which sum to 1.2e-3 x 0.995 (see the notes).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 4 (toxics removed; shorts, equipment lost, crew fail to escape): 1.08x10^-3 a year",
+          "expected": 0.0010800000000000002,
+          "actual": 0.0010800000000000009,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py. Table D-7 (p. D-24) prints 1.200E-003 for this sequence: the cut set leaves out the 0.9 chance that the toxics are removed (see the notes).",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 8: 1.08x10^-4 a year",
+          "expected": 0.00010800000000000001,
+          "actual": 0.00010800000000000006,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 12: 6x10^-6 a year",
+          "expected": 6.000000000000002e-06,
+          "actual": 6.000000000000003e-06,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Loss of mission: 0.118 a year",
+          "expected": 0.118206,
+          "actual": 0.11820599999999999,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: sequences 3, 7 and 11.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The base carries on after 93.5% of smoldering wires",
+          "expected": 0.9353,
+          "actual": 0.9353,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: sequences 1, 2, 5, 6, 9 and 10.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The thirteen sequences' probabilities sum to 1",
+          "expected": 1.0,
+          "actual": 1.0,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "nasa-lunar-base-smoldering/report.html",
+        "explorer": "nasa-lunar-base-smoldering/explorer.html"
+      }
+    },
+    {
+      "id": "ngnp-hx-leak",
+      "title": "The NGNP heat exchanger leak (Idaho National Laboratory event tree)",
+      "model_type": "event_tree",
+      "question": "After a heat exchanger tube breaks, how often does each kind of release follow?",
+      "summary": "The example event tree of the Next Generation Nuclear Plant PRA white paper (Idaho National Laboratory 2011): a heat exchanger tube break in one module of a gas-cooled reactor, six questions about what the operator and the plant's systems do next, and thirteen sequences with their frequencies. Latris must give the frequencies the figure prints, to the one digit it prints them to.",
+      "citation": "Idaho National Laboratory (2011). Next Generation Nuclear Plant Probabilistic Risk Assessment White Paper (INL/EXT-11-21270). Idaho Falls: Next Generation Nuclear Plant Project, for the U.S. Department of Energy. Figures 3-8 and 3-9.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The figure prints a failure probability on each 'no' branch and '~1' on each 'yes' branch, and its frequencies take '~1' as exactly 1. A sequence's probabilities must sum to 1, so Latris takes each 'yes' as one minus the 'no'. Three printed frequencies then differ in their one digit, all through the 10% chance that the operator fails to isolate the break: sequence 1 (printed 8x10^-2, here 7.2e-2), sequence 4 (8x10^-8, here 6.8e-8) and sequence 8 (6x10^-3, here 5.3e-3). They are checked against the recomputation. The figure's sequences sum to 0.0886 per reactor-year, more than the 0.08 of the initiating event.",
+        "Sequence 13's last branch is labelled 1x10^-2 where every other failure of the filtration is 5x10^-2. 5x10^-2 is used; the sequence is below 10^-8 either way.",
+        "Figure 3-9 prints sequence 11 for eight modules as 8x10^-4: eight times the rounded 1x10^-4, not eight times 1.2e-4.",
+        "The report says the frequency and probabilities are examples, and prints them to one digit, so the published checks are loose: each passes if Latris rounds to the printed digit.",
+        "The end states are the report's licensing basis event classes (AOO 5a, DBE 5b, DBE 6a to 6d); sequences it doesn't classify are named by their number.",
+        "Read from a copy of the report in a public code repository, not from the laboratory's own site; the figures were read as images. An AI compared the numbers; no person has yet."
+      ],
+      "checked": {
+        "ai": 18
+      },
+      "reproduced": 18,
+      "checks": [
+        {
+          "claim": "Sequence 2: 2x10^-4 per reactor-year, to the one digit printed",
+          "expected": 0.0002,
+          "actual": 0.0002159995680002162,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-8 (p. 37): column 'Event Sequence Frequency per R-yr.', sequence 2, printed 2x10^-4. The tolerance is half a unit of the printed digit.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 9: 3x10^-4 per reactor-year, to the one digit printed",
+          "expected": 0.0003,
+          "actual": 0.0002799994400002802,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-8 (p. 37): column 'Event Sequence Frequency per R-yr.', sequence 9, printed 3x10^-4. The tolerance is half a unit of the printed digit.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 10: 2x10^-3 per reactor-year, to the one digit printed",
+          "expected": 0.002,
+          "actual": 0.0022799954400022798,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-8 (p. 37): column 'Event Sequence Frequency per R-yr.', sequence 10, printed 2x10^-3. The tolerance is half a unit of the printed digit.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 11: 1x10^-4 per reactor-year, to the one digit printed",
+          "expected": 0.0001,
+          "actual": 0.00011999976000012009,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-8 (p. 37): column 'Event Sequence Frequency per R-yr.', sequence 11, printed 1x10^-4. The tolerance is half a unit of the printed digit.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 3: below 10^-8 per reactor-year",
+          "expected": 5e-09,
+          "actual": 2.159997840062114e-10,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-8 (p. 37): sequence 3, printed '<10^-8'. Expected 5e-9 ± 5e-9, that is, between 0 and 1e-8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 5: below 10^-8 per reactor-year",
+          "expected": 5e-09,
+          "actual": 3.5999964001035234e-09,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-8 (p. 37): sequence 5, printed '<10^-8'. Expected 5e-9 ± 5e-9, that is, between 0 and 1e-8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 6: below 10^-8 per reactor-year",
+          "expected": 5e-09,
+          "actual": 6.840000000393377e-14,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-8 (p. 37): sequence 6, printed '<10^-8'. Expected 5e-9 ± 5e-9, that is, between 0 and 1e-8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 7: below 10^-8 per reactor-year",
+          "expected": 5e-09,
+          "actual": 3.600000000207044e-15,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-8 (p. 37): sequence 7, printed '<10^-8'. Expected 5e-9 ± 5e-9, that is, between 0 and 1e-8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 12: below 10^-8 per reactor-year",
+          "expected": 5e-09,
+          "actual": 7.59999240021854e-09,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-8 (p. 37): sequence 12, printed '<10^-8'. Expected 5e-9 ± 5e-9, that is, between 0 and 1e-8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 13: below 10^-8 per reactor-year",
+          "expected": 5e-09,
+          "actual": 3.999996000115025e-10,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-8 (p. 37): sequence 13, printed '<10^-8'. Expected 5e-9 ± 5e-9, that is, between 0 and 1e-8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 5: 3x10^-8 per plant-year for eight modules, so 3.75e-9 per reactor-year",
+          "expected": 3.75e-09,
+          "actual": 3.5999964001035234e-09,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-9 (p. 38), column 'Event Sequence Frequency per 8-Module Plant-Year', which the text says is eight times the single-module frequency: sequence 5, printed 3x10^-8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 12: 6x10^-8 per plant-year for eight modules, so 7.5e-9 per reactor-year",
+          "expected": 7.5e-09,
+          "actual": 7.59999240021854e-09,
+          "passed": true,
+          "basis": "published",
+          "where": "INL/EXT-11-21270 (2011), Figure 3-9 (p. 38), column 'Event Sequence Frequency per 8-Module Plant-Year', which the text says is eight times the single-module frequency: sequence 12, printed 6x10^-8.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 1 (isolated, tripped, cooled): 7.18e-2 per reactor-year. The figure prints 8x10^-2",
+          "expected": 0.071783928216,
+          "actual": 0.07178392821599999,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: the product along the path, each 'yes' as one minus the printed 'no'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 4: 6.84e-8 per reactor-year. The figure prints 8x10^-8",
+          "expected": 6.839993160000001e-08,
+          "actual": 6.839993160196688e-08,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: the product along the path, each 'yes' as one minus the printed 'no'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 8: 5.32e-3 per reactor-year. The figure prints 6x10^-3",
+          "expected": 0.005319989360005318,
+          "actual": 0.005319989360005319,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: the product along the path, each 'yes' as one minus the printed 'no'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Sequence 11: 1.2e-4 per reactor-year",
+          "expected": 0.00011999976000011998,
+          "actual": 0.00011999976000012009,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: the product along the path, each 'yes' as one minus the printed 'no'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The branch the figure leaves undeveloped (no isolation, no trip): 8e-9 per reactor-year, below its 10^-8 cut-off",
+          "expected": 8e-09,
+          "actual": 8.000000000230043e-09,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py: the product along the path, each 'yes' as one minus the printed 'no'. The figure prints '[6 Additional Event Sequences with Frequencies < 10^-8 per reactor year]'.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The sequences cover every outcome: their probabilities sum to 1",
+          "expected": 1.0,
+          "actual": 0.9999999999999999,
+          "passed": true,
+          "basis": "exact",
+          "where": "Recomputed in tests/operations/test_replications.py.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "ngnp-hx-leak/report.html",
+        "explorer": "ngnp-hx-leak/explorer.html"
       }
     },
     {
@@ -3797,6 +5248,195 @@
       "artifacts": {
         "report": "system-archetypes/report.html",
         "explorer": "system-archetypes/explorer.html"
+      }
+    },
+    {
+      "id": "tank-process-fcm",
+      "title": "Papageorgiou and Groumpos: the two-tank process-control map",
+      "model_type": "fcm",
+      "question": "Where do the liquid heights, valves and temperatures of a two-tank process settle?",
+      "summary": "A process-control fuzzy cognitive map from the literature: two tanks, three valves and a heater, eight concepts and thirteen expert weights. Latris must iterate it from the published starting values, with the rule in which each concept keeps its own previous value, to the published equilibrium.",
+      "citation": "Papageorgiou, E. & Groumpos, P. (2004). A Weight Adaptation Method for Fuzzy Cognitive Maps to a Process Control Problem. In Bubak, M. et al. (eds), Computational Science - ICCS 2004, LNCS 3037, pp. 515-522. Springer. The map is from Stylios, C. D. & Groumpos, P. P. (2000). Fuzzy Cognitive Maps in Modeling Supervisory Control Systems. Journal of Intelligent & Fuzzy Systems 8(2), 83-98.",
+      "doi": null,
+      "url": null,
+      "notes": [
+        "The paper prints C1 = 0.6256. Its own matrix, rule and starting values give 0.6279, and its other seven values to the precision printed, so C1 is not checked against the printed value; the exact fixed point is checked instead.",
+        "The paper's rule adds each concept's own previous value to what its links bring. Latris's inference had only Kosko's rule, which gives a different equilibrium (analysis 1); the rule with memory was added for this replication (`memory: true`; https://github.com/Shannon-Bengtson/latris/issues/105).",
+        "The paper stops after 10 iterations; Latris runs to a fixed point (no activation moving by more than 1e-7), which agrees with the printed values to within 0.0002.",
+        "The matrix was read from a text extraction of the paper, in which eq. 8's columns are interleaved, and reassembled; it has the same non-zero cells as the paper's eq. 9 and reproduces the printed equilibrium. The typeset paper and Stylios & Groumpos (2000), where the map was first published, have not been read.",
+        "An AI compared the numbers with the paper's text; no person has yet."
+      ],
+      "checked": {
+        "ai": 18
+      },
+      "reproduced": 18,
+      "checks": [
+        {
+          "claim": "Liquid height in tank 2 (C2) at equilibrium: 0.733",
+          "expected": 0.733,
+          "actual": 0.7334,
+          "passed": true,
+          "basis": "published",
+          "where": "Papageorgiou & Groumpos (2004), p. 521: 'After 10 iterations the equilibrium state is reached', A_equil = [0.6256 0.733 0.7675 0.860 0.7704 0.739 0.681 0.7548].",
+          "checked": "ai"
+        },
+        {
+          "claim": "Valve 1 (C3) at equilibrium: 0.7675",
+          "expected": 0.7675,
+          "actual": 0.7677,
+          "passed": true,
+          "basis": "published",
+          "where": "Papageorgiou & Groumpos (2004), p. 521: 'After 10 iterations the equilibrium state is reached', A_equil = [0.6256 0.733 0.7675 0.860 0.7704 0.739 0.681 0.7548].",
+          "checked": "ai"
+        },
+        {
+          "claim": "Valve 2 (C4) at equilibrium: 0.860",
+          "expected": 0.86,
+          "actual": 0.8601,
+          "passed": true,
+          "basis": "published",
+          "where": "Papageorgiou & Groumpos (2004), p. 521: 'After 10 iterations the equilibrium state is reached', A_equil = [0.6256 0.733 0.7675 0.860 0.7704 0.739 0.681 0.7548].",
+          "checked": "ai"
+        },
+        {
+          "claim": "Valve 3 (C5) at equilibrium: 0.7704",
+          "expected": 0.7704,
+          "actual": 0.7704,
+          "passed": true,
+          "basis": "published",
+          "where": "Papageorgiou & Groumpos (2004), p. 521: 'After 10 iterations the equilibrium state is reached', A_equil = [0.6256 0.733 0.7675 0.860 0.7704 0.739 0.681 0.7548].",
+          "checked": "ai"
+        },
+        {
+          "claim": "Temperature in tank 1 (C6) at equilibrium: 0.739",
+          "expected": 0.739,
+          "actual": 0.739,
+          "passed": true,
+          "basis": "published",
+          "where": "Papageorgiou & Groumpos (2004), p. 521: 'After 10 iterations the equilibrium state is reached', A_equil = [0.6256 0.733 0.7675 0.860 0.7704 0.739 0.681 0.7548].",
+          "checked": "ai"
+        },
+        {
+          "claim": "Temperature in tank 2 (C7) at equilibrium: 0.681",
+          "expected": 0.681,
+          "actual": 0.681,
+          "passed": true,
+          "basis": "published",
+          "where": "Papageorgiou & Groumpos (2004), p. 521: 'After 10 iterations the equilibrium state is reached', A_equil = [0.6256 0.733 0.7675 0.860 0.7704 0.739 0.681 0.7548].",
+          "checked": "ai"
+        },
+        {
+          "claim": "Heating element (C8) at equilibrium: 0.7548",
+          "expected": 0.7548,
+          "actual": 0.7548,
+          "passed": true,
+          "basis": "published",
+          "where": "Papageorgiou & Groumpos (2004), p. 521: 'After 10 iterations the equilibrium state is reached', A_equil = [0.6256 0.733 0.7675 0.860 0.7704 0.739 0.681 0.7548].",
+          "checked": "ai"
+        },
+        {
+          "claim": "Liquid height in tank 1 (C1) at the fixed point of the rule with memory",
+          "expected": 0.627898,
+          "actual": 0.6279,
+          "passed": true,
+          "basis": "exact",
+          "where": "The printed matrix (eq. 8), rule (eq. 1: A_i <- f(A_i + sum of A_j w_ji), f the sigmoid with lambda 1) and starting values iterated to a fixed point, independently in the test suite. Latris reports four decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Liquid height in tank 2 (C2) at the fixed point of the rule with memory",
+          "expected": 0.733399,
+          "actual": 0.7334,
+          "passed": true,
+          "basis": "exact",
+          "where": "The printed matrix (eq. 8), rule (eq. 1: A_i <- f(A_i + sum of A_j w_ji), f the sigmoid with lambda 1) and starting values iterated to a fixed point, independently in the test suite. Latris reports four decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Valve 1 (C3) at the fixed point of the rule with memory",
+          "expected": 0.767657,
+          "actual": 0.7677,
+          "passed": true,
+          "basis": "exact",
+          "where": "The printed matrix (eq. 8), rule (eq. 1: A_i <- f(A_i + sum of A_j w_ji), f the sigmoid with lambda 1) and starting values iterated to a fixed point, independently in the test suite. Latris reports four decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Valve 2 (C4) at the fixed point of the rule with memory",
+          "expected": 0.860136,
+          "actual": 0.8601,
+          "passed": true,
+          "basis": "exact",
+          "where": "The printed matrix (eq. 8), rule (eq. 1: A_i <- f(A_i + sum of A_j w_ji), f the sigmoid with lambda 1) and starting values iterated to a fixed point, independently in the test suite. Latris reports four decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Valve 3 (C5) at the fixed point of the rule with memory",
+          "expected": 0.770372,
+          "actual": 0.7704,
+          "passed": true,
+          "basis": "exact",
+          "where": "The printed matrix (eq. 8), rule (eq. 1: A_i <- f(A_i + sum of A_j w_ji), f the sigmoid with lambda 1) and starting values iterated to a fixed point, independently in the test suite. Latris reports four decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Temperature in tank 1 (C6) at the fixed point of the rule with memory",
+          "expected": 0.739033,
+          "actual": 0.739,
+          "passed": true,
+          "basis": "exact",
+          "where": "The printed matrix (eq. 8), rule (eq. 1: A_i <- f(A_i + sum of A_j w_ji), f the sigmoid with lambda 1) and starting values iterated to a fixed point, independently in the test suite. Latris reports four decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Temperature in tank 2 (C7) at the fixed point of the rule with memory",
+          "expected": 0.681011,
+          "actual": 0.681,
+          "passed": true,
+          "basis": "exact",
+          "where": "The printed matrix (eq. 8), rule (eq. 1: A_i <- f(A_i + sum of A_j w_ji), f the sigmoid with lambda 1) and starting values iterated to a fixed point, independently in the test suite. Latris reports four decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Heating element (C8) at the fixed point of the rule with memory",
+          "expected": 0.754786,
+          "actual": 0.7548,
+          "passed": true,
+          "basis": "exact",
+          "where": "The printed matrix (eq. 8), rule (eq. 1: A_i <- f(A_i + sum of A_j w_ji), f the sigmoid with lambda 1) and starting values iterated to a fixed point, independently in the test suite. Latris reports four decimals.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Liquid height in tank 1 (C1) at the fixed point of Kosko's rule, without memory",
+          "expected": 0.475477,
+          "actual": 0.4755,
+          "passed": true,
+          "basis": "exact",
+          "where": "The same matrix and starting values under A_i <- f(sum of A_j w_ji), iterated to a fixed point independently in the test suite: a different equilibrium, so the rule matters.",
+          "checked": "ai"
+        },
+        {
+          "claim": "Valve 2 (C4) at the fixed point of Kosko's rule, without memory",
+          "expected": 0.673653,
+          "actual": 0.6737,
+          "passed": true,
+          "basis": "exact",
+          "where": "The same matrix and starting values under A_i <- f(sum of A_j w_ji), iterated to a fixed point independently in the test suite: a different equilibrium, so the rule matters.",
+          "checked": "ai"
+        },
+        {
+          "claim": "The map settles (it does not cycle)",
+          "expected": true,
+          "actual": true,
+          "passed": true,
+          "basis": "published",
+          "where": "Papageorgiou & Groumpos (2004), p. 521: an equilibrium state is reached.",
+          "checked": "ai"
+        }
+      ],
+      "artifacts": {
+        "report": "tank-process-fcm/report.html",
+        "explorer": "tank-process-fcm/explorer.html"
       }
     },
     {
