@@ -35,6 +35,12 @@ a{ color:var(--ex-accent-dark); }
   .ex-head-side .ex-intro{ font-size:.95rem; }
   .ex-head-side .ex-intro:last-of-type{ margin-bottom:0; }
 }
+/* A model of several types: one page per type, and this strip to move between them. */
+.ex-views{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; padding:0 1.5rem .7rem; font-size:.9rem; }
+.ex-views-label{ margin-right:.3rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ex-muted); font-weight:600; }
+.ex-views a{ padding:.25rem .7rem; border:1px solid var(--ex-border); border-radius:999px; background:var(--ex-surface); text-decoration:none; }
+.ex-views a:hover{ border-color:var(--ex-accent); }
+.ex-views a[aria-current="page"]{ background:var(--ex-accent); border-color:var(--ex-accent); color:#fff; font-weight:600; }
 .ex-noscript{ background:var(--ex-tint); padding:.7rem 1.5rem; font-size:.95rem; }
 
 /* On a wide screen the page is one screen tall: the picture fills what the heading leaves, the panel scrolls. */
@@ -284,6 +290,8 @@ td.ex-ach-cell{ display:table-cell; }
   </div>
 </header>
 
+
+
 <noscript><div class="ex-noscript">Turn on JavaScript to explore the model. The figure, the list of what is in it and the results are shown below regardless.</div></noscript>
 
 <main class="ex-main">
@@ -328,7 +336,7 @@ td.ex-ach-cell{ display:table-cell; }
       
       <section class="ex-result">
         <h3>Argument map: does the conclusion stand?</h3>
-        <p class="ex-item-sub">Recorded 2026-12-03</p>
+        <p class="ex-item-sub">Recorded 2026-12-05</p>
         
         <details class="ex-more"><summary>The numbers</summary><div class="ex-body"><p>Nixon will refuse the draft is undecided: it depends on unsettled claims (Odd A, Nixon is a pacifist, Odd C).</p>
 <p>Reasons offered (premises joined by + only work together):</p>
@@ -420,32 +428,32 @@ td.ex-ach-cell{ display:table-cell; }
       <h3 class="ex-h">Factors</h3>
       <ul class="ex-list" id="ex-list-nodes">
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2NV2785KNRVH1F711FCCV">
+        <li><button type="button" class="ex-item" data-id="node_01M924043T941MP1VTW19SCCNB">
           <span class="ex-item-main">Nixon will refuse the draft</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2NV29GYFT8C06JK21TR95">
+        <li><button type="button" class="ex-item" data-id="node_01M924043WM6Q1ZAQRT9GWMB00">
           <span class="ex-item-main">Nixon is a pacifist</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2NV2C4B9WN93MYBZRDY32">
+        <li><button type="button" class="ex-item" data-id="node_01M924043ZN4T8HJ5B5EADNN9F">
           <span class="ex-item-main">Nixon is not a pacifist</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2NV2FBCV475KFWGGSF00W">
+        <li><button type="button" class="ex-item" data-id="node_01M9240443Z6TMDT7RE8HTW1VG">
           <span class="ex-item-main">Odd A</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2NV2K1YCPPJJY7GY13VW0">
+        <li><button type="button" class="ex-item" data-id="node_01M9240447F3QN9CTFXTCX1W0X">
           <span class="ex-item-main">Odd B</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2NV2R7XC9R4KW6166SKZZ">
+        <li><button type="button" class="ex-item" data-id="node_01M924044C8Z27HPJBA0QMPY3K">
           <span class="ex-item-main">Odd C</span>
           
         </button></li>
@@ -454,37 +462,37 @@ td.ex-ach-cell{ display:table-cell; }
       <h3 class="ex-h">Links</h3>
       <ul class="ex-list" id="ex-list-links">
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2NV2YJRZ2KHVREJ09VZ46">
+        <li><button type="button" class="ex-item" data-id="edge_01M924044JBN07GKWPX8ENJDZ6">
           <span class="ex-item-main">Nixon is not a pacifist → Nixon is a pacifist</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2NV3886S02P2AWB7XB6QX">
+        <li><button type="button" class="ex-item" data-id="edge_01M924044X7NMZARQGJP49QHJS">
           <span class="ex-item-main">Nixon is a pacifist → Nixon is not a pacifist</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2NV3K47AVABQ59PMN2JBT">
+        <li><button type="button" class="ex-item" data-id="edge_01M924045D6N0Y69PAZWEEGGMP">
           <span class="ex-item-main">Odd A → Odd B</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2NV41GYZVR034A04NQF22">
+        <li><button type="button" class="ex-item" data-id="edge_01M924045ZC7KNRW50QX856X47">
           <span class="ex-item-main">Odd B → Odd C</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2NV4J2F2TQCWQ9QN85H5K">
+        <li><button type="button" class="ex-item" data-id="edge_01M924046K3TNE0NVQCKPHJQVH">
           <span class="ex-item-main">Odd C → Odd A</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2NV56Z5XPTZW3KT6265M6">
+        <li><button type="button" class="ex-item" data-id="edge_01M924047ANQ83KWVBFSAJX5MW">
           <span class="ex-item-main">Odd A → Nixon will refuse the draft</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2NV5WVQYHDZNZCPRB2ET9">
+        <li><button type="button" class="ex-item" data-id="edge_01M9240485QSZQK392VFW7BP6B">
           <span class="ex-item-main">Nixon is a pacifist → Nixon will refuse the draft</span>
           
         </button></li>
@@ -495,12 +503,12 @@ td.ex-ach-cell{ display:table-cell; }
 </main>
 
 <footer class="ex-footer">
-  <p>Generated on 2026-12-03 from the Argument Map model, version <code>2715d5c2df</code>. This page is a snapshot: it does not update when the model changes.</p>
+  <p>Generated on 2026-12-05 from the Argument Map model, version <code>e2e8a3594a</code>. This page is a snapshot: it does not update when the model changes.</p>
   <p class="ex-badge"><a href="https://latris.app/?utm_source=latris-export&utm_medium=badge">Made with Latris</a></p>
 </footer>
 
 <div class="ex-tip" id="ex-tip" role="tooltip" hidden></div>
-<script type="application/json" id="ex-data">{"v": 1, "model": {"type": "argument_map", "name": "Argument Map", "signed": false}, "show_sources": true, "nodes": [{"id": "node_01M8Z2NV2785KNRVH1F711FCCV", "label": "Nixon will refuse the draft", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2NV29GYFT8C06JK21TR95", "label": "Nixon is a pacifist", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2NV2C4B9WN93MYBZRDY32", "label": "Nixon is not a pacifist", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2NV2FBCV475KFWGGSF00W", "label": "Odd A", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2NV2K1YCPPJJY7GY13VW0", "label": "Odd B", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2NV2R7XC9R4KW6166SKZZ", "label": "Odd C", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}], "links": [{"id": "edge_01M8Z2NV2YJRZ2KHVREJ09VZ46", "from": "node_01M8Z2NV2C4B9WN93MYBZRDY32", "to": "node_01M8Z2NV29GYFT8C06JK21TR95", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2NV3886S02P2AWB7XB6QX", "from": "node_01M8Z2NV29GYFT8C06JK21TR95", "to": "node_01M8Z2NV2C4B9WN93MYBZRDY32", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2NV3K47AVABQ59PMN2JBT", "from": "node_01M8Z2NV2FBCV475KFWGGSF00W", "to": "node_01M8Z2NV2K1YCPPJJY7GY13VW0", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2NV41GYZVR034A04NQF22", "from": "node_01M8Z2NV2K1YCPPJJY7GY13VW0", "to": "node_01M8Z2NV2R7XC9R4KW6166SKZZ", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2NV4J2F2TQCWQ9QN85H5K", "from": "node_01M8Z2NV2R7XC9R4KW6166SKZZ", "to": "node_01M8Z2NV2FBCV475KFWGGSF00W", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2NV56Z5XPTZW3KT6265M6", "from": "node_01M8Z2NV2FBCV475KFWGGSF00W", "to": "node_01M8Z2NV2785KNRVH1F711FCCV", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2NV5WVQYHDZNZCPRB2ET9", "from": "node_01M8Z2NV29GYFT8C06JK21TR95", "to": "node_01M8Z2NV2785KNRVH1F711FCCV", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}], "loops": [], "live": {}}</script>
+<script type="application/json" id="ex-data">{"v": 1, "model": {"type": "argument_map", "name": "Argument Map", "signed": false}, "show_sources": true, "nodes": [{"id": "node_01M924043T941MP1VTW19SCCNB", "label": "Nixon will refuse the draft", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M924043WM6Q1ZAQRT9GWMB00", "label": "Nixon is a pacifist", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M924043ZN4T8HJ5B5EADNN9F", "label": "Nixon is not a pacifist", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9240443Z6TMDT7RE8HTW1VG", "label": "Odd A", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9240447F3QN9CTFXTCX1W0X", "label": "Odd B", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M924044C8Z27HPJBA0QMPY3K", "label": "Odd C", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}], "links": [{"id": "edge_01M924044JBN07GKWPX8ENJDZ6", "from": "node_01M924043ZN4T8HJ5B5EADNN9F", "to": "node_01M924043WM6Q1ZAQRT9GWMB00", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M924044X7NMZARQGJP49QHJS", "from": "node_01M924043WM6Q1ZAQRT9GWMB00", "to": "node_01M924043ZN4T8HJ5B5EADNN9F", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M924045D6N0Y69PAZWEEGGMP", "from": "node_01M9240443Z6TMDT7RE8HTW1VG", "to": "node_01M9240447F3QN9CTFXTCX1W0X", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M924045ZC7KNRW50QX856X47", "from": "node_01M9240447F3QN9CTFXTCX1W0X", "to": "node_01M924044C8Z27HPJBA0QMPY3K", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M924046K3TNE0NVQCKPHJQVH", "from": "node_01M924044C8Z27HPJBA0QMPY3K", "to": "node_01M9240443Z6TMDT7RE8HTW1VG", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M924047ANQ83KWVBFSAJX5MW", "from": "node_01M9240443Z6TMDT7RE8HTW1VG", "to": "node_01M924043T941MP1VTW19SCCNB", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M9240485QSZQK392VFW7BP6B", "from": "node_01M924043WM6Q1ZAQRT9GWMB00", "to": "node_01M924043T941MP1VTW19SCCNB", "kind": "support", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games", "authors": "Dung, P. M.", "year": 1995, "container": "Artificial Intelligence, 77(2), 321-357", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}], "loops": [], "live": {}}</script>
 <script>
 // The explorer page's controller. Plain script, no dependencies, no network.
 // Model text reaches the page only through textContent — never as markup.

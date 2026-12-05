@@ -35,6 +35,12 @@ a{ color:var(--ex-accent-dark); }
   .ex-head-side .ex-intro{ font-size:.95rem; }
   .ex-head-side .ex-intro:last-of-type{ margin-bottom:0; }
 }
+/* A model of several types: one page per type, and this strip to move between them. */
+.ex-views{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; padding:0 1.5rem .7rem; font-size:.9rem; }
+.ex-views-label{ margin-right:.3rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ex-muted); font-weight:600; }
+.ex-views a{ padding:.25rem .7rem; border:1px solid var(--ex-border); border-radius:999px; background:var(--ex-surface); text-decoration:none; }
+.ex-views a:hover{ border-color:var(--ex-accent); }
+.ex-views a[aria-current="page"]{ background:var(--ex-accent); border-color:var(--ex-accent); color:#fff; font-weight:600; }
 .ex-noscript{ background:var(--ex-tint); padding:.7rem 1.5rem; font-size:.95rem; }
 
 /* On a wide screen the page is one screen tall: the picture fills what the heading leaves, the panel scrolls. */
@@ -284,6 +290,8 @@ td.ex-ach-cell{ display:table-cell; }
   </div>
 </header>
 
+
+
 <noscript><div class="ex-noscript">Turn on JavaScript to explore the model. The figure, the list of what is in it and the results are shown below regardless.</div></noscript>
 
 <main class="ex-main">
@@ -328,7 +336,7 @@ td.ex-ach-cell{ display:table-cell; }
       
       <section class="ex-result">
         <h3>Decision tree: best choice and the value of information</h3>
-        <p class="ex-item-sub">Recorded 2026-12-03</p>
+        <p class="ex-item-sub">Recorded 2026-12-05</p>
         <div class="ex-chart"><svg class="latris-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 198" width="640" height="198" role="img" aria-label="Expected value of each option at Strategy"><title>Expected value of each option at Strategy</title><desc>Expected value per option.</desc><style>.latris-chart text{font-family:'Latris Figure','DM Sans',system-ui,sans-serif;}</style><rect width="640" height="198" rx="8" fill="#f4f1eb"/><text x="58" y="20" font-size="13" font-weight="700" fill="#1c2420" text-anchor="start">Expected value of each option at Strategy</text><line x1="94.8" x2="94.8" y1="52" y2="136" stroke="#ddd8cc" stroke-width="1"/><text x="94.8" y="152" font-size="11.5" font-weight="500" fill="#6a7a72" text-anchor="middle">0</text><line x1="184.6" x2="184.6" y1="52" y2="136" stroke="#ddd8cc" stroke-width="1"/><text x="184.6" y="152" font-size="11.5" font-weight="500" fill="#6a7a72" text-anchor="middle">50</text><line x1="274.3" x2="274.3" y1="52" y2="136" stroke="#ddd8cc" stroke-width="1"/><text x="274.3" y="152" font-size="11.5" font-weight="500" fill="#6a7a72" text-anchor="middle">100</text><line x1="364" x2="364" y1="52" y2="136" stroke="#ddd8cc" stroke-width="1"/><text x="364" y="152" font-size="11.5" font-weight="500" fill="#6a7a72" text-anchor="middle">150</text><line x1="453.8" x2="453.8" y1="52" y2="136" stroke="#ddd8cc" stroke-width="1"/><text x="453.8" y="152" font-size="11.5" font-weight="500" fill="#6a7a72" text-anchor="middle">200</text><line x1="543.5" x2="543.5" y1="52" y2="136" stroke="#ddd8cc" stroke-width="1"/><text x="543.5" y="152" font-size="11.5" font-weight="500" fill="#6a7a72" text-anchor="middle">250</text><text x="319.2" y="168" font-size="11.5" font-weight="500" fill="#6a7a72" text-anchor="middle">expected value ($k)</text><text x="84.8" y="70" font-size="11.5" font-weight="500" fill="#3a4a42" text-anchor="end">Launch</text><rect x="94.8" y="58" width="430.7" height="16" rx="4" fill="#00936f" fill-opacity="1"><title>Launch: expected value 240 $k</title></rect><text x="531.5" y="70" font-size="10.5" font-weight="500" fill="#3a4a42" text-anchor="start">240 (best)</text><text x="84.8" y="98" font-size="11.5" font-weight="500" fill="#3a4a42" text-anchor="end">License</text><rect x="94.8" y="86" width="412.8" height="16" rx="4" fill="#00936f" fill-opacity="0.35"><title>License: expected value 230 $k</title></rect><text x="513.6" y="98" font-size="10.5" font-weight="500" fill="#3a4a42" text-anchor="start">230</text><text x="84.8" y="126" font-size="11.5" font-weight="500" fill="#3a4a42" text-anchor="end">Do nothing</text><rect x="94.8" y="114" width="2" height="16" rx="4" fill="#00936f" fill-opacity="0.35"><title>Do nothing: expected value 0 $k</title></rect><text x="100.8" y="126" font-size="10.5" font-weight="500" fill="#3a4a42" text-anchor="start">0</text><text x="58" y="186" font-size="10.5" font-weight="500" fill="#6a7a72" text-anchor="start">the best path rests on 4 unverified value(s)</text></svg></div>
         <details class="ex-more"><summary>The numbers</summary><div class="ex-body"><p>Best first choice: Launch (expected 240 $k); next License (230 $k); perfect information on Demand is worth up to 330 $k.</p>
 <table>
@@ -390,42 +398,42 @@ td.ex-ach-cell{ display:table-cell; }
       <h3 class="ex-h">Factors</h3>
       <ul class="ex-list" id="ex-list-nodes">
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z1ZT7SP58F4EATACWB2Q77">
+        <li><button type="button" class="ex-item" data-id="node_01M9238CWK0TT8Z8FNSR06D8RQ">
           <span class="ex-item-main">Strategy</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z1ZT7VJA0R71C9236F2KZT">
+        <li><button type="button" class="ex-item" data-id="node_01M9238CWNAWDH0PT2BYZ1X49G">
           <span class="ex-item-main">Demand if launched</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z1ZT7YP016MWREAD6SQNXN">
+        <li><button type="button" class="ex-item" data-id="node_01M9238CWQ8H4JNZRKRM3RW9QJ">
           <span class="ex-item-main">Demand if licensed</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z1ZT81DM2P9JRHQ8N01ZJH">
+        <li><button type="button" class="ex-item" data-id="node_01M9238CWV2V6G1JSW1TXDC13V">
           <span class="ex-item-main">Launched, high demand</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z1ZT853HF2NSPAG172JTW5">
+        <li><button type="button" class="ex-item" data-id="node_01M9238CWZ942WMVZ0PMDR6CPP">
           <span class="ex-item-main">Launched, low demand</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z1ZT8AGMFA6YRFMW6SX5SB">
+        <li><button type="button" class="ex-item" data-id="node_01M9238CX4H66S70EF97B21VVS">
           <span class="ex-item-main">Licensed, high demand</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z1ZT8GCWP20DWMDRPYCW9P">
+        <li><button type="button" class="ex-item" data-id="node_01M9238CXAE89XCJXM3F4P528Y">
           <span class="ex-item-main">Licensed, low demand</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z1ZT8PM81X51W59C6HZGYC">
+        <li><button type="button" class="ex-item" data-id="node_01M9238CXGT7VH20R192ZBKBJR">
           <span class="ex-item-main">Do nothing</span>
           
         </button></li>
@@ -434,37 +442,37 @@ td.ex-ach-cell{ display:table-cell; }
       <h3 class="ex-h">Links</h3>
       <ul class="ex-list" id="ex-list-links">
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z1ZT8YCWFAGWS5HP09J0RH">
+        <li><button type="button" class="ex-item" data-id="edge_01M9238CXRM42NT48XA4178MYJ">
           <span class="ex-item-main">Strategy → Demand if launched</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z1ZT96EM83H8AGFDNRAWK8">
+        <li><button type="button" class="ex-item" data-id="edge_01M9238CY0RWRQJ9SJTHVGB4VW">
           <span class="ex-item-main">Strategy → Demand if licensed</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z1ZT9FAWV36M9K652W7HDQ">
+        <li><button type="button" class="ex-item" data-id="edge_01M9238CY9WABAQ92G01K01DNS">
           <span class="ex-item-main">Strategy → Do nothing</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z1ZT9S0H0M8T79PKWMXDFB">
+        <li><button type="button" class="ex-item" data-id="edge_01M9238CYJX2R5AFP3N8NF1FK7">
           <span class="ex-item-main">Demand if launched → Launched, high demand</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z1ZTA4K4JYHCREB2FRPXTW">
+        <li><button type="button" class="ex-item" data-id="edge_01M9238CYXZ0FZ4JJSXD9BP11S">
           <span class="ex-item-main">Demand if launched → Launched, low demand</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z1ZTAF832MGGFEHCQNJDN2">
+        <li><button type="button" class="ex-item" data-id="edge_01M9238CZ9DQWY55JC3Y81HPP4">
           <span class="ex-item-main">Demand if licensed → Licensed, high demand</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z1ZTAWF2TA7XT4FATKEEE8">
+        <li><button type="button" class="ex-item" data-id="edge_01M9238CZN9GRH9780MFJGFFEM">
           <span class="ex-item-main">Demand if licensed → Licensed, low demand</span>
           
         </button></li>
@@ -475,12 +483,12 @@ td.ex-ach-cell{ display:table-cell; }
 </main>
 
 <footer class="ex-footer">
-  <p>Generated on 2026-12-03 from the Decision Tree model, version <code>da945c47fb</code>. This page is a snapshot: it does not update when the model changes.</p>
+  <p>Generated on 2026-12-05 from the Decision Tree model, version <code>21fda42b3c</code>. This page is a snapshot: it does not update when the model changes.</p>
   <p class="ex-badge"><a href="https://latris.app/?utm_source=latris-export&utm_medium=badge">Made with Latris</a></p>
 </footer>
 
 <div class="ex-tip" id="ex-tip" role="tooltip" hidden></div>
-<script type="application/json" id="ex-data">{"v": 1, "model": {"type": "decision_tree", "name": "Decision Tree", "signed": false}, "show_sources": true, "nodes": [{"id": "node_01M8Z1ZT7SP58F4EATACWB2Q77", "label": "Strategy", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z1ZT7VJA0R71C9236F2KZT", "label": "Demand if launched", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z1ZT7YP016MWREAD6SQNXN", "label": "Demand if licensed", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z1ZT81DM2P9JRHQ8N01ZJH", "label": "Launched, high demand", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z1ZT853HF2NSPAG172JTW5", "label": "Launched, low demand", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z1ZT8AGMFA6YRFMW6SX5SB", "label": "Licensed, high demand", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z1ZT8GCWP20DWMDRPYCW9P", "label": "Licensed, low demand", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z1ZT8PM81X51W59C6HZGYC", "label": "Do nothing", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}], "links": [{"id": "edge_01M8Z1ZT8YCWFAGWS5HP09J0RH", "from": "node_01M8Z1ZT7SP58F4EATACWB2Q77", "to": "node_01M8Z1ZT7VJA0R71C9236F2KZT", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M8Z1ZT96EM83H8AGFDNRAWK8", "from": "node_01M8Z1ZT7SP58F4EATACWB2Q77", "to": "node_01M8Z1ZT7YP016MWREAD6SQNXN", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M8Z1ZT9FAWV36M9K652W7HDQ", "from": "node_01M8Z1ZT7SP58F4EATACWB2Q77", "to": "node_01M8Z1ZT8PM81X51W59C6HZGYC", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M8Z1ZT9S0H0M8T79PKWMXDFB", "from": "node_01M8Z1ZT7VJA0R71C9236F2KZT", "to": "node_01M8Z1ZT81DM2P9JRHQ8N01ZJH", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M8Z1ZTA4K4JYHCREB2FRPXTW", "from": "node_01M8Z1ZT7VJA0R71C9236F2KZT", "to": "node_01M8Z1ZT853HF2NSPAG172JTW5", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M8Z1ZTAF832MGGFEHCQNJDN2", "from": "node_01M8Z1ZT7YP016MWREAD6SQNXN", "to": "node_01M8Z1ZT8AGMFA6YRFMW6SX5SB", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M8Z1ZTAWF2TA7XT4FATKEEE8", "from": "node_01M8Z1ZT7YP016MWREAD6SQNXN", "to": "node_01M8Z1ZT8GCWP20DWMDRPYCW9P", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}], "loops": [], "live": {"decision_tree": {"root": "node_01M8Z1ZT7SP58F4EATACWB2Q77", "maximise": true, "units": "$k", "nodes": [{"id": "node_01M8Z1ZT7SP58F4EATACWB2Q77", "kind": "decision", "branches": [{"edge": "edge_01M8Z1ZT8YCWFAGWS5HP09J0RH", "to": "node_01M8Z1ZT7VJA0R71C9236F2KZT", "label": "Launch", "probability": null, "value": 0.0}, {"edge": "edge_01M8Z1ZT96EM83H8AGFDNRAWK8", "to": "node_01M8Z1ZT7YP016MWREAD6SQNXN", "label": "License", "probability": null, "value": 0.0}, {"edge": "edge_01M8Z1ZT9FAWV36M9K652W7HDQ", "to": "node_01M8Z1ZT8PM81X51W59C6HZGYC", "label": "Do nothing", "probability": null, "value": 0.0}]}, {"id": "node_01M8Z1ZT7VJA0R71C9236F2KZT", "kind": "chance", "branches": [{"edge": "edge_01M8Z1ZT9S0H0M8T79PKWMXDFB", "to": "node_01M8Z1ZT81DM2P9JRHQ8N01ZJH", "label": "High demand", "probability": 0.4, "value": 0.0}, {"edge": "edge_01M8Z1ZTA4K4JYHCREB2FRPXTW", "to": "node_01M8Z1ZT853HF2NSPAG172JTW5", "label": "Low demand", "probability": 0.6, "value": 0.0}], "uncertainty": "Demand"}, {"id": "node_01M8Z1ZT7YP016MWREAD6SQNXN", "kind": "chance", "branches": [{"edge": "edge_01M8Z1ZTAF832MGGFEHCQNJDN2", "to": "node_01M8Z1ZT8AGMFA6YRFMW6SX5SB", "label": "High demand", "probability": 0.4, "value": 0.0}, {"edge": "edge_01M8Z1ZTAWF2TA7XT4FATKEEE8", "to": "node_01M8Z1ZT8GCWP20DWMDRPYCW9P", "label": "Low demand", "probability": 0.6, "value": 0.0}], "uncertainty": "Demand"}, {"id": "node_01M8Z1ZT81DM2P9JRHQ8N01ZJH", "kind": "terminal", "payoff": 1200.0}, {"id": "node_01M8Z1ZT853HF2NSPAG172JTW5", "kind": "terminal", "payoff": -400.0}, {"id": "node_01M8Z1ZT8AGMFA6YRFMW6SX5SB", "kind": "terminal", "payoff": 350.0}, {"id": "node_01M8Z1ZT8GCWP20DWMDRPYCW9P", "kind": "terminal", "payoff": 150.0}, {"id": "node_01M8Z1ZT8PM81X51W59C6HZGYC", "kind": "terminal", "payoff": 0.0}]}}}</script>
+<script type="application/json" id="ex-data">{"v": 1, "model": {"type": "decision_tree", "name": "Decision Tree", "signed": false}, "show_sources": true, "nodes": [{"id": "node_01M9238CWK0TT8Z8FNSR06D8RQ", "label": "Strategy", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9238CWNAWDH0PT2BYZ1X49G", "label": "Demand if launched", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9238CWQ8H4JNZRKRM3RW9QJ", "label": "Demand if licensed", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9238CWV2V6G1JSW1TXDC13V", "label": "Launched, high demand", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9238CWZ942WMVZ0PMDR6CPP", "label": "Launched, low demand", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9238CX4H66S70EF97B21VVS", "label": "Licensed, high demand", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9238CXAE89XCJXM3F4P528Y", "label": "Licensed, low demand", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9238CXGT7VH20R192ZBKBJR", "label": "Do nothing", "outcome": false, "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}], "links": [{"id": "edge_01M9238CXRM42NT48XA4178MYJ", "from": "node_01M9238CWK0TT8Z8FNSR06D8RQ", "to": "node_01M9238CWNAWDH0PT2BYZ1X49G", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M9238CY0RWRQJ9SJTHVGB4VW", "from": "node_01M9238CWK0TT8Z8FNSR06D8RQ", "to": "node_01M9238CWQ8H4JNZRKRM3RW9QJ", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M9238CY9WABAQ92G01K01DNS", "from": "node_01M9238CWK0TT8Z8FNSR06D8RQ", "to": "node_01M9238CXGT7VH20R192ZBKBJR", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M9238CYJX2R5AFP3N8NF1FK7", "from": "node_01M9238CWNAWDH0PT2BYZ1X49G", "to": "node_01M9238CWV2V6G1JSW1TXDC13V", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M9238CYXZ0FZ4JJSXD9BP11S", "from": "node_01M9238CWNAWDH0PT2BYZ1X49G", "to": "node_01M9238CWZ942WMVZ0PMDR6CPP", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M9238CZ9DQWY55JC3Y81HPP4", "from": "node_01M9238CWQ8H4JNZRKRM3RW9QJ", "to": "node_01M9238CX4H66S70EF97B21VVS", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "edge_01M9238CZN9GRH9780MFJGFFEM", "from": "node_01M9238CWQ8H4JNZRKRM3RW9QJ", "to": "node_01M9238CXAE89XCJXM3F4P528Y", "kind": "relation", "polarity": "", "sourced": false, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": false, "reviewed": false, "maturity": "proposed", "sources": []}], "loops": [], "live": {"decision_tree": {"root": "node_01M9238CWK0TT8Z8FNSR06D8RQ", "maximise": true, "units": "$k", "nodes": [{"id": "node_01M9238CWK0TT8Z8FNSR06D8RQ", "kind": "decision", "branches": [{"edge": "edge_01M9238CXRM42NT48XA4178MYJ", "to": "node_01M9238CWNAWDH0PT2BYZ1X49G", "label": "Launch", "probability": null, "value": 0.0}, {"edge": "edge_01M9238CY0RWRQJ9SJTHVGB4VW", "to": "node_01M9238CWQ8H4JNZRKRM3RW9QJ", "label": "License", "probability": null, "value": 0.0}, {"edge": "edge_01M9238CY9WABAQ92G01K01DNS", "to": "node_01M9238CXGT7VH20R192ZBKBJR", "label": "Do nothing", "probability": null, "value": 0.0}]}, {"id": "node_01M9238CWNAWDH0PT2BYZ1X49G", "kind": "chance", "branches": [{"edge": "edge_01M9238CYJX2R5AFP3N8NF1FK7", "to": "node_01M9238CWV2V6G1JSW1TXDC13V", "label": "High demand", "probability": 0.4, "value": 0.0}, {"edge": "edge_01M9238CYXZ0FZ4JJSXD9BP11S", "to": "node_01M9238CWZ942WMVZ0PMDR6CPP", "label": "Low demand", "probability": 0.6, "value": 0.0}], "uncertainty": "Demand"}, {"id": "node_01M9238CWQ8H4JNZRKRM3RW9QJ", "kind": "chance", "branches": [{"edge": "edge_01M9238CZ9DQWY55JC3Y81HPP4", "to": "node_01M9238CX4H66S70EF97B21VVS", "label": "High demand", "probability": 0.4, "value": 0.0}, {"edge": "edge_01M9238CZN9GRH9780MFJGFFEM", "to": "node_01M9238CXAE89XCJXM3F4P528Y", "label": "Low demand", "probability": 0.6, "value": 0.0}], "uncertainty": "Demand"}, {"id": "node_01M9238CWV2V6G1JSW1TXDC13V", "kind": "terminal", "payoff": 1200.0}, {"id": "node_01M9238CWZ942WMVZ0PMDR6CPP", "kind": "terminal", "payoff": -400.0}, {"id": "node_01M9238CX4H66S70EF97B21VVS", "kind": "terminal", "payoff": 350.0}, {"id": "node_01M9238CXAE89XCJXM3F4P528Y", "kind": "terminal", "payoff": 150.0}, {"id": "node_01M9238CXGT7VH20R192ZBKBJR", "kind": "terminal", "payoff": 0.0}]}}}</script>
 <script>
 // Decision-tree rollback for the page, as latris's (operations/decision_tree.py). No dependencies.
 //

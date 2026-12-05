@@ -35,6 +35,12 @@ a{ color:var(--ex-accent-dark); }
   .ex-head-side .ex-intro{ font-size:.95rem; }
   .ex-head-side .ex-intro:last-of-type{ margin-bottom:0; }
 }
+/* A model of several types: one page per type, and this strip to move between them. */
+.ex-views{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; padding:0 1.5rem .7rem; font-size:.9rem; }
+.ex-views-label{ margin-right:.3rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ex-muted); font-weight:600; }
+.ex-views a{ padding:.25rem .7rem; border:1px solid var(--ex-border); border-radius:999px; background:var(--ex-surface); text-decoration:none; }
+.ex-views a:hover{ border-color:var(--ex-accent); }
+.ex-views a[aria-current="page"]{ background:var(--ex-accent); border-color:var(--ex-accent); color:#fff; font-weight:600; }
 .ex-noscript{ background:var(--ex-tint); padding:.7rem 1.5rem; font-size:.95rem; }
 
 /* On a wide screen the page is one screen tall: the picture fills what the heading leaves, the panel scrolls. */
@@ -284,6 +290,8 @@ td.ex-ach-cell{ display:table-cell; }
   </div>
 </header>
 
+
+
 <noscript><div class="ex-noscript">Turn on JavaScript to explore the model. The figure, the list of what is in it and the results are shown below regardless.</div></noscript>
 
 <main class="ex-main">
@@ -328,7 +336,7 @@ td.ex-ach-cell{ display:table-cell; }
       
       <section class="ex-result">
         <h3>Equation model: results</h3>
-        <p class="ex-item-sub">Recorded 2026-12-03</p>
+        <p class="ex-item-sub">Recorded 2026-12-05</p>
         
         <details class="ex-more"><summary>The numbers</summary><div class="ex-body"><p>Discharge = 8.223 m³/s at the reference values.</p>
 <table>
@@ -410,42 +418,42 @@ td.ex-ach-cell{ display:table-cell; }
       <h3 class="ex-h">Factors</h3>
       <ul class="ex-list" id="ex-list-nodes">
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2Q75PJJWC86KA2K6VRXDV">
+        <li><button type="button" class="ex-item" data-id="node_01M9241RD0CYS257A2SQXGHEJS">
           <span class="ex-item-main">Flow depth</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2Q75RQ2XR0M6VVH4DTAXG">
+        <li><button type="button" class="ex-item" data-id="node_01M9241RD2F35VD2DG0JHJFB7A">
           <span class="ex-item-main">Channel width</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2Q75T5WE29C9EP9WAQMF0">
+        <li><button type="button" class="ex-item" data-id="node_01M9241RD4SCJF0X7SA8BWF36J">
           <span class="ex-item-main">Bed slope</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2Q75Y2RMPH60ASYBPBFMN">
+        <li><button type="button" class="ex-item" data-id="node_01M9241RD8SKJ19RBJP11ACSDS">
           <span class="ex-item-main">Roughness</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2Q762TJTZQQ1HFVMZ3FYS">
+        <li><button type="button" class="ex-item" data-id="node_01M9241RDCT5ZQGA45GCWK4HFJ">
           <span class="ex-item-main">Flow area</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2Q7675FXARHZ1P66YXWM1">
+        <li><button type="button" class="ex-item" data-id="node_01M9241RDH4KE2TN40G09675MD">
           <span class="ex-item-main">Hydraulic radius</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2Q76DW3ZTZSCC6WM68MJ7">
+        <li><button type="button" class="ex-item" data-id="node_01M9241RDQBWXDEMF837Z5FVJG">
           <span class="ex-item-main">Velocity</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="node_01M8Z2Q76K8J4S5F1H369QFVNQ">
+        <li><button type="button" class="ex-item" data-id="node_01M9241RDX446K19R8G234YBVP">
           <span class="ex-item-main">Discharge</span>
           
         </button></li>
@@ -454,52 +462,52 @@ td.ex-ach-cell{ display:table-cell; }
       <h3 class="ex-h">Links</h3>
       <ul class="ex-list" id="ex-list-links">
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2Q76TA10K1JE5Y99V03PY">
+        <li><button type="button" class="ex-item" data-id="edge_01M9241RE4TZKEYMGTW0W9P3BM">
           <span class="ex-item-main">Channel width → Flow area</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2Q7756CE3J66Z9168SJM5">
+        <li><button type="button" class="ex-item" data-id="edge_01M9241RP48STB1BTCS35HJ5JN">
           <span class="ex-item-main">Flow depth → Flow area</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2Q7H72E1DNEPR9242K28G">
+        <li><button type="button" class="ex-item" data-id="edge_01M9241RPJ102PVBVTMNKYS1TN">
           <span class="ex-item-main">Flow area → Hydraulic radius</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2Q7HRWVNEK17N09VVSENH">
+        <li><button type="button" class="ex-item" data-id="edge_01M9241RQ4KZ09KWJMRGRXWQSJ">
           <span class="ex-item-main">Channel width → Hydraulic radius</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2Q7JAKPJA5G2RXPDVYG5V">
+        <li><button type="button" class="ex-item" data-id="edge_01M9241RQSYHD5RYATVXSTNSGB">
           <span class="ex-item-main">Flow depth → Hydraulic radius</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2Q7K0Z3RP8QC67NTEEAN9">
+        <li><button type="button" class="ex-item" data-id="edge_01M9241RRJ6H82GBHJCSQCD795">
           <span class="ex-item-main">Hydraulic radius → Velocity</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2Q7KR171YH66WJNBK6RC4">
+        <li><button type="button" class="ex-item" data-id="edge_01M9241RSFBCQXANSBMP197ZDF">
           <span class="ex-item-main">Bed slope → Velocity</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2Q7MJ2CN11HN1W9HJ97X1">
+        <li><button type="button" class="ex-item" data-id="edge_01M9241RTFKJQ4D96QKGVJ0543">
           <span class="ex-item-main">Roughness → Velocity</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2Q7NGVQ3JY2GMHX53TEXE">
+        <li><button type="button" class="ex-item" data-id="edge_01M9241RXJZDTTWGCQJDW3BJP8">
           <span class="ex-item-main">Velocity → Discharge</span>
           
         </button></li>
         
-        <li><button type="button" class="ex-item" data-id="edge_01M8Z2Q7PG9C551BQEXPCQ66ER">
+        <li><button type="button" class="ex-item" data-id="edge_01M9241RYTBR2XE5C5DRZ3E705">
           <span class="ex-item-main">Flow area → Discharge</span>
           
         </button></li>
@@ -510,12 +518,12 @@ td.ex-ach-cell{ display:table-cell; }
 </main>
 
 <footer class="ex-footer">
-  <p>Generated on 2026-12-03 from the Equation Model model, version <code>2d4ae4cbbf</code>. This page is a snapshot: it does not update when the model changes.</p>
+  <p>Generated on 2026-12-05 from the Equation Model model, version <code>ddaad5eb7c</code>. This page is a snapshot: it does not update when the model changes.</p>
   <p class="ex-badge"><a href="https://latris.app/?utm_source=latris-export&utm_medium=badge">Made with Latris</a></p>
 </footer>
 
 <div class="ex-tip" id="ex-tip" role="tooltip" hidden></div>
-<script type="application/json" id="ex-data">{"v": 1, "model": {"type": "equation_model", "name": "Equation Model", "signed": false}, "show_sources": true, "nodes": [{"id": "node_01M8Z2Q75PJJWC86KA2K6VRXDV", "label": "Flow depth", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2Q75RQ2XR0M6VVH4DTAXG", "label": "Channel width", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2Q75T5WE29C9EP9WAQMF0", "label": "Bed slope", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2Q75Y2RMPH60ASYBPBFMN", "label": "Roughness", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2Q762TJTZQQ1HFVMZ3FYS", "label": "Flow area", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2Q7675FXARHZ1P66YXWM1", "label": "Hydraulic radius", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2Q76DW3ZTZSCC6WM68MJ7", "label": "Velocity", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M8Z2Q76K8J4S5F1H369QFVNQ", "label": "Discharge", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}], "links": [{"id": "edge_01M8Z2Q76TA10K1JE5Y99V03PY", "from": "node_01M8Z2Q75RQ2XR0M6VVH4DTAXG", "to": "node_01M8Z2Q762TJTZQQ1HFVMZ3FYS", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2Q7756CE3J66Z9168SJM5", "from": "node_01M8Z2Q75PJJWC86KA2K6VRXDV", "to": "node_01M8Z2Q762TJTZQQ1HFVMZ3FYS", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2Q7H72E1DNEPR9242K28G", "from": "node_01M8Z2Q762TJTZQQ1HFVMZ3FYS", "to": "node_01M8Z2Q7675FXARHZ1P66YXWM1", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2Q7HRWVNEK17N09VVSENH", "from": "node_01M8Z2Q75RQ2XR0M6VVH4DTAXG", "to": "node_01M8Z2Q7675FXARHZ1P66YXWM1", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2Q7JAKPJA5G2RXPDVYG5V", "from": "node_01M8Z2Q75PJJWC86KA2K6VRXDV", "to": "node_01M8Z2Q7675FXARHZ1P66YXWM1", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2Q7K0Z3RP8QC67NTEEAN9", "from": "node_01M8Z2Q7675FXARHZ1P66YXWM1", "to": "node_01M8Z2Q76DW3ZTZSCC6WM68MJ7", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2Q7KR171YH66WJNBK6RC4", "from": "node_01M8Z2Q75T5WE29C9EP9WAQMF0", "to": "node_01M8Z2Q76DW3ZTZSCC6WM68MJ7", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2Q7MJ2CN11HN1W9HJ97X1", "from": "node_01M8Z2Q75Y2RMPH60ASYBPBFMN", "to": "node_01M8Z2Q76DW3ZTZSCC6WM68MJ7", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2Q7NGVQ3JY2GMHX53TEXE", "from": "node_01M8Z2Q76DW3ZTZSCC6WM68MJ7", "to": "node_01M8Z2Q76K8J4S5F1H369QFVNQ", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M8Z2Q7PG9C551BQEXPCQ66ER", "from": "node_01M8Z2Q762TJTZQQ1HFVMZ3FYS", "to": "node_01M8Z2Q76K8J4S5F1H369QFVNQ", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}], "loops": [], "live": {}}</script>
+<script type="application/json" id="ex-data">{"v": 1, "model": {"type": "equation_model", "name": "Equation Model", "signed": false}, "show_sources": true, "nodes": [{"id": "node_01M9241RD0CYS257A2SQXGHEJS", "label": "Flow depth", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9241RD2F35VD2DG0JHJFB7A", "label": "Channel width", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9241RD4SCJF0X7SA8BWF36J", "label": "Bed slope", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9241RD8SKJ19RBJP11ACSDS", "label": "Roughness", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9241RDCT5ZQGA45GCWK4HFJ", "label": "Flow area", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9241RDH4KE2TN40G09675MD", "label": "Hydraulic radius", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9241RDQBWXDEMF837Z5FVJG", "label": "Velocity", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}, {"id": "node_01M9241RDX446K19R8G234YBVP", "label": "Discharge", "outcome": false, "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": []}], "links": [{"id": "edge_01M9241RE4TZKEYMGTW0W9P3BM", "from": "node_01M9241RD2F35VD2DG0JHJFB7A", "to": "node_01M9241RDCT5ZQGA45GCWK4HFJ", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M9241RP48STB1BTCS35HJ5JN", "from": "node_01M9241RD0CYS257A2SQXGHEJS", "to": "node_01M9241RDCT5ZQGA45GCWK4HFJ", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M9241RPJ102PVBVTMNKYS1TN", "from": "node_01M9241RDCT5ZQGA45GCWK4HFJ", "to": "node_01M9241RDH4KE2TN40G09675MD", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M9241RQ4KZ09KWJMRGRXWQSJ", "from": "node_01M9241RD2F35VD2DG0JHJFB7A", "to": "node_01M9241RDH4KE2TN40G09675MD", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M9241RQSYHD5RYATVXSTNSGB", "from": "node_01M9241RD0CYS257A2SQXGHEJS", "to": "node_01M9241RDH4KE2TN40G09675MD", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M9241RRJ6H82GBHJCSQCD795", "from": "node_01M9241RDH4KE2TN40G09675MD", "to": "node_01M9241RDQBWXDEMF837Z5FVJG", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M9241RSFBCQXANSBMP197ZDF", "from": "node_01M9241RD4SCJF0X7SA8BWF36J", "to": "node_01M9241RDQBWXDEMF837Z5FVJG", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M9241RTFKJQ4D96QKGVJ0543", "from": "node_01M9241RD8SKJ19RBJP11ACSDS", "to": "node_01M9241RDQBWXDEMF837Z5FVJG", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M9241RXJZDTTWGCQJDW3BJP8", "from": "node_01M9241RDQBWXDEMF837Z5FVJG", "to": "node_01M9241RDX446K19R8G234YBVP", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}, {"id": "edge_01M9241RYTBR2XE5C5DRZ3E705", "from": "node_01M9241RDCT5ZQGA45GCWK4HFJ", "to": "node_01M9241RDX446K19R8G234YBVP", "kind": "dependency", "polarity": "", "sourced": true, "contested": false, "by_definition": false, "reason": "", "description": "", "confidence": "", "ai": true, "reviewed": false, "maturity": "proposed", "sources": [{"title": "On the flow of water in open channels and pipes", "authors": "Manning, R.", "year": 1891, "container": "Transactions of the Institution of Civil Engineers of Ireland, 20, 161-207", "url": "", "against": false, "checked": false, "verdict": "unverified", "checked_by": "", "second_hand": false, "quote": ""}]}], "loops": [], "live": {}}</script>
 <script>
 // The explorer page's controller. Plain script, no dependencies, no network.
 // Model text reaches the page only through textContent — never as markup.
