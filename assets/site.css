@@ -537,6 +537,7 @@ footer.site {
 .prose table a, .prose table code { overflow-wrap: break-word; }
 
 @media (min-width: 1100px) { .cards.five { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 1100px) { .cards.eight { grid-template-columns: repeat(4, 1fr); } }
 
 /* Release-notes form: stack on narrow screens so the email field keeps its width. */
 @media (max-width: 560px) {

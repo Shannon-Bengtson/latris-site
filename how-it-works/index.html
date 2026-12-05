@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>How Latris works: evidence, AI under review, and reports that travel</title>
-  <meta name="description" content="How Latris keeps the reasoning with the model: a five-phase workflow, evidence attached to each claim, AI contributions labelled until a person checks them, disagreement kept on the record, and reports written to be read without you." />
+  <meta name="description" content="How Latris keeps the reasoning with the model: an eight-stage workflow, evidence attached to each claim, AI contributions labelled until a person checks them, disagreement kept on the record, and reports written to be read without you." />
   <link rel="canonical" href="https://latris.app/how-it-works/" />
   <meta property="og:site_name" content="Latris" />
   <meta property="og:title" content="How Latris works" />
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=b6028b9876" />
+  <link rel="stylesheet" href="/assets/site.css?v=ce44ccd1f2" />
   <script src="/assets/site.js?v=18e2c2c135" defer></script>
   <!-- @head:end -->
 </head>
@@ -81,21 +81,27 @@
     <section class="band" id="workflow">
       <div class="wrap">
         <p class="eyebrow reveal">The workflow</p>
-        <h2 class="sec-h reveal">Five phases, one model.</h2>
+        <h2 class="sec-h reveal">Eight stages, one model.</h2>
         <p class="sec-p reveal">
-          Data and references sit alongside every phase, so evidence can come
+          Data and references sit alongside every stage, so evidence can come
           in whenever you find it. Traffic-light readiness checks between
-          phases show what's missing before you move on.
+          stages show what's missing before you move on.
         </p>
-        <div class="cards five reveal">
+        <div class="cards eight reveal">
           <div class="card">
             <div class="step-n">1</div>
+            <h3>Frame</h3>
+            <p>Write down the question, its context and boundary, and who
+              will read the answer. Everything after is held to it.</p>
+          </div>
+          <div class="card">
+            <div class="step-n">2</div>
             <h3>Build</h3>
             <p>Lay out the factors and the links between them. Stage candidates,
               edit on the canvas, or review everything in a table.</p>
           </div>
           <div class="card">
-            <div class="step-n">2</div>
+            <div class="step-n">3</div>
             <h3>Formalise</h3>
             <p>Choose the model type the question needs: a causal map taken
               as far as you can defend (direction, weights, probabilities,
@@ -104,26 +110,39 @@
               <a href="/formalisms/">Which model?</a></p>
           </div>
           <div class="card">
-            <div class="step-n">3</div>
+            <div class="step-n">4</div>
             <h3>Analyse</h3>
             <p>Feedback loops and effect paths, simulations and scenarios,
               rankings and expected values, cut sets and frequencies,
               uncertainty and sensitivity, each recorded with its result.</p>
           </div>
           <div class="card">
-            <div class="step-n">4</div>
+            <div class="step-n">5</div>
+            <h3>Test</h3>
+            <p>Say what the model must do if it's right, then hold it to
+              that: expected behaviour, data it wasn't fitted to, other
+              people's results, what later happened. Failures stay on the
+              record. <a href="/methods/#practice">How testing works</a></p>
+          </div>
+          <div class="card">
+            <div class="step-n">6</div>
             <h3>Interpret</h3>
             <p>Turn results into an answer, implications, confidence and open
               questions, tied to the claims the model actually supports.</p>
           </div>
           <div class="card">
-            <div class="step-n">5</div>
-            <h3>Communicate &amp; Use</h3>
+            <div class="step-n">7</div>
+            <h3>Communicate</h3>
             <p>A hosted report, a Word document, a review pack for outside
               reviewers, a plain-language story, an interactive explorer
-              anyone can play with, and diagram exports. And for
-              code: <a href="/open-source/pipelines/">a contract</a> that lets a
-              script run the model on a version you pin.</p>
+              anyone can play with, and diagram exports.</p>
+          </div>
+          <div class="card">
+            <div class="step-n">8</div>
+            <h3>Use</h3>
+            <p>For code: <a href="/open-source/pipelines/">a contract</a>
+              that lets a script run the model on a version you pin, and
+              get back the answer with where it came from.</p>
           </div>
         </div>
       </div>
