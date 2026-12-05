@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=b6028b9876" />
+  <link rel="stylesheet" href="/assets/site.css?v=ce44ccd1f2" />
   <script src="/assets/site.js?v=18e2c2c135" defer></script>
   <!-- @head:end -->
 </head>
@@ -64,7 +64,8 @@
           iterates them to see where the system tends to settle. It's the
           middle ground between arrows alone and full equations, and a
           workhorse of participatory modelling. Latris implements Kosko's
-          original formulation and is explicit about its sensitivities.
+          original formulation and the memory rule most applied work uses,
+          and is explicit about their sensitivities.
         </p>
       </div>
     </section>
@@ -78,7 +79,7 @@
           <tr><th scope="row">Numbers</th><td>One weight per link, usually elicited from people who know the system.</td></tr>
           <tr><th scope="row">Output</th><td>Activation levels between 0 and 1 at the state the iteration settles into: relative tendencies, not quantities with units.</td></tr>
           <tr><th scope="row">Causal standing</th><td>A semi-quantitative simulation of the claimed mechanism. Scenarios intervene on the model, not on the world.</td></tr>
-          <tr><th scope="row">In Latris</th><td>Kosko's update rule with sigmoid, rescaled tanh or step transfer functions; clamped scenario factors; non-convergence flagged.</td></tr>
+          <tr><th scope="row">In Latris</th><td>Kosko's update rule, or Stylios and Groumpos's rule with memory, with sigmoid, rescaled tanh or step transfer functions; clamped scenario factors; non-convergence flagged; behaviour tests.</td></tr>
         </table>
 
         <h2 id="lineage">Where it comes from</h2>
@@ -92,12 +93,18 @@
           tool in participatory modelling.
         </p>
         <p>
-          Latris uses Kosko's update rule: each factor's next activation is the
+          By default Latris uses Kosko's update rule: each factor's next activation is the
           transfer function applied to the weighted sum of the others' current
           activations, <code>A<sub>j</sub>(t+1) = f(Σ<sub>i</sub> A<sub>i</sub>(t) · W<sub>ij</sub>)</code>,
           iterated until no activation changes by more than a threshold.
-          Variants that add each factor's previous activation to the sum are
-          not offered.
+          With the memory option, each factor's own previous activation is
+          added to the sum,
+          <code>A<sub>j</sub>(t+1) = f(A<sub>j</sub>(t) + Σ<sub>i</sub> A<sub>i</sub>(t) · W<sub>ij</sub>)</code>:
+          the rule of Stylios and Groumpos (2000, 2004) that most applied
+          work uses. The two rules settle at different levels, so it matters
+          which one a published map used. With the memory rule, Latris reproduces
+          the published steady state of Papageorgiou and Groumpos's (2004)
+          tank-process map.
         </p>
 
         <h2 id="pitfalls">What practitioners know to watch for</h2>
@@ -131,17 +138,18 @@
 
         <h2 id="implemented">What Latris implements</h2>
         <ul>
-          <li><strong>Inference:</strong> Kosko's weighted-matrix iteration to a fixed point, with a convergence threshold and iteration cap.</li>
+          <li><strong>Inference:</strong> Kosko's weighted-matrix iteration to a fixed point, with a convergence threshold and iteration cap, from starting activations you can set.</li>
+          <li><strong>Memory:</strong> optionally, Stylios and Groumpos's rule, which carries each factor's previous activation into the next step.</li>
           <li><strong>Transfer functions:</strong> sigmoid (the default), tanh rescaled to [0, 1], and step, with adjustable steepness.</li>
           <li><strong>Scenarios:</strong> factors clamped at chosen activations for the whole run.</li>
           <li><strong>Weights</strong> validated to the range −1 to +1, set on the links of an existing causal loop diagram without redrawing it.</li>
+          <li><strong>Behaviour tests:</strong> what the map must do, written down and held to every later version: the direction or size of a response to a clamped factor, an extreme condition, an ordering.</li>
         </ul>
 
         <h2 id="limits">What it doesn't do</h2>
         <ul>
           <li>Fixed-point analysis only. Limit cycles and chaotic behaviour are not detected or classified, only flagged as non-convergence.</li>
           <li>No aggregation of several participants' maps into one, and no learning of weights from data.</li>
-          <li>No self-memory (modified-Kosko) update rule.</li>
         </ul>
 
         <h2 id="ladder">On the ladder of causation</h2>
@@ -154,6 +162,8 @@
         <h2 id="references">References</h2>
         <ul class="refs">
           <li><span class="status-pill on">Implemented</span>Kosko, B. (1986). Fuzzy cognitive maps. <em>International Journal of Man-Machine Studies</em>, 24(1), 65–75.</li>
+          <li><span class="status-pill on">Implemented</span>Stylios, C. D., &amp; Groumpos, P. P. (2000). Fuzzy cognitive maps in modeling supervisory control systems. <em>Journal of Intelligent &amp; Fuzzy Systems</em>, 8(2), 83–98.</li>
+          <li><span class="status-pill on">Implemented</span>Papageorgiou, E. I., &amp; Groumpos, P. P. (2004). A weight adaptation method for fuzzy cognitive maps to a process control problem. <em>Computational Science: ICCS 2004</em>, LNCS 3037, 515–522. Springer.</li>
           <li><span class="status-pill later">Context</span>Axelrod, R. (Ed.) (1976). <em>Structure of Decision: The Cognitive Maps of Political Elites</em>. Princeton University Press.</li>
           <li><span class="status-pill later">Context</span>Özesmi, U., &amp; Özesmi, S. L. (2004). Ecological models based on people's knowledge: a multi-step fuzzy cognitive mapping approach. <em>Ecological Modelling</em>, 176(1–2), 43–64.</li>
         </ul>
