@@ -104,6 +104,13 @@ pairs, a `<link rel="canonical">`, and a line in `sitemap.xml`.
 - `CNAME`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.png`,
   `latris-wordmark.svg`.
 
+## Public content check
+
+`tools/check_public_content.py` scans a change for terms on a private list (server addresses,
+names, figures) that a public repository must not carry; `.github/workflows/public-content.yml`
+runs it on every pull request with the list from the `PUBLIC_CONTENT_DENYLIST` secret. Without
+the list it passes and says so. See CLAUDE.md, "This repo is public".
+
 ## Open work
 
 Open work for the site is its [GitHub issues](https://github.com/Shannon-Bengtson/latris-site/issues), not a list here.
