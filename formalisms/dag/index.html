@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=b6028b9876" />
+  <link rel="stylesheet" href="/assets/site.css?v=ce44ccd1f2" />
   <script src="/assets/site.js?v=18e2c2c135" defer></script>
   <!-- @head:end -->
 </head>
@@ -78,7 +78,7 @@
           <tr><th scope="row">A missing arrow claims</th><td>No direct effect. These absences are the graph's strongest assumptions.</td></tr>
           <tr><th scope="row">Numbers</th><td>None for identification. With a dataset, an average effect with its confidence interval.</td></tr>
           <tr><th scope="row">Causal standing</th><td>Identification of interventional questions: which variables to condition on so that an effect could be estimated from observational data. An estimate from data is causal only under the graph's assumptions.</td></tr>
-          <tr><th scope="row">In Latris</th><td>Acyclicity enforced; d-separation queries; Markov blankets; path enumeration with each path classified; every minimal backdoor adjustment set; effect estimation by adjusted regression.</td></tr>
+          <tr><th scope="row">In Latris</th><td>Acyclicity enforced; d-separation queries; Markov blankets; path enumeration with each path classified; every minimal backdoor adjustment set; effect estimation by adjusted regression; the graph's implied independences tested against data; refutation tests on the estimate.</td></tr>
         </table>
 
         <h2 id="lineage">Where it comes from</h2>
@@ -118,7 +118,7 @@
               </tr>
               <tr>
                 <td><strong>Identification mistaken for estimation.</strong> A valid adjustment set says what to control for, not how big the effect is.</td>
-                <td>Latris keeps the two apart. Graph analysis is labelled identification. An effect size comes only from the separate estimation step, on a dataset, with the adjustment set it used, the unadjusted association beside it and its assumptions stated. No counterfactuals.</td>
+                <td>Latris keeps the two apart. Graph analysis is labelled identification. An effect size comes only from the separate estimation step, on a dataset, with the adjustment set it used, the unadjusted association beside it and its assumptions stated. An estimate made in other software is recorded beside it, marked as external. No counterfactuals.</td>
               </tr>
               <tr>
                 <td><strong>Feedback in the real system.</strong> DAGs can't contain cycles, but many systems feed back on themselves.</td>
@@ -136,12 +136,16 @@
           <li><strong>Path enumeration</strong> between two variables, each path classified by its chain, fork and collider structure.</li>
           <li><strong>Adjustment sets:</strong> every minimal sufficient set by the backdoor criterion (Pearl 2009), of any size, searched among the ancestors of treatment and outcome (Tian, Paz &amp; Pearl 1998, Theorem 2); or a statement that no adjustment is needed, or that no set exists.</li>
           <li><strong>Effect estimation:</strong> with a dataset, the average effect of one factor on another by backdoor adjustment: the smallest valid set made only of measured factors (or a set you give, checked against the graph), then outcome regression (Hernán &amp; Robins 2020). Ordinary least squares with robust standard errors (MacKinnon &amp; White 1985) for a numeric outcome; logistic regression, as an odds ratio and an average marginal effect, for a two-valued one. The unadjusted association is reported beside it. If every valid set needs a factor the dataset doesn't measure, Latris names what to measure and estimates nothing.</li>
+          <li><strong>Estimates made elsewhere:</strong> for estimators Latris doesn't run (inverse-probability weighting, the g-formula, doubly robust methods), a brief hands your analyst the estimand, the adjustment set and what not to adjust for. The estimate that comes back is recorded beside Latris's own, unverified until a person reviews it.</li>
+          <li><strong>Testing the graph:</strong> a DAG implies that certain pairs of variables are independent given others. Latris lists those independences and tests each against a dataset by partial correlation (linear or rank), as DAGitty does (Textor et al. 2016). A clear dependence where the graph implies none says the graph is wrong, before any effect is estimated from it.</li>
+          <li><strong>Refuting the estimate:</strong> the effect estimated again on data changed in a way with a known answer. A placebo treatment and a negative-control outcome must make it vanish; an added random common cause and a random subset of rows must not move it.</li>
         </ul>
 
         <h2 id="limits">What it doesn't do</h2>
         <ul>
           <li>An estimate is causal only if the graph leaves out no common cause of treatment and outcome, the regression's form is right (linear or logistic, additive, no effect modification) and positivity holds. The report states these every time.</li>
-          <li>Complete cases only, and one numeric or two-valued treatment at a time. No g-computation, inverse-probability weighting or instrumental variables, and no counterfactuals.</li>
+          <li>Complete cases only, and one numeric or two-valued treatment at a time. No g-computation, inverse-probability weighting or instrumental variables inside Latris (they run elsewhere, from a brief), and no counterfactuals.</li>
+          <li>An estimate that survives its refuters is not proved, and an independence test can miss a dependence that rises and then falls.</li>
           <li>The search for every minimal adjustment set stops at sets of 10 variables or after 50,000 candidate sets, and says so when it does: a larger minimal set may then exist. The search for a set the dataset measures goes to six variables.</li>
           <li>No latent or unobserved variables, and no front-door or instrumental-variable identification.</li>
           <li>Analyses run on the causal links only; other kinds of link in the model are ignored.</li>
@@ -165,8 +169,8 @@
           <li><span class="status-pill on">Implemented</span>Seabold, S., &amp; Perktold, J. (2010). statsmodels: Econometric and statistical modeling with Python. <em>Proceedings of the 9th Python in Science Conference</em>.</li>
           <li><span class="status-pill on">Implemented</span>Tian, J., Paz, A., &amp; Pearl, J. (1998). <em>Finding Minimal D-separators</em>. Technical Report R-254, Cognitive Systems Laboratory, UCLA.</li>
           <li><span class="status-pill on">Implemented</span>Shachter, R. D. (1998). Bayes-Ball: The rational pastime. <em>Proceedings of the 14th Conference on Uncertainty in Artificial Intelligence</em>.</li>
+          <li><span class="status-pill on">Implemented</span>Textor, J., van der Zander, B., Gilthorpe, M. S., Liśkiewicz, M., &amp; Ellison, G. T. H. (2016). Robust causal inference using directed acyclic graphs: the R package "dagitty". <em>International Journal of Epidemiology</em>, 45(6), 1887–1894.</li>
           <li><span class="status-pill later">Context</span>Greenland, S., Pearl, J., &amp; Robins, J. M. (1999). Causal diagrams for epidemiologic research. <em>Epidemiology</em>, 10(1), 37–48.</li>
-          <li><span class="status-pill later">Context</span>Textor, J., van der Zander, B., Gilthorpe, M. S., Liśkiewicz, M., &amp; Ellison, G. T. H. (2016). Robust causal inference using directed acyclic graphs: the R package "dagitty". <em>International Journal of Epidemiology</em>, 45(6), 1887–1894.</li>
           <li><span class="status-pill later">Context</span>Pearl, J., &amp; Mackenzie, D. (2018). <em>The Book of Why</em>. Basic Books.</li>
         </ul>
         <p class="meta"><strong>Implemented</strong>: Latris implements the method the work describes. <strong>Context</strong>: the work frames or critiques the method; Latris doesn't claim to implement it.</p>

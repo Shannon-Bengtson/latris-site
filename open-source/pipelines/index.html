@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=b6028b9876" />
+  <link rel="stylesheet" href="/assets/site.css?v=ce44ccd1f2" />
   <script src="/assets/site.js?v=18e2c2c135" defer></script>
   <!-- @head:end -->
 </head>
@@ -88,8 +88,8 @@ latris contract check                 # does it still fit the model?</code></pre
         <p>
           The names are the interface. A caller writes
           <code>flow_depth</code>, and the name stays when the factor behind
-          it is renamed. In the app, the same thing is under
-          <strong>Communicate &amp; Use → Use</strong>.
+          it is renamed. In the app, the same thing is the
+          <strong>Use</strong> stage.
         </p>
 
         <h2 id="predict">2. Run it</h2>
@@ -101,6 +101,7 @@ result = model.predict({"flow_depth": 2.5})
 result["outputs"]["discharge"]["value"]    # 24.08
 result["outputs"]["discharge"]["units"]    # "m**3/s"
 result["warnings"]                         # [] here
+result["testing"]["summary"]               # how the model's tests stand
 result["provenance"]["commit"]             # the version that produced it</code></pre>
         <p>
           From a terminal, <code>latris predict --set flow_depth=2.5</code>
@@ -112,6 +113,7 @@ result["provenance"]["commit"]             # the version that produced it</code>
           <li><strong>An input you leave out</strong> takes the contract's default, or the model's own value.</li>
           <li><strong>Units are converted.</strong> <code>"250 cm"</code> is accepted where the input is in metres; seconds are refused.</li>
           <li><strong>A value outside its valid range is used as given, and flagged.</strong> The result carries a warning that it is an extrapolation. Nothing is clamped silently.</li>
+          <li><strong>The model's tests come with the answer.</strong> The result says how many tests passed, names any failure nobody has accepted on an output you asked for, and flags an input outside the range the tests covered.</li>
         </ul>
 
         <h2 id="pin">3. Pin a version</h2>
@@ -124,8 +126,9 @@ result["provenance"]["commit"]             # the version that produced it</code>
         <p>
           Predict never refuses a version for being unreviewed. It reports
           the review state with the result, and a pipeline that wants a gate
-          asks for one: <code>model.predict(inputs, require="approved")</code>
-          or <code>--require approved</code>.
+          asks for one: <code>model.predict(inputs, require="signed-off")</code>
+          or <code>--require signed-off</code> (or <code>checked</code>, for
+          a version a person has checked but not yet signed off).
         </p>
 
         <h2 id="upgrade">4. Move to a newer version safely</h2>

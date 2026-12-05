@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=b6028b9876" />
+  <link rel="stylesheet" href="/assets/site.css?v=ce44ccd1f2" />
   <script src="/assets/site.js?v=18e2c2c135" defer></script>
   <!-- @head:end -->
 </head>
@@ -96,6 +96,12 @@
               reasons, next to the result they shaped.</p>
           </div>
           <div class="card">
+            <h3>How was it tested?</h3>
+            <p>The report lists every test the model was held to, which
+              passed, which failed and what was done about each failure. If
+              nothing was tested, it says that too.</p>
+          </div>
+          <div class="card">
             <h3>Who changed what, and when?</h3>
             <p>The full history is kept automatically, so you can tell which
               version backed the decision.</p>
@@ -161,8 +167,11 @@
           <p>
             Latris doesn't invent its methods. It implements established ones,
             cites them only where it actually implements them, and states the
-            limits next to the results. A causal DAG analysis, for example,
-            is labelled as identification, never as an estimated effect.
+            limits next to the results. On a causal DAG, for example,
+            working out whether an effect can be estimated is labelled as
+            identification, and is never passed off as the estimate. The
+            estimate is a separate result, from data, with its assumptions
+            beside it.
           </p>
           <p><a href="/methods/">Methods and foundations →</a></p>
         </div>
