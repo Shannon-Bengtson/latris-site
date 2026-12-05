@@ -141,6 +141,7 @@
           <li><strong>Scenarios and options:</strong> saved what-ifs (changed table rows, observations and set factors) that leave the model's own tables untouched, compared with the baseline and each other on the same Monte Carlo draws, so each difference comes with the share of draws where it holds.</li>
           <li><strong>Parameter learning</strong> from discrete data by maximum likelihood or a Bayesian estimator (BDeu prior), protecting elicited rows.</li>
           <li><strong>Noisy-OR</strong> canonical tables.</li>
+          <li><strong>Held-out tests:</strong> a factor predicted from the others for cases the tables weren't learned from (held out as a share, k-fold, leave-one-out or by group), scored by log loss, Brier score or accuracy beside the training frequencies as a naive forecast.</li>
           <li><strong>Sensitivity:</strong> one-way (tornado) sensitivity of a target over table cells, with each cell's provenance shown; probabilistic sensitivity by Monte Carlo over uncertain rows.</li>
         </ul>
 
@@ -149,7 +150,7 @@
           <li>Variable elimination only: no junction tree or belief propagation. Marginals, not joint posteriors (apart from the most-likely-explanation query).</li>
           <li>Discrete variables only. No continuous or hybrid networks, and no dynamic (time-sliced) networks.</li>
           <li>No structure learning, by design.</li>
-          <li>No predictive validation against held-out data, and no value-of-information (EVPI) analysis yet.</li>
+          <li>Held-out tests don't yet report AUROC, a reliability diagram or a calibration slope. No value-of-information (EVPI) analysis yet.</li>
           <li>Noisy-OR needs binary effects and binary causes.</li>
         </ul>
 

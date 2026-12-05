@@ -309,13 +309,38 @@
             predictions to check later, and the sensitivity analyses run.
           </p>
           <p>
-            Testing a model against data is partial. A system dynamics model
-            can be calibrated to observed series, a Markov model's survival
-            curves fitted to patient-level data, a Bayesian network's tables
-            learned from data, and an effect estimated from a dataset on a
-            causal DAG or a theory of change. There's no formal
-            behaviour-reproduction testing and no predictive validation
-            against held-out data. The model-type pages say where that bites.
+            Values can be fitted to data: a system dynamics model calibrated
+            to observed series, a Markov model's survival curves fitted to
+            patient-level data, a Bayesian network's tables learned from data,
+            and an effect estimated from a dataset on a causal DAG or a theory
+            of change. A fit is reported on the data it was fitted to, so it
+            isn't counted as a test.
+          </p>
+          <p>
+            Testing is a stage of its own, after analysis. A person (or an AI,
+            which a person then confirms) records what the model must do and
+            Latris holds every later version to it. Behaviour tests check the
+            direction or size of a response, a response that only rises or
+            only falls, extreme conditions, limiting cases and orderings.
+            Tests against held-out data apply to system dynamics models and
+            Bayesian networks. Rows are held back by time, as a share, k-fold,
+            leave-one-out or by group, fitting never sees them, and the
+            measure (RMSE, R², log loss, Brier score, accuracy or interval
+            coverage) is reported beside a naive forecast. A Markov model is
+            held to the Kaplan–Meier curve of a dataset. Other tests compare
+            the model with another result, score it against later outcomes,
+            test the independences a causal DAG implies, and put an effect
+            estimate to refuters such as a placebo treatment. Latris sets no pass
+            mark: the thresholds are the person's, and the report shows every
+            test, its failures and what was done about them, or says that
+            nothing was tested.
+          </p>
+          <p>
+            Some testing isn't built yet: AUROC, reliability diagrams and
+            calibration slopes for probabilities; PIT histograms and CRPS for
+            intervals; held-out splits, concordance and time-dependent Brier
+            scores for survival; and testing which option a decision tree or
+            an MCDA prefers. The model-type pages say where that bites.
           </p>
         </div>
       </div>
