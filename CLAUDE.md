@@ -57,3 +57,13 @@ internal plans.
 Those live in the private app repo. If a change seems to need them, write only
 the engineering or user-facing part, or ask the founder. Commit messages and
 pull-request text are public too.
+
+A machine checks the part it can: `tools/check_public_content.py` (a copy of
+latris's `scripts/check_public_content.py`; change them together) scans a
+change (added lines, file names, commit messages, a pull request's title and
+description) for the terms on a private list, and the Public content workflow
+runs it on every pull request. The list isn't in this repository: CI reads it
+from the `PUBLIC_CONTENT_DENYLIST` secret, and a checkout of the app
+repository beside this one is read directly. Run it before you push when you
+have the list. It matches terms only: strategy written in prose is still
+yours to keep out.
