@@ -37,6 +37,14 @@ library. Needs `pip install latris` (or `-e ../latris`).
     python3 tools/build.py --formalisms
 
 `--check` exits 1 if any page is out of date (useful in CI).
+
+`--facts` checks the hand-written pages against the installed `latris` and the
+site itself, and exits 1 on a problem: every internal link leads to a page or
+file; every `latris ...` command in a <code> names a real command and options;
+each "fifteen model types" says the registry's number; the Models page has a
+row in "Start with the question" and a block in a family for every stable type,
+and its "seven families" says how many family sections it has. Run it after
+editing a page and before merging a release's pull request.
 Standard library only, except `markdown` for --foundations.
 """
 from __future__ import annotations
@@ -583,6 +591,99 @@ def llms_txt(repo_llms: Path) -> str:
     return s.replace("## Engineering docs", WEBSITE_SECTION + "## Engineering docs", 1)
 
 
+# ── facts: what the hand-written pages say, checked ─────────────────
+
+NUMBER_WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                "sixteen seventeen eighteen nineteen twenty").split()
+GENERATED_DIRS = ("examples/gallery/", "library/models/", "changelog/", "methods/reference/")
+FAMILY_SECTIONS = ("systems", "causal-inference", "evaluation", "risk", "decisions", "arguments", "equations")
+
+
+def _number(word: str) -> int:
+    return int(word) if word.isdigit() else NUMBER_WORDS.index(word.lower())
+
+
+def _hand_written() -> list[Path]:
+    pages = [*SITE.rglob("*.html"), SITE / "llms.txt"]
+    return sorted(p for p in pages if not any(p.relative_to(SITE).as_posix().startswith(d) for d in GENERATED_DIRS))
+
+
+def _site_target(href: str) -> Path | None:
+    path = href.split("#")[0].split("?")[0]
+    if not path or path == "/":
+        return SITE / "index.html"
+    rel = path.lstrip("/")
+    for cand in (SITE / rel, SITE / rel / "index.html", SITE / f"{rel}.html"):
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _cli_problem(line: str) -> str | None:
+    """None if `latris ...` names a command of the installed latris and only options it has."""
+    import typer.main
+    from latris.cli.app import app
+
+    words = re.split(r"\s#|\s\||\s&&|\s>", line)[0].split()[1:]
+    cmd, path = typer.main.get_command(app), []
+    for w in words:
+        if w in getattr(cmd, "commands", {}):
+            cmd, path = cmd.commands[w], [*path, w]
+        else:
+            break
+    if not words or words[0].startswith("-"):
+        return None
+    if not path:
+        return f"no command `latris {words[0]}`"
+    rest = words[len(path):]
+    if hasattr(cmd, "commands") and rest and re.match(r"^[a-z][a-z0-9-]*$", rest[0]):
+        return f"`latris {' '.join(path)}` has no command `{rest[0]}`"
+    known = {"--help"} | {o for prm in cmd.params for o in (*prm.opts, *prm.secondary_opts)}
+    flags = {re.split(r"[=\[\]]", w.lstrip("[("))[0] for w in rest if w.lstrip("[(").startswith("--")}
+    unknown = sorted(f for f in flags if re.match(r"^--[a-z][a-z0-9-]*$", f) and f not in known)
+    return f"`latris {' '.join(path)}` has no option {', '.join(unknown)}" if unknown else None
+
+
+def facts_problems(types: list[dict]) -> list[str]:
+    import html as html_mod
+
+    problems = []
+    total = len(types)
+    words = "|".join(NUMBER_WORDS)
+    for page in _hand_written():
+        rel = page.relative_to(SITE).as_posix()
+        text = page.read_text(encoding="utf-8")
+        for href in re.findall(r'href="(/[^"/][^"]*|/)"', text):
+            if not href.startswith("//") and _site_target(href) is None:
+                problems.append(f"{rel}: link to {href}, which isn't a page here")
+        for code in re.findall(r"<code[^>]*>(.*?)</code>", text, re.S):
+            line = html_mod.unescape(re.sub(r"<[^>]+>", "", code))
+            for cmd in re.findall(r"(?:^|\n|\$ )(latris [^\n]+)", line):
+                if (problem := _cli_problem(cmd)):
+                    problems.append(f"{rel}: {problem}")
+        plain = re.sub(r"<[^>]+>", " ", text)
+        for n in re.findall(rf"\b({words}|\d+)\s+(?:stable\s+)?(?:model types|kinds of model)\b", plain, re.I):
+            if _number(n) >= 10 and _number(n) != total:
+                problems.append(f"{rel}: says {n} model types; latris has {total}")
+
+    models = (SITE / "formalisms" / "index.html").read_text(encoding="utf-8")
+    question = models.split('id="question"', 1)[1].split('id="families"', 1)[0]
+    rows = re.findall(r"<tr><td>", question)
+    if len(rows) != total:
+        problems.append(f"formalisms/index.html: 'Start with the question' has {len(rows)} rows; latris has {total} model types")
+    hand = models.split("@formalisms:end", 1)[-1]
+    for t in types:
+        if f'href="/formalisms/{t["slug"]}/"' not in hand:
+            problems.append(f"formalisms/index.html: no block under a family links /formalisms/{t['slug']}/")
+    families = sum(f'id="{f}"' in hand for f in FAMILY_SECTIONS)
+    for page in _hand_written():
+        plain = re.sub(r"<[^>]+>", " ", page.read_text(encoding="utf-8"))
+        for n in re.findall(rf"\b({words})\s+families\b", plain, re.I):
+            if _number(n) != families:
+                problems.append(f"{page.relative_to(SITE).as_posix()}: says {n} families; the Models page has {families}")
+    return problems
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="exit 1 if any page would change")
@@ -591,7 +692,14 @@ def main() -> int:
     ap.add_argument("--llms", type=Path, help="path to latris/llms.txt; writes the site's llms.txt from it")
     ap.add_argument("--formalisms", action="store_true",
                     help="generate model-type pages and the Models list from the installed latris")
+    ap.add_argument("--facts", action="store_true",
+                    help="check the hand-written pages' links, commands and counts (needs latris installed)")
     args = ap.parse_args()
+
+    if args.facts:
+        problems = facts_problems(latris_types())
+        print("\n".join(problems) or "The hand-written pages agree with latris and with each other.")
+        return 1 if problems else 0
 
     stale = []
     types = latris_types() if args.formalisms else []

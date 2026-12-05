@@ -12,7 +12,8 @@ name: Latris release
 #
 # Needs Settings → Actions → General → "Allow GitHub Actions to create and
 # approve pull requests". A PR opened with the workflow's own token starts no
-# other workflow; this repo runs nothing on pull requests, so that's fine.
+# other workflow, so check.yml doesn't run on it: this workflow runs
+# `tools/build.py --facts` itself and lists what it finds in the PR body.
 
 on:
   repository_dispatch:
@@ -75,6 +76,12 @@ jobs:
           python3 tools/build.py --foundations "$L/docs/FOUNDATIONS.md" --changelog "$L" \
             --llms "$L/llms.txt" --formalisms
 
+      - name: Check the hand-written pages against this version
+        run: |
+          # Counts, the Models page's rows and blocks, links and commands; the PR body lists what's wrong.
+          python3 tools/build.py --facts > "$RUNNER_TEMP/facts.txt" || true
+          cat "$RUNNER_TEMP/facts.txt"
+
       - name: Open the pull request
         run: |
           branch="latris-${VERSION}"
@@ -99,8 +106,12 @@ jobs:
             echo "Changed:"
             printf '%s\n' "$files" | sed 's/^/- `/; s/$/`/'
             echo
+            echo "What \`tools/build.py --facts\` found in the hand-written pages (fix these on this branch before merging):"
+            echo
+            sed 's/^/- /' "$RUNNER_TEMP/facts.txt"
+            echo
             echo "Before merging, check by hand:"
-            echo "- a new model type: its row in the hand-written tables on /formalisms/, and the type and family counts there, on the home page and on /methods/ (README.md → Pages);"
+            echo "- a new model type: its row in the hand-written tables on /formalisms/, and the type and family counts there, on the home page and on /methods/ (README.md → Pages; \`--facts\` above finds the counts and the missing rows);"
             echo "- a changed explorer: rebuild examples/explorer/beach.html (tools/explorer-example/build.py, needs the app's latris_present);"
             echo "- read the regenerated /methods/reference/ for sentences that read badly without em dashes."
             echo

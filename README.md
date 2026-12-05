@@ -67,6 +67,15 @@ python3 tools/build.py --llms ../latris/llms.txt   # the site's llms.txt, from t
 python3 tools/build.py --formalisms   # model-type pages and list, from the installed latris
 ```
 
+`python3 tools/build.py --facts` checks the hand-written pages against the
+installed `latris` and each other: every internal link leads somewhere, every
+`latris ...` in a `<code>` is a real command with real options, every "fifteen
+model types" is the registry's number, the Models page has a question row and
+a family block for every type, and "seven families" is the number of family
+sections. `.github/workflows/check.yml` runs it, with `--check`, on every pull
+request against the latest latris on PyPI; the release workflow runs it against
+the new version and lists what it finds in its pull request.
+
 The changelog has one section per version (a `Bump version to X` commit, or a
 `v*` tag with no bump commit), listing the commits that version has and no
 earlier one had. Merges, style, CI and test commits, and commits that touch
@@ -77,12 +86,9 @@ pushed (the workflow below does this for you).
 
 After a latris release, `.github/workflows/latris-release.yml` runs all of the
 commands above against that version (`pip install latris==X`, and a full clone
-of latris at tag `vX`) and opens a pull request on branch `latris-X`. latris's
-Publish workflow starts it with a `latris-released` `repository_dispatch` once
-PyPI serves the version; to run it by hand:
-`gh workflow run latris-release.yml -f version=0.21.0`. It needs Settings →
-Actions → General → "Allow GitHub Actions to create and approve pull requests".
-Nothing merges by itself.
+of latris at tag `vX`) and opens a pull request on branch `latris-X`; nothing
+merges by itself. How it's started, run by hand and set up:
+[latris's CLAUDE.md → "The four repos and a release"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#the-four-repos-and-a-release).
 
 A new page needs an entry in `PAGES` in `tools/build.py`, the three marker
 pairs, a `<link rel="canonical">`, and a line in `sitemap.xml`.

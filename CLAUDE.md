@@ -7,16 +7,18 @@ are built.
 ## How this repo connects to the others
 
 The site is one of four repos (sibling checkouts sit next to each other, e.g.
-`../latris`):
+`../latris`). How they fit together and what follows a latris release is
+written once, in latris's CLAUDE.md → ["The four repos and a release"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#the-four-repos-and-a-release);
+what is this repo's own:
 
 - **latris** (public library, github.com/Shannon-Bengtson/latris): the source
   of every generated page here: `/changelog/`, `/methods/reference/`, the
   generated model-type pages and list, and `llms.txt`. After a latris release,
   `.github/workflows/latris-release.yml` reruns the `tools/build.py` commands
-  in the README and opens a PR on branch `latris-<version>` (latris's Publish
-  workflow starts it; run it by hand with a version to redo one). Its PR body
-  lists what still needs a person: hand-written counts and tables for a new
-  model type, and the explorer example.
+  in the README and opens a PR on branch `latris-<version>`. Its PR body
+  lists what still needs a person: what `tools/build.py --facts` found wrong in
+  the hand-written pages (counts, a new model type's rows, links, commands),
+  and the explorer example. Run `--facts` yourself after editing a page.
 - **latris-examples** (public): its CI rebuilds the example models and pushes
   them into `examples/gallery/`, and the model library (latris's textbook
   models) into `library/models/`. Don't edit those folders by hand; change
