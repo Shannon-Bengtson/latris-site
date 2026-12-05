@@ -15,8 +15,9 @@ The site is one of four repos (sibling checkouts sit next to each other, e.g.
   `.github/workflows/latris-release.yml` reruns the `tools/build.py` commands
   in the README and opens a PR on branch `latris-<version>` (latris's Publish
   workflow starts it; run it by hand with a version to redo one). Its PR body
-  lists what still needs a person: hand-written counts and tables for a new
-  model type, and the explorer example.
+  lists what still needs a person: what `tools/build.py --facts` found wrong in
+  the hand-written pages (counts, a new model type's rows, links, commands),
+  and the explorer example. Run `--facts` yourself after editing a page.
 - **latris-examples** (public): its CI rebuilds the example models and pushes
   them into `examples/gallery/`, and the model library (latris's textbook
   models) into `library/models/`. Don't edit those folders by hand; change

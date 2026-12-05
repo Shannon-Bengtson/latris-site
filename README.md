@@ -67,6 +67,15 @@ python3 tools/build.py --llms ../latris/llms.txt   # the site's llms.txt, from t
 python3 tools/build.py --formalisms   # model-type pages and list, from the installed latris
 ```
 
+`python3 tools/build.py --facts` checks the hand-written pages against the
+installed `latris` and each other: every internal link leads somewhere, every
+`latris ...` in a `<code>` is a real command with real options, every "fifteen
+model types" is the registry's number, the Models page has a question row and
+a family block for every type, and "seven families" is the number of family
+sections. `.github/workflows/check.yml` runs it, with `--check`, on every pull
+request against the latest latris on PyPI; the release workflow runs it against
+the new version and lists what it finds in its pull request.
+
 The changelog has one section per version (a `Bump version to X` commit, or a
 `v*` tag with no bump commit), listing the commits that version has and no
 earlier one had. Merges, style, CI and test commits, and commits that touch
