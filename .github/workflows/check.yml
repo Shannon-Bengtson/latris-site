@@ -6,13 +6,15 @@ name: Check
 # requests and on pushes to main; it publishes nothing.
 #
 # A pull request opened by latris-release.yml with the workflow's own token
-# doesn't start this; that workflow runs --facts itself and lists what it
-# finds in the pull request's body.
+# doesn't start this, so that workflow starts it on the release branch by hand
+# (workflow_dispatch), and also runs --facts itself and sets the result as the
+# `latris-release / facts` status on the pull request.
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
