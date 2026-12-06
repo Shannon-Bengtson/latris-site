@@ -201,7 +201,7 @@ model.predict({"flow_depth": 2.5})</code></pre></div>
 <pre><code>latris init volunteers --question "Why are volunteers leaving?"
 cd volunteers
 latris build --spec model.yaml                # factors, links, sources in one step
-latris check handover                         # what's left before a board sees it
+latris gate communicate                       # what's left before a board sees it
 latris export md --pack client -o report.md   # report with a Mermaid diagram
 latris link                                   # a link that opens the full report</code></pre>
           <p>
