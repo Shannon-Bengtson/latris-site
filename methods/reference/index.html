@@ -175,8 +175,8 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   human-elicited rows protected from overwrite and learned rows marked
   <code>data-derived</code>; one-way (tornado) sensitivity of a target node over CPT
   cells, with a provenance overlay; probabilistic sensitivity analysis by
-  Monte Carlo over uncertain CPT rows (<code>bn set-uncertainty --n</code> with
-  <code>bn monte-carlo</code>); interventions (<code>--set</code>): setting a factor to a state
+  Monte Carlo over uncertain CPT rows (<code>range set &lt;node&gt; --n</code> with
+  <code>analyse uncertainty</code>); interventions (<code>--set</code>): setting a factor to a state
   by Pearl's (2009) do-operator, its table becomes certainty in that state,
   cutting the links from its causes, taken by query, explanation,
   sensitivity and Monte Carlo; saved scenarios (changed table rows,
@@ -318,12 +318,12 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   reading of those distributions is Apostolakis (1990). Latin hypercube
   sampling follows McKay, Beckman &amp; Conover (1979) and Helton &amp; Davis
   (2003).</li>
-<li><strong>Implemented.</strong> <code>latris ft|bowtie|et uncertainty</code> gives a basic event's
+<li><strong>Implemented.</strong> <code>latris range set</code> gives a basic event's
   probability, a barrier's PFD, a threat's or initiator's frequency, or a
   heading's (conditional) P(yes) a distribution, lognormal by median and
   error factor, or uniform, triangular, normal, beta, gamma, kept within
   [0, 1] for probabilities, with provenance and a reason; the range must
-  include the current value. <code>monte-carlo</code> samples them (seeded Latin
+  include the current value. <code>analyse uncertainty</code> samples them (seeded Latin
   hypercube by default) through the type's own calculation, the fault
   tree's exact decision diagram, the bow-tie's line combination, the event
   tree's sequence products, and reports each result's 5th, 50th and 95th
@@ -601,6 +601,23 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   effects are per unit of an input's quantile and comparable only within
   one result.</li>
 </ul>
+<h2>One-at-a-time sensitivity on the ranges (a tornado)</h2>
+<ul>
+<li><strong>Lineage.</strong> The tornado diagram of decision analysis (Howard 1988,
+  <em>Management Science</em> 34(6)); one-at-a-time sensitivity as Saltelli et al.
+  (2008), <em>Global Sensitivity Analysis: The Primer</em>, ch. 1, describe it.</li>
+<li><strong>Implemented.</strong> For fault trees, bow-ties, event trees, decision trees
+  and Markov models (every type with ranges and no tornado of its own;
+  system dynamics and Bayesian networks have theirs), each input with a
+  range is set to its 5th and then its 95th percentile while every other
+  input stays at its point value, and the headline result is recomputed:
+  two runs per input. Inputs are ranked by how far the result moves, and
+  one whose range nobody has checked, or that is contested, is flagged.</li>
+<li><strong>Limits.</strong> One input at a time: what inputs do together (interactions,
+  a joint shift) isn't measured; the global sensitivity analysis above
+  measures it. A set of probabilities (a chance node's branches, a state's
+  transitions out) moves as a whole and is held at its point.</li>
+</ul>
 <h2>Theory of change</h2>
 <ul>
 <li><strong>Lineage.</strong> Weiss (1995), "Nothing as Practical as Good Theory", a theory
@@ -613,7 +630,7 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   short-term outcome, long-term outcome, impact (the outcome of interest).
   Readiness requires a level on every factor, no link back to an earlier
   level, an activity and an impact, every impact reached from an activity and
-  no dead ends. <code>latris toc check</code> enumerates every simple pathway from an
+  no dead ends. <code>latris toc analyse</code> enumerates every simple pathway from an
   activity to an impact (up to 200) and gives each link an evidence status, <em>checked</em> (a source read and found to support it), <em>cited</em> (a source not yet
   checked), <em>untested</em> (none) or <em>contested</em> (a source against it), with its
   count of stated assumptions; a pathway takes its weakest link's status.
@@ -676,7 +693,7 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   with its criterion, run on the model, and held to every later version;
   a failure stays on the record until the model changes or a person accepts
   it with a reason.</li>
-<li><em>Behaviour tests</em>, for the ten model types with a forward calculation
+<li><em>Behaviour tests</em>, for the model types with a forward calculation
     (equation model, system dynamics, Bayesian network, fault tree, bow-tie,
     event tree, decision tree, Markov, MCDA, fuzzy cognitive map):
     <code>direction</code>, <code>magnitude</code>, <code>monotonic</code>, <code>response-size</code>,

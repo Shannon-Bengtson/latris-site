@@ -70,7 +70,7 @@
         <table class="glance">
           <tr><th scope="row">In Latris</th><td>Built on the same factors, links and evidence as every other model
             type, with <code>latris dt</code>, in chat (the Latris connector) or in a share link.</td></tr>
-          <tr><th scope="row">Results in the report</th><td><ul><li>Decision tree: best choice and the value of information</li><li>Decision tree: probabilistic sensitivity analysis</li><li>Decision tree: global sensitivity</li></ul></td></tr>
+          <tr><th scope="row">Results in the report</th><td><ul><li>Decision tree: best choice and the value of information</li><li>Decision tree: probabilistic sensitivity analysis</li><li>Decision tree: global sensitivity</li><li>Decision Tree: tornado</li></ul></td></tr>
         </table>
 
         <h2 id="methods">The methods, their references and their limits</h2>
@@ -86,6 +86,10 @@
 <p><strong>Used for:</strong> apportioning the variance of a result among every input with a range, varied together over their distributions: first-order and total Sobol indices (Saltelli and Jansen estimators on a scrambled Sobol sequence, bootstrap intervals), or Morris elementary effects (μ*, σ) as a cheaper screen.</p>
 <p><strong>Limits:</strong> Inputs are independent (correlations between ranges are ignored here); a set of probabilities (a Dirichlet: a chance node&#x27;s branches, a state&#x27;s transitions out, a Bayesian-network table) is one input, indexed as a group; indices are estimates, with heavy-tailed inputs or few samples they can stray below 0 or above 1 (the intervals say how far to trust them); Morris effects are per unit of an input&#x27;s quantile, comparable within one result only.</p>
 <p class="refs"><strong>References:</strong> Saltelli et al. (2008), <em>Global Sensitivity Analysis: The Primer</em>; Sobol (2001), <em>Mathematics and Computers in Simulation</em> 55; Saltelli et al. (2010), <em>Computer Physics Communications</em> 181(2); Jansen (1999), <em>Computer Physics Communications</em> 117; Morris (1991), <em>Technometrics</em> 33(2); Campolongo, Cariboni &amp; Saltelli (2007), <em>Environmental Modelling &amp; Software</em> 22(10)</p>
+<h3>One-at-a-time sensitivity on the ranges (a tornado)</h3>
+<p><strong>Used for:</strong> swinging each input with a range from its 5th to its 95th percentile, the others at their point values, and ranking the inputs by how far the result moves, with whether each range was checked.</p>
+<p><strong>Limits:</strong> One input at a time: what inputs do together (interactions, a joint shift) isn&#x27;t measured; a set of probabilities moves as a whole and is held at its point.</p>
+<p class="refs"><strong>References:</strong> Saltelli et al. (2008), <em>Global Sensitivity Analysis: The Primer</em>, ch. 1; Howard (1988), <em>Management Science</em> 34(6)</p>
 
         <p>Every number carries where it came from, and a value nobody has verified is flagged where the result
           rests on it. Every method Latris implements is in the <a href="/methods/reference/">methods reference</a>.</p>
