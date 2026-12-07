@@ -74,7 +74,10 @@ model types" is the registry's number, the Models page has a question row and
 a family block for every type, and "seven families" is the number of family
 sections. `.github/workflows/check.yml` runs it, with `--check`, on every pull
 request against the latest latris on PyPI; the release workflow runs it against
-the new version and lists what it finds in its pull request.
+the new version, lists what it finds in its pull request, sets the
+`latris-release / facts` status on it (failing while anything is found), and
+starts `check.yml` on the release branch (a pull request a workflow opens starts
+no other workflow by itself).
 
 The changelog has one section per version (a `Bump version to X` commit, or a
 `v*` tag with no bump commit), listing the commits that version has and no

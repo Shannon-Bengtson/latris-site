@@ -12,8 +12,11 @@ name: Latris release
 #
 # Needs Settings → Actions → General → "Allow GitHub Actions to create and
 # approve pull requests". A PR opened with the workflow's own token starts no
-# other workflow, so check.yml doesn't run on it: this workflow runs
-# `tools/build.py --facts` itself and lists what it finds in the PR body.
+# other workflow, so check.yml doesn't run on it by itself: this workflow runs
+# `tools/build.py --facts`, lists what it finds in the PR body and sets the
+# `latris-release / facts` status on the PR's commit (failing when it found
+# anything), then starts check.yml on the branch. Fixing the pages on the
+# branch and pushing runs check.yml as usual.
 
 on:
   repository_dispatch:
@@ -28,6 +31,8 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  statuses: write
+  actions: write
 
 concurrency:
   group: latris-release
@@ -79,7 +84,12 @@ jobs:
       - name: Check the hand-written pages against this version
         run: |
           # Counts, the Models page's rows and blocks, links and commands; the PR body lists what's wrong.
-          python3 tools/build.py --facts > "$RUNNER_TEMP/facts.txt" || true
+          # Its exit status becomes the pull request's `latris-release / facts` status, set below.
+          if python3 tools/build.py --facts > "$RUNNER_TEMP/facts.txt"; then
+            echo "0" > "$RUNNER_TEMP/facts.count"
+          else
+            grep -c . "$RUNNER_TEMP/facts.txt" > "$RUNNER_TEMP/facts.count" || echo "1" > "$RUNNER_TEMP/facts.count"
+          fi
           cat "$RUNNER_TEMP/facts.txt"
 
       - name: Open the pull request
@@ -123,3 +133,18 @@ jobs:
           } > "$RUNNER_TEMP/body.md"
           url="$(gh pr create --head "$branch" --title "Regenerate from latris ${VERSION}" --body-file "$RUNNER_TEMP/body.md")"
           echo "Opened ${url}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+          # What --facts found, as a status on the pull request's commit: red until the pages are fixed.
+          n="$(cat "$RUNNER_TEMP/facts.count")"
+          if [ "$n" = "0" ]; then
+            state=success; text="The hand-written pages agree with latris ${VERSION}."
+          else
+            state=failure; text="tools/build.py --facts found ${n}: see the PR description."
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/$(git rev-parse HEAD)" -f state="$state" \
+            -f context="latris-release / facts" -f description="$text" \
+            -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+          # check.yml on the branch: every page restamped, links, commands and counts.
+          gh workflow run check.yml --ref "$branch"
+          echo "Started check.yml on ${branch}." | tee -a "$GITHUB_STEP_SUMMARY"
