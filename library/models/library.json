@@ -1,6 +1,6 @@
 {
   "generated_by": "latris-examples tools/build_library.py",
-  "latris_version": "0.25.0",
+  "latris_version": "0.25.1",
   "models": [
     {
       "id": "alarm-learning",
