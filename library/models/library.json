@@ -2441,7 +2441,7 @@
         {
           "claim": "Lower end of the 95% interval, with HC3 robust standard errors (kg)",
           "expected": 2.535848881573185,
-          "actual": 2.535848881573185,
+          "actual": 2.5358488815731857,
           "passed": true,
           "basis": "exact",
           "where": "HC3 sandwich standard error (MacKinnon & White 1985) from the same fit, computed independently in the test suite; normal 95% interval.",
