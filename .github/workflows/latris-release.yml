@@ -168,17 +168,8 @@ jobs:
           FACTS: ${{ steps.pr.outputs.facts }}
         run: |
           say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
-          pr="$(gh pr list -R "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number,headRefOid,labels --jq '.[0] // empty')"
-          [ -n "$pr" ] || { say "No open pull request from ${BRANCH}; nothing to merge."; exit 0; }
-          number="$(jq -r .number <<< "$pr")"
-          if [ "$(jq -r .headRefOid <<< "$pr")" != "$SHA" ]; then
-            say "Not merged: #${number} has commits this run didn't make, so it waits for a person."; exit 0
-          fi
-          if jq -e '.labels | map(.name) | index("hold")' <<< "$pr" > /dev/null; then
-            say "Not merged: #${number} is labelled hold, so it waits for a person."; exit 0
-          fi
           if [ "$FACTS" != "0" ]; then
-            say "Not merged: --facts found ${FACTS} in the hand-written pages, so #${number} waits for a person."; exit 0
+            say "Not merged: --facts found ${FACTS} in the hand-written pages, so the pull request waits for a person."; exit 0
           fi
           # check.yml was started on the branch a moment ago; wait for that run.
           conclusion=""
@@ -191,7 +182,17 @@ jobs:
             sleep 15
           done
           if [ "$conclusion" != success ]; then
-            say "Not merged: check.yml on ${BRANCH} ended as '${conclusion:-not finished in 20 minutes}', so #${number} waits for a person."; exit 0
+            say "Not merged: check.yml on ${BRANCH} ended as '${conclusion:-not finished in 20 minutes}', so the pull request waits for a person."; exit 0
+          fi
+          # Read the pull request now, after the wait: a label or a commit added meanwhile counts.
+          pr="$(gh pr list -R "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number,headRefOid,labels --jq '.[0] // empty')"
+          [ -n "$pr" ] || { say "No open pull request from ${BRANCH}; nothing to merge."; exit 0; }
+          number="$(jq -r .number <<< "$pr")"
+          if [ "$(jq -r .headRefOid <<< "$pr")" != "$SHA" ]; then
+            say "Not merged: #${number} has commits this run didn't make, so it waits for a person."; exit 0
+          fi
+          if jq -e '.labels | map(.name) | index("hold")' <<< "$pr" > /dev/null; then
+            say "Not merged: #${number} is labelled hold, so it waits for a person."; exit 0
           fi
           gh pr merge "$number" -R "$GITHUB_REPOSITORY" --squash --match-head-commit "$SHA"
           gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" > /dev/null
