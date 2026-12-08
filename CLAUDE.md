@@ -20,7 +20,12 @@ what is this repo's own:
   the hand-written pages (counts, a new model type's rows, links, commands),
   and the explorer example; the `latris-release / facts` status on it fails
   while `--facts` finds anything, and the workflow starts `check.yml` on the
-  branch. Run `--facts` yourself after editing a page.
+  branch. When `--facts` found nothing and `check.yml` passes, the workflow
+  merges the pull request and asks for the Pages build; otherwise, or when
+  the pull request is labelled `hold` or someone added a commit to it, it
+  waits for a person. Two things no check covers are then looked at after
+  the merge: the explorer example, and how the regenerated
+  `/methods/reference/` reads. Run `--facts` yourself after editing a page.
 - **latris-examples** (public): its CI rebuilds the example models and pushes
   them into `examples/gallery/`, and the model library (latris's textbook
   models) into `library/models/`. Don't edit those folders by hand; change
@@ -46,7 +51,10 @@ content only, see below). Don't keep to-do lists in Markdown here.
 
 Every push or merge to `main` publishes straight to latris.app (GitHub Pages,
 no build step, no review). Work on a branch and open a pull request; don't
-push or merge to `main` until the founder says to.
+push or merge to `main` until the founder says to. The one merge that needs
+nobody is the release workflow's own pull request, when everything in it was
+generated and its checks pass (above): the founder's go-ahead for that was
+merging the change into latris.
 
 ## This repo is public
 
