@@ -89,8 +89,11 @@ pushed (the workflow below does this for you).
 
 After a latris release, `.github/workflows/latris-release.yml` runs all of the
 commands above against that version (`pip install latris==X`, and a full clone
-of latris at tag `vX`) and opens a pull request on branch `latris-X`; nothing
-merges by itself. How it's started, run by hand and set up:
+of latris at tag `vX`) and opens a pull request on branch `latris-X`. That
+pull request merges itself, and the Pages build is asked for, when `--facts`
+found nothing and `check.yml` passes on the branch; otherwise, or when it is
+labelled `hold` or someone added a commit to it, it waits for a person. How
+it's started, run by hand and set up:
 [latris's CLAUDE.md → "The four repos and a release"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#the-four-repos-and-a-release).
 
 A new page needs an entry in `PAGES` in `tools/build.py`, the three marker

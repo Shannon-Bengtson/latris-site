@@ -7,8 +7,12 @@ name: Latris release
 # repository_dispatch once PyPI serves the version; run it by hand (Actions →
 # Latris release → Run workflow) to redo one.
 #
-# Nothing merges by itself: merging to main publishes latris.app, which is the
-# founder's call.
+# The pull request merges itself, and latris.app is rebuilt, when everything in
+# it is what this run generated and nothing needs a person: `--facts` found
+# nothing in the hand-written pages, and check.yml passed on the branch. The
+# founder's go-ahead was merging the change into latris. It waits for a person
+# when `--facts` found something, when check.yml fails, when someone added a
+# commit to the branch, or when it is labelled `hold`.
 #
 # Needs Settings → Actions → General → "Allow GitHub Actions to create and
 # approve pull requests". A PR opened with the workflow's own token starts no
@@ -33,6 +37,7 @@ permissions:
   pull-requests: write
   statuses: write
   actions: write
+  pages: write    # ask for the Pages build after the merge
 
 concurrency:
   group: latris-release
@@ -93,6 +98,7 @@ jobs:
           cat "$RUNNER_TEMP/facts.txt"
 
       - name: Open the pull request
+        id: pr
         run: |
           branch="latris-${VERSION}"
           git add -A
@@ -112,6 +118,7 @@ jobs:
           git push --force origin "$branch"
           {
             echo "Regenerates the pages built from latris ${VERSION}, [released on PyPI](https://pypi.org/project/latris/${VERSION}/). Merging publishes latris.app."
+            echo "It merges itself when \`--facts\` found nothing and check.yml passes; label it \`hold\` to stop that."
             echo
             echo "Changed:"
             printf '%s\n' "$files" | sed 's/^/- `/; s/$/`/'
@@ -120,8 +127,7 @@ jobs:
             echo
             sed 's/^/- /' "$RUNNER_TEMP/facts.txt"
             echo
-            echo "Before merging, check by hand:"
-            echo "- a new model type: its row in the hand-written tables on /formalisms/, and the type and family counts there, on the home page and on /methods/ (README.md → Pages; \`--facts\` above finds the counts and the missing rows);"
+            echo "No check covers these two, so they are looked at after a merge that happened by itself (label the pull request \`hold\` to look first):"
             echo "- a changed explorer: rebuild examples/explorer/beach.html (tools/explorer-example/build.py, needs the app's latris_present);"
             echo "- read the regenerated /methods/reference/ for sentences that read badly without em dashes."
             echo
@@ -148,3 +154,45 @@ jobs:
           # check.yml on the branch: every page restamped, links, commands and counts.
           gh workflow run check.yml --ref "$branch"
           echo "Started check.yml on ${branch}." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "branch=${branch}" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "facts=${n}" >> "$GITHUB_OUTPUT"
+
+      # A merge made with a workflow's token starts no other workflow and no
+      # Pages build, so the build that publishes latris.app is asked for here.
+      - name: Merge it when nothing needs a person, and publish
+        if: steps.pr.outputs.sha != ''
+        env:
+          BRANCH: ${{ steps.pr.outputs.branch }}
+          SHA: ${{ steps.pr.outputs.sha }}
+          FACTS: ${{ steps.pr.outputs.facts }}
+        run: |
+          say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          pr="$(gh pr list -R "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number,headRefOid,labels --jq '.[0] // empty')"
+          [ -n "$pr" ] || { say "No open pull request from ${BRANCH}; nothing to merge."; exit 0; }
+          number="$(jq -r .number <<< "$pr")"
+          if [ "$(jq -r .headRefOid <<< "$pr")" != "$SHA" ]; then
+            say "Not merged: #${number} has commits this run didn't make, so it waits for a person."; exit 0
+          fi
+          if jq -e '.labels | map(.name) | index("hold")' <<< "$pr" > /dev/null; then
+            say "Not merged: #${number} is labelled hold, so it waits for a person."; exit 0
+          fi
+          if [ "$FACTS" != "0" ]; then
+            say "Not merged: --facts found ${FACTS} in the hand-written pages, so #${number} waits for a person."; exit 0
+          fi
+          # check.yml was started on the branch a moment ago; wait for that run.
+          conclusion=""
+          for _ in $(seq 1 80); do
+            run="$(gh run list -R "$GITHUB_REPOSITORY" --workflow check.yml --branch "$BRANCH" --event workflow_dispatch \
+              --limit 5 --json headSha,status,conclusion --jq "[.[] | select(.headSha == \"$SHA\")][0] // empty")"
+            if [ -n "$run" ] && [ "$(jq -r .status <<< "$run")" = completed ]; then
+              conclusion="$(jq -r .conclusion <<< "$run")"; break
+            fi
+            sleep 15
+          done
+          if [ "$conclusion" != success ]; then
+            say "Not merged: check.yml on ${BRANCH} ended as '${conclusion:-not finished in 20 minutes}', so #${number} waits for a person."; exit 0
+          fi
+          gh pr merge "$number" -R "$GITHUB_REPOSITORY" --squash --match-head-commit "$SHA"
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" > /dev/null
+          say "Merged #${number} and asked for the Pages build that publishes latris.app."
