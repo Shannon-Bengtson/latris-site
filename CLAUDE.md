@@ -69,3 +69,9 @@ from the `PUBLIC_CONTENT_DENYLIST` secret, and a checkout of the app
 repository beside this one is read directly. Run it before you push when you
 have the list. It matches terms only: strategy written in prose is still
 yours to keep out.
+
+That workflow starts on `pull_request_target`, which GitHub blocks on public
+repositories unless an Actions policy in this repository's settings allows it
+for `.github/workflows/public-content.yml`. Without the policy every run fails
+at startup and nothing is scanned, and no check appears on the pull request
+to say so.
