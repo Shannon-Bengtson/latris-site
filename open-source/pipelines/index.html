@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Use a Latris model in a pipeline: contract, predict and pinned versions</title>
-  <meta name="description" content="A Latris model can be called from a script or a scheduled job. It declares a contract of inputs and outputs, runs without recording anything, and can be pinned to the version a person signed off." />
+  <meta name="description" content="The model an analyst or scientist built in Latris is the one your code runs, with no rewrite. It declares a contract of inputs and outputs, runs from a script or a scheduled job, and can be pinned to the version a person signed off." />
   <link rel="canonical" href="https://latris.app/open-source/pipelines/" />
   <meta property="og:site_name" content="Latris" />
   <meta property="og:title" content="Use a Latris model in a pipeline" />
@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=ce44ccd1f2" />
-  <script src="/assets/site.js?v=18e2c2c135" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=8e5388f9ad" />
+  <script src="/assets/site.js?v=de2592f6d7" defer></script>
   <!-- @head:end -->
 </head>
 <body>
@@ -43,6 +43,7 @@
         <a href="/formalisms/">Models</a>
         <a href="/methods/">Science</a>
         <a href="/ai/">Use with AI</a>
+        <a href="/deploy/">Deploy</a>
         <a href="/examples/">Examples</a>
         <a href="/library/">Library</a>
         <a href="/open-source/" aria-current="page">Open source</a>
@@ -61,11 +62,12 @@
         <p class="eyebrow">Pipelines</p>
         <h1>Use a model in a pipeline.</h1>
         <p class="lead">
-          A model you have built and argued for in Latris can be called from
-          a script, a notebook or a scheduled job. It says which values a
-          caller may set and which results it returns, it runs without
-          recording anything, and every result says which version of the
-          model produced it.
+          The model an expert built and argued for in Latris is the model
+          your code runs. Nobody rewrites it for production. It says which
+          values a caller may set and which results it returns, it runs from
+          a script, a notebook or a scheduled job without recording
+          anything, and every result says which version of the model
+          produced it.
         </p>
       </div>
     </section>
@@ -73,7 +75,13 @@
     <div class="wrap">
       <article class="prose-card prose">
 
-        <h2 id="contract" style="margin-top:0">1. Declare the contract</h2>
+        <p class="callout" style="margin-top:0">
+          New to this? <a href="/deploy/">Deploy a model</a> explains why
+          running the expert's own model beats rewriting it, and who does
+          what. This page is the detail, for the person writing the code.
+        </p>
+
+        <h2 id="contract">1. Declare the contract</h2>
         <p>
           A contract names the model's <strong>inputs</strong> (what a caller
           may set, with units, a default and the range the value is valid
@@ -92,10 +100,22 @@ latris contract check                 # does it still fit the model?</code></pre
           <strong>Use</strong> stage.
         </p>
 
-        <h2 id="predict">2. Run it</h2>
+        <h2 id="clone">2. Get the project</h2>
+<pre><code>pip install latris
+latris sync login --email you@example.com    # once: a code is emailed to you
+latris sync clone "Channel capacity" channel</code></pre>
+        <p>
+          A project shared from the app is cloned by anyone who has been
+          added to it. What arrives is an ordinary git repository, with
+          every version and milestone. A project that started with
+          <code>latris init</code> already is one: push it wherever your
+          pipeline can clone it from.
+        </p>
+
+        <h2 id="predict">3. Run it</h2>
 <pre><code>import latris
 
-model = latris.load("path/to/project", ref="Signed off")
+model = latris.load("channel", version="Baseline", milestone="Signed off")
 
 result = model.predict({"flow_depth": 2.5})
 result["outputs"]["discharge"]["value"]    # 24.08
@@ -116,13 +136,33 @@ result["provenance"]["commit"]             # the version that produced it</code>
           <li><strong>The model's tests come with the answer.</strong> The result says how many tests passed, names any failure nobody has accepted on an output you asked for, and flags an input outside the range the tests covered.</li>
         </ul>
 
-        <h2 id="pin">3. Pin a version</h2>
+        <h2 id="pin">4. Pin a version</h2>
         <p>
           A Latris project is a git repository, so a pipeline can run the
           model exactly as it was when someone signed it off, whatever has
-          changed since. <code>ref</code> takes a milestone's name, a
-          version's name or a commit.
+          changed since. Name three things:
         </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">What</th><th scope="col">How you name it</th><th scope="col">What it is</th></tr></thead>
+            <tbody>
+              <tr><td>The version</td><td><code>version="Baseline"</code><br /><code>--version "Baseline"</code></td><td>One line of work on the model, by its name. A project can hold several side by side; each is a git branch.</td></tr>
+              <tr><td>The milestone</td><td><code>milestone="Signed off"</code><br /><code>--milestone "Signed off"</code></td><td>The save on that version someone signed off. Left out, you get the version's latest save.</td></tr>
+              <tr><td>The latris version</td><td><code>latris==0.25.1</code> in your requirements</td><td>The engine the milestone was marked with. Latris records it; <code>model.written_with</code> and <code>result["provenance"]["written_with"]</code> report it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+<pre><code>$ latris contract show --version "Baseline" --milestone "Signed off"
+  …
+version 'Baseline'
+milestone 'Signed off' (signed-off)
+commit 92d0eac7ae · written with latris 0.25.1</code></pre>
+        <ul>
+          <li><strong>A milestone alone</strong> works when only one version has a milestone of that name. If two do, the call is refused until you name the version: it never picks one for you.</li>
+          <li><strong>A fresh clone resolves the same names.</strong> Versions other than the default one aren't checked out by a clone; they are found all the same.</li>
+          <li><strong>Running an older latris</strong> than the model was signed off with adds a warning to every result, naming the version to install. It isn't refused.</li>
+          <li><strong><code>ref</code> is the loose form</strong>: a milestone's name, a version's name or a commit, whichever matches.</li>
+        </ul>
         <p>
           Predict never refuses a version for being unreviewed. It reports
           the review state with the result, and a pipeline that wants a gate
@@ -131,8 +171,15 @@ result["provenance"]["commit"]             # the version that produced it</code>
           a version a person has checked but not yet signed off).
         </p>
 
-        <h2 id="upgrade">4. Move to a newer version safely</h2>
-<pre><code>latris contract diff "Signed off"     # that version against the latest</code></pre>
+        <h2 id="upgrade">5. Move to a newer version safely</h2>
+<pre><code>$ latris contract diff "Signed off"     # that milestone against the latest
+Breaking: a caller written against the first version may fail on the second.
+  ✗ input flow_depth was removed
+  + input depth was added</code></pre>
+        <p>
+          Here the model's author renamed an input. Nothing in the pipeline
+          has failed yet: the diff says it would, and why.
+        </p>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">Verdict</th><th scope="col">What it means for a caller</th></tr></thead>
@@ -173,6 +220,7 @@ result["provenance"]["commit"]             # the version that produced it</code>
           <li>Inputs are single values. A caller who needs a time series loops over values in their own code.</li>
           <li>A prediction returns the model's point answer. Run the model's Monte Carlo analysis for the spread.</li>
           <li>There is no hosted endpoint: a pipeline clones the project and calls the library. Pin the latris version as well as the model's.</li>
+          <li>A model signed off before latris 0.23 has no recorded latris version: <code>written_with</code> is empty, and you ask its author.</li>
           <li>A contract doesn't make a model right for a use it wasn't built for. Valid ranges are how a caller learns it has left the ground the evidence covers, so state them.</li>
         </ul>
         <p>
@@ -201,6 +249,7 @@ result["provenance"]["commit"]             # the version that produced it</code>
             <li><a href="/examples/">Examples</a></li>
             <li><a href="/library/">Model library</a></li>
             <li><a href="/for-reviewers/">For reviewers</a></li>
+            <li><a href="/deploy/">Deploy a model</a></li>
             <li><a href="/ai/">Use with AI</a></li>
             <li><a href="https://app.latris.app/">Open Latris</a></li>
           </ul>
