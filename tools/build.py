@@ -66,6 +66,7 @@ PAGES = {
     "/examples/": "examples/index.html",
     "/library/": "library/index.html",
     "/for-reviewers/": "for-reviewers/index.html",
+    "/deploy/": "deploy/index.html",
     "/open-source/": "open-source/index.html",
     "/open-source/pipelines/": "open-source/pipelines/index.html",
     "/methods/": "methods/index.html",
@@ -89,6 +90,7 @@ NAV = [
     ("Models", "/formalisms/"),
     ("Science", "/methods/"),
     ("Use with AI", "/ai/"),
+    ("Deploy", "/deploy/"),
     ("Examples", "/examples/"),
     ("Library", "/library/"),
     ("Open source", "/open-source/"),
@@ -103,6 +105,7 @@ FOOTER_COLS = [
         ("Examples", "/examples/"),
         ("Model library", "/library/"),
         ("For reviewers", "/for-reviewers/"),
+        ("Deploy a model", "/deploy/"),
         ("Use with AI", "/ai/"),
         ("Open Latris", "https://app.latris.app/"),
     ]),
@@ -402,6 +405,7 @@ WEBSITE_SECTION = """## Website (for the person you're helping)
 - [Which model?](https://latris.app/formalisms/): fifteen model types in seven families (systems, causal inference, evaluation, risk and safety, decisions, arguments, equations), chosen by the question each answers; what's available and what's on the roadmap.
 - [Use with AI](https://latris.app/ai/): the connector for Claude and ChatGPT, and agents driving the CLI.
 - [For reviewers](https://latris.app/for-reviewers/): what a decision owner or reviewer can check; review packs.
+- [Deploy a model](https://latris.app/deploy/): how a model built by an analyst or a scientist is run from a developer's pipeline without being rewritten; who does what.
 - [Examples](https://latris.app/examples/): worked models across health, environment, policy, security and engineering, each as a report, an explorer and a story; and a closer look at one model from the library.
 - [Model library](https://latris.app/library/): textbook models rebuilt in Latris (every model type), each with the original's results beside Latris's and who has checked them; start a project from one with `latris init <folder> --from <id>`.
 - [Scientific basis](https://latris.app/methods/): the citation rule, the evidence discipline, the ladder of causation, and links to each model type's page.

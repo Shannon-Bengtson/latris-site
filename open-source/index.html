@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=ce44ccd1f2" />
+  <link rel="stylesheet" href="/assets/site.css?v=5842629c3e" />
   <script src="/assets/site.js?v=18e2c2c135" defer></script>
   <!-- @head:end -->
 </head>
@@ -43,6 +43,7 @@
         <a href="/formalisms/">Models</a>
         <a href="/methods/">Science</a>
         <a href="/ai/">Use with AI</a>
+        <a href="/deploy/">Deploy</a>
         <a href="/examples/">Examples</a>
         <a href="/library/">Library</a>
         <a href="/open-source/" aria-current="page">Open source</a>
@@ -175,16 +176,18 @@
         </div>
         <div class="body reveal">
           <p>
-            A finished model can declare a contract (the inputs a caller may
+            The model an analyst or a scientist built is the one your code
+            runs: nobody rewrites it for production. A finished model can
+            declare a contract (the inputs a caller may
             set and the outputs it returns) and be run from a script or a
             scheduled job. It records nothing, it can be pinned to the
             version a person signed off, and every result says which version
             produced it.
           </p>
 <div class="prose"><pre><code>import latris
-model = latris.load("path/to/project", ref="Signed off")
+model = latris.load("path/to/project", version="Baseline", milestone="Signed off")
 model.predict({"flow_depth": 2.5})</code></pre></div>
-          <p><a href="/open-source/pipelines/">Use a model in a pipeline →</a></p>
+          <p><a href="/open-source/pipelines/">Use a model in a pipeline →</a> · <a href="/deploy/">Why it matters</a></p>
         </div>
       </div>
     </section>
@@ -234,6 +237,7 @@ latris link                                   # a link that opens the full repor
             <li><a href="/examples/">Examples</a></li>
             <li><a href="/library/">Model library</a></li>
             <li><a href="/for-reviewers/">For reviewers</a></li>
+            <li><a href="/deploy/">Deploy a model</a></li>
             <li><a href="/ai/">Use with AI</a></li>
             <li><a href="https://app.latris.app/">Open Latris</a></li>
           </ul>
