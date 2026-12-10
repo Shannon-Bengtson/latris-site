@@ -47,6 +47,22 @@ request that changes behaviour without its docs isn't ready.
 To-dos and bugs for this repo are its GitHub issues (public: engineering and
 content only, see below). Don't keep to-do lists in Markdown here.
 
+## What an agent decides alone
+
+The test is in latris's `CLAUDE.md` → "What an agent decides alone", and it
+holds here. A minor choice (one later pull request could change it, nobody
+outside the repo affected) is made and listed in the pull request under
+`## Choices I made`. A significant one isn't made: open an issue labelled
+`decision` with the options and your recommendation, and finish the rest of
+the work. Here, also significant: a new claim about the product, a comparison with another tool, a page added or removed, and anything that changes what the generated pages are built from.
+
+Where the issue goes: a decision about engineering or content (what a page
+or a model says, what is built and how) is asked in an issue here, labelled
+`decision`. One that can't be asked without the business behind it (who the
+product is for, what it costs, how it is sold) is never asked here or in any
+public repo: it goes in the private app repository's issues, and nothing
+public says more than that a decision is waiting.
+
 ## Publishing is the founder's call
 
 Every push or merge to `main` publishes straight to latris.app (GitHub Pages,
