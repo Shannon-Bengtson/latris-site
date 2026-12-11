@@ -47,6 +47,14 @@ request that changes behaviour without its docs isn't ready.
 To-dos and bugs for this repo are its GitHub issues (public: engineering and
 content only, see below). Don't keep to-do lists in Markdown here.
 
+The rules are latris's CLAUDE.md → "Open work lives in GitHub issues": every
+open issue has one "who acts next" label (`agent-ready`, `proposed`,
+`decision`, `shape`, `chore`, `waiting`), a task has six headings, and an
+idea nobody committed to is closed as "not planned" with `idea`. **Only the
+founder makes work `agent-ready`**: an agent never applies it on its own
+judgement. An issue an agent files is `proposed`, written as a task; what it
+notices outside its task goes in its pull request under `## Noticed`.
+
 ## What an agent decides alone
 
 The test is in latris's `CLAUDE.md` → "What an agent decides alone", and it
