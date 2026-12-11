@@ -52,8 +52,10 @@ open issue has one "who acts next" label (`agent-ready`, `proposed`,
 `decision`, `shape`, `chore`, `waiting`), a task has six headings, and an
 idea nobody committed to is closed as "not planned" with `idea`. **Only the
 founder makes work `agent-ready`**: an agent never applies it on its own
-judgement. An issue an agent files is `proposed`, written as a task; what it
-notices outside its task goes in its pull request under `## Noticed`.
+judgement. A task an agent files is `proposed`, written as a task, and
+labelled `agent:found`; a significant choice is still a `decision` issue
+(below). What it notices outside its task goes in its pull request under
+`## Noticed`.
 
 ## What an agent decides alone
 
