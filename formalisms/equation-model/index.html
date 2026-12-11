@@ -76,7 +76,7 @@
 
         <h2 id="methods">The methods, their references and their limits</h2>
         <h3>Equation models: sourced formulas with dimensional analysis</h3>
-<p><strong>Used for:</strong> evaluating formulas in dependency order with every value carrying its units, so a dimensionally inconsistent formula is refused; comparing named scenarios; one-at-a-time sweeps of an input with the elasticity at the reference value; and Monte Carlo propagation of the stated ranges through the formulas, with rank correlations for what drives the spread.</p>
+<p><strong>Used for:</strong> evaluating formulas in dependency order with every value carrying its units, so a dimensionally inconsistent formula is refused; comparing named scenarios; one-at-a-time sweeps of an input with the elasticity at the reference value; and Monte Carlo propagation of the stated ranges through the formulas, with rank correlations for what drives the spread and the share of the runs that meet a stated threshold.</p>
 <p><strong>Limits:</strong> Explicit formulas only: a circular set is refused, not solved, and there are no lookup tables or time-varying inputs. Dimensional consistency does not make a formula right, and an empirical formula is only as good as its source: values outside a stated valid range are reported, not corrected. Sweeps move one input at a time and miss interactions; Monte Carlo samples the ranges independently.</p>
 <p class="refs"><strong>References:</strong> Buckingham (1914), &quot;On Physically Similar Systems&quot;, <em>Physical Review</em> 4(4); Bridgman (1922), <em>Dimensional Analysis</em>; Saltelli et al. (2008), <em>Global Sensitivity Analysis: The Primer</em>, ch. 1-2; JCGM 101:2008, <em>Propagation of distributions using a Monte Carlo method</em></p>
 

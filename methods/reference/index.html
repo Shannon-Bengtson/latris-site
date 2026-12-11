@@ -106,8 +106,13 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   <code>−</code> edges makes a balancing loop); qualitative effect propagation along
   paths (<code>operations/graph_analysis.py</code>).</li>
 <li><strong>Limits.</strong> A polarity of <code>~</code> (ambiguous) is reported as "unknown", not
-  guessed. Loop enumeration is capped; beyond the cap Latris raises
-  <code>TooManyLoops</code> rather than silently sampling. Decision-rule, governance and
+  guessed. Loop enumeration is capped (<code>LOOP_CAP</code> in
+  <code>operations/graph_analysis.py</code>): beyond the cap the list stops and says so
+  (<code>latris analyse loops</code> gives <code>complete: false</code>, and the report and claims
+  say "more than N") rather than silently sampling; system-dynamics loop
+  dominance refuses a model with more loops than it can score. Whether a map
+  has any loop at all (the structure check) is a linear search, not a
+  listing. Decision-rule, governance and
   definitional edges are excluded from loop and centrality analysis; they
   are policy or identity links, not feedback mechanisms.</li>
 </ul>
@@ -200,7 +205,28 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   previous activation is added, <code>A ← f(A + A·W)</code>: the rule of Stylios &amp;
   Groumpos (2000, 2004) that most applied FCM work uses. The two rules settle
   at different levels; the <code>tank-process-fcm</code> replication reproduces
-  Papageorgiou &amp; Groumpos's (2004) equilibrium with the second.</li>
+  Papageorgiou &amp; Groumpos's (2004) equilibrium with the second. The rule,
+  the transfer function and its steepness are the model's settings
+  (<code>latris fcm set-settings</code>), stored with it, so inference, <code>latris predict</code>
+  and the tests of the model run the same rule; a run can override one.</li>
+<li><strong>Structural indices.</strong> <code>latris fcm indices</code> gives the indices of Özesmi &amp;
+  Özesmi (2004), "Ecological models based on people's knowledge: a multi-step
+  fuzzy cognitive mapping approach", <em>Ecological Modelling</em> 176(1–2). With
+  <code>a_ij</code> the weight from factor i to factor j and N factors: outdegree
+  <code>od(i) = Σ_j |a_ij|</code>, indegree <code>id(i) = Σ_j |a_ji|</code>, centrality <code>od + id</code>;
+  a transmitter has <code>od &gt; 0, id = 0</code>, a receiver the reverse, an ordinary
+  factor both; density <code>C / (N(N − 1))</code> with C the number of links (the
+  source's other form, <code>C / N²</code>, is for maps where a factor acts on itself,
+  which Latris doesn't draw); complexity <code>R / T</code>, receivers per transmitter;
+  and MacDonald's (1983) hierarchy index
+  <code>h = 12 / ((N − 1)N(N + 1)) · Σ_i (od(i) − mean od)²</code>, 0 for a fully
+  democratic map and 1 for a fully hierarchical one. The formulas were read as
+  U. Özesmi restates them in "Ecosystems in the Mind: Fuzzy Cognitive Maps of
+  the Kizilirmak Delta Wetlands in Turkey" (arXiv q-bio/0603022), not in the
+  2004 paper itself, and no published map's indices have been reproduced yet.
+  A factor with no weighted link is none of the three roles, complexity has
+  no value with no transmitter, and a link with no weight is counted in C and
+  adds nothing to a degree: the sources don't say, so these are Latris's.</li>
 <li><strong>Limits.</strong> Fixed-point analysis only. A run that does not converge is
   flagged <code>converged=False</code>; limit cycles are not detected or classified.</li>
 </ul>
@@ -218,7 +244,13 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   expanded into stock-and-flow structure (Sterman 2000, ch. 11);
   unit-checked scenario overrides with provenance (<code>latris sd …</code>); uncertainty
   by seeded Latin-hypercube sampling (McKay, Beckman &amp; Conover 1979) with
-  percentile bands and Spearman rank correlations; one-at-a-time sensitivity;
+  percentile bands and Spearman rank correlations, and for a stated
+  threshold the share of the runs that meet it with its binomial standard
+  error √(p(1−p)/n) (an upper bound under Latin-hypercube sampling, which
+  only lowers it), and, when options are compared on the same draws, each
+  option's share and its paired difference from its reference's, whose
+  standard error is that of the mean of the per-draw differences
+  (each −1, 0 or 1); one-at-a-time sensitivity;
   per-step loop dominance scores with dominant loops flagged
   (<code>latris sd loops</code>). Calibration to data (<code>latris sd calibrate</code>): least
   squares (trust-region reflective; Branch, Coleman &amp; Li 1999) on the linear
@@ -280,15 +312,28 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   barriers on more than one line, escalation factors with no control and
   barriers with no owner. With every threat's frequency and every barrier's
   PFD: the top-event frequency (Σ over threats of frequency × probability
-  that some route gets through), each consequence's frequency, and risk
+  that some route gets through; a degraded or missing barrier gets no
+  credit here either: it fails every time, PFD 1, whatever PFD it was
+  given, so the line count and the frequency read it the same way), each consequence's frequency, and risk
   achievement worth per barrier. A threat's routes are combined exactly with
-  the fault-tree decision diagram, so a barrier on two routes counts once.</li>
+  the fault-tree decision diagram, so a barrier on two routes counts once.
+  Each threat's own contribution to the top event and to each consequence
+  is reported (they sum to the totals), and so are the frequencies with no
+  credit for the prevention barriers (the mitigation barriers still
+  counted). A consequence can carry a target frequency: the result is
+  compared with it, and when it is over, the probability of failure on
+  demand one further independent layer would need is target ÷ result.</li>
 <li><strong>Limits.</strong> Barriers are assumed to fail independently, shared barriers
   are flagged, but common-cause failure isn't modelled; LOPA is an
   order-of-magnitude method; its values are points unless given ranges for
-  Monte Carlo (below). Escalation factors
+  Monte Carlo (below). A degraded barrier is all or nothing: it gets no
+  partial credit (there is no reduced PFD for the degraded state), which
+  overstates the frequency when a degraded barrier still works some of the
+  time. Escalation factors
   are drawn and checked but not quantified, and there is no consequence
-  severity or risk matrix.</li>
+  severity or risk matrix. A target is a frequency someone enters with its
+  source: Latris doesn't derive one from risk criteria, and doesn't name a
+  safety integrity level for the failure probability still needed.</li>
 </ul>
 <h2>Event trees</h2>
 <ul>
@@ -328,7 +373,9 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   hypercube by default) through the type's own calculation, the fault
   tree's exact decision diagram, the bow-tie's line combination, the event
   tree's sequence products, and reports each result's 5th, 50th and 95th
-  percentiles and mean beside the point estimate, and Spearman rank
+  percentiles and mean beside the point estimate, for a stated threshold
+  (<code>--threshold "Loss of cooling &lt; 1e-4"</code>) the share of the runs that meet
+  it with its binomial standard error, and Spearman rank
   correlations for what drives the spread. Each input takes one value per
   run wherever it appears, so a barrier on two lines or an event under two
   gates is not treated as two independent copies.</li>
@@ -350,8 +397,10 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   value from 0 to 1 on a linear scale between the criterion's worst and best
   (stated, or the options' range, flagged); values are combined by
   normalised weights into a total out of 100. The analysis gives the
-  ranking with each criterion's contribution, dominated options, and for
-  each weight the nearest values, the others keeping their proportions, at which the top choice changes (exact, since totals are linear in one
+  ranking with each criterion's contribution, dominated options (with every
+  option that dominates each), and for
+  each weight the nearest values, the others keeping their proportions, at which the top choice changes, and at which two neighbours below first
+  place swap (exact, since totals are linear in one
   weight). It names the scores the winning margin rests on that nobody has
   verified. Every weight and score keeps its provenance.
   A criterion whose worst and best are reference levels, not limits (as in
@@ -379,8 +428,10 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   rated against every hypothesis (CC very consistent, C, N neutral or not
   applicable, I, II very inconsistent) with its reasoning and provenance;
   each item's credibility and relevance. Hypotheses ranked by weighted
-  inconsistency; items rated identically against every hypothesis flagged as
-  non-diagnostic; linchpins, items without which the lead changes or ties, found by leaving each out in turn, with whether their own sources (the
+  inconsistency; items that count equally against every hypothesis, or
+  against none, flagged as non-diagnostic (they can't move a ranking made
+  from inconsistency, whatever their consistent ratings); linchpins, items
+  without which the lead changes or ties, found by leaving each out in turn, with whether their own sources (the
   item's citations) were checked.</li>
 <li><strong>Limits.</strong> Ratings and weights are judgements. The weights, high 1.0,
   medium 0.7, low 0.4 (credibility × relevance), an inconsistency 1 and a
@@ -451,11 +502,12 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   count at the end); expected time in each state.
   Incremental analysis: dominated and extendedly dominated strategies,
   ICERs along the frontier, and net monetary benefit at a willingness to
-  pay. Every value keeps its provenance.</li>
-<li><strong>Limits.</strong> Values that change by cycle stay fixed in the probabilistic
-  and global sensitivity analyses
-  (<a href="https://github.com/Shannon-Bengtson/latris/issues/118">#118</a>); a hazard's
-  rate, shape and hazard ratio can take ranges, and a sampled value the hazard
+  pay. Every value keeps its provenance. Any of the values can take a range
+  for the probabilistic and global sensitivity analyses: a transition, a
+  cost or a utility, for every cycle or for the cycles it holds for; a
+  state's ways out together as a Dirichlet (for every cycle, or for those
+  cycles); a hazard's rate, shape and hazard ratio.</li>
+<li><strong>Limits.</strong> A sampled value a hazard
   can't take (a rate or Weibull shape of 0 or less) stops the run with a
   message rather than being clipped. Survival fitting has three proportional-hazards
   distributions only (no log-logistic, log-normal, generalised gamma, splines
@@ -511,7 +563,9 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   inconsistent, or gives other units than it declares, is refused. Named
   scenarios; a sweep of one input across a range with the output's shape and
   its elasticity at the reference value; Monte Carlo over the stated ranges
-  with Spearman rank correlations for what drives the spread. A value
+  with Spearman rank correlations for what drives the spread, and for a
+  stated threshold on an output (<code>--threshold "Discharge &lt; 40 m^3/s"</code>) the
+  share of the runs that meet it with its binomial standard error. A value
   outside its stated valid range is reported in every result and never
   clamped.</li>
 <li><strong>Limits.</strong> Explicit formulas only: a circular set is refused, not solved,
@@ -545,7 +599,10 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   the runs, the incremental analysis on the means, the cost-effectiveness
   acceptability curve and EVPI over a willingness-to-pay grid, and the
   probability the chosen strategy is cost-effective at the stated
-  willingness to pay. Spearman rank correlation names the inputs driving
+  willingness to pay. For a stated threshold (<code>--threshold "Launch &lt; 0"</code>,
+  <code>--threshold "New drug cost &lt; 5000"</code>), the share of the runs in which an
+  option's expected value, or a strategy's cost or outcome, meets it, with
+  its binomial standard error. Spearman rank correlation names the inputs driving
   the decision (the best option's advantage, or its net monetary benefit,
   over the runner-up). The partial EVPI of each input, what knowing it
   alone before choosing is worth, comes from the same runs, without
@@ -618,6 +675,93 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   a joint shift) isn't measured; the global sensitivity analysis above
   measures it. A set of probabilities (a chance node's branches, a state's
   transitions out) moves as a whole and is held at its point.</li>
+</ul>
+<h2>Network measures of the map</h2>
+<ul>
+<li><strong>Lineage.</strong> The centrality measures of social network analysis (Freeman
+  1979; Wasserman &amp; Faust 1994), eigenvector centrality (Bonacich 1972),
+  Brandes' (2001) algorithm for betweenness, and community detection by
+  modularity (Clauset, Newman &amp; Moore 2004).</li>
+<li><strong>Implemented.</strong> <code>latris analyse network</code>, for a model that is the whole
+  map, gives a row per factor. These measures aren't defined the same way on
+  every graph, so each is given as computed and the result carries the same
+  sentences:</li>
+<li><em>Degree.</em> In-degree is the number of factors that act on it, out-degree
+    the number it acts on. Direction followed.</li>
+<li><em>Weighted degree.</em> The summed sizes of the weights on the links in and
+    out (a weight of −0.6 adds 0.6); only where the links carry numbers (a
+    fuzzy cognitive map). A link with no weight adds nothing and is listed.</li>
+<li><em>Betweenness.</em> The share of shortest directed paths between other pairs
+    of factors that pass through it, divided by (N − 1)(N − 2). A pair with
+    no directed path adds nothing.</li>
+<li><em>Closeness.</em> Outward along directed links, Wasserman &amp; Faust's form:
+    with r factors reachable and S the summed steps to them,
+    (r / (N − 1)) × (r / S). A factor that reaches little of the map scores
+    low however near that little is; one that reaches nothing scores 0.</li>
+<li><em>Eigenvector centrality.</em> Direction ignored: a factor scores high when
+    its neighbours do. It is worked out inside each connected part and
+    scaled so the part's highest is 1. Followed along direction it would
+    give 0 to every factor nothing reaches, which in a map without feedback
+    is most of them.</li>
+<li><em>Reach.</em> The factors a chain of directed links leads to, the factors
+    with a chain to it, and how many of the model's outcomes are in its
+    reach.</li>
+<li><em>Communities.</em> Greedy modularity: each factor starts alone and the two
+    linked groups whose union raises modularity most are joined until no
+    union raises it; ties go to the pair that comes first, so the same map
+    gives the same groups. Direction ignored.
+  <code>latris analyse drivers</code> lists what drives a factor (every factor with a
+  chain of directed links to it, nearest first) and <code>latris analyse
+  shortest-path</code> the shortest chain between two.</li>
+<li><strong>Limits.</strong> These describe the map's shape, not how strongly anything
+  acts. A link's sign is never read, and weights enter the weighted degrees
+  alone: betweenness and closeness count steps, not strength. In a map of
+  several unconnected parts, eigenvector centrality is compared within a
+  part and not across parts, and a community never spans parts. Eigenvector
+  centrality is found by repeated steps; a long, thin part can need more
+  than the limit on that work allows, and the result then says its values
+  there are approximate. Greedy
+  modularity finds a good grouping, not the best one, and a different
+  method can group the same map differently.</li>
+</ul>
+<h2>Influence and dependence (structural analysis by a cross-impact matrix)</h2>
+<ul>
+<li><strong>Lineage.</strong> Godet's structural analysis and its MICMAC method (<em>Matrice
+  d'Impacts Croisés, Multiplication Appliquée à un Classement</em>): the factors
+  of a system are entered in a square matrix of direct influence, each
+  factor's influence is its row and its dependence its column, the matrix is
+  multiplied by itself to bring out the influence that runs through chains of
+  factors, and the factors are placed on an influence–dependence plane whose
+  four corners are the influential, relay, dependent and autonomous
+  (excluded) variables (Godet 1994; Godet 2006).</li>
+<li><strong>Implemented.</strong> <code>latris analyse influence</code>, for a model that is the whole
+  map (a causal loop diagram, a causal DAG, a fuzzy cognitive map). The
+  matrix has a 1 where a link runs from one factor to another and 0
+  elsewhere. Direct influence and dependence are its row and column sums.
+  Indirect influence and dependence are the row and column sums of the
+  matrix at a power <code>k</code> (<code>--power</code>, 50 at most): the number of chains of exactly <code>k</code>
+  links that leave and reach the factor, shown as shares of all such chains.
+  A factor above the mean of the factors on influence alone is influential,
+  on both a relay, on dependence alone dependent, on neither autonomous;
+  the result gives the class from the direct figures and from the indirect
+  ones, and marks each factor whose class changes.</li>
+<li><strong>Latris's reading, not the source's.</strong> Four choices are ours and are
+  stated as such: the matrix is 0/1, read from the links drawn (the method
+  also takes intensities of 0 to 3, which a map doesn't hold); the dividing
+  line is the mean; and with no <code>--power</code>, the matrix is multiplied until
+  the order of the factors by influence and by dependence is the same at two
+  powers running, to a cap of 20, and in a map without feedback every
+  chain is counted, of any length (the sum of the powers). We read the definitions of the plane and
+  its classes in studies that apply the method, not in Godet's text, and
+  found neither a dividing line nor a stability rule written out there.</li>
+<li><strong>Limits.</strong> Every link counts the same: sign, weight and strength aren't
+  read, so this describes the map's shape, not how strongly anything acts.
+  A map with feedback may never settle (round a single loop the order
+  repeats for ever); the result then says so and gives the figures at the
+  cap, so name a <code>--power</code>. A map without feedback has no chain longer than
+  its longest path, so there the default counts every chain and a power it
+  has no chain of is refused. Cross-impact balance analysis is a different method and isn't
+  implemented.</li>
 </ul>
 <h2>Theory of change</h2>
 <ul>
@@ -903,11 +1047,16 @@ the code it describes win, and this page is wrong.</p>
 <li>Birnbaum, Z. W. (1969). "On the Importance of Different Components in a
   Multicomponent System." In P. R. Krishnaiah (Ed.), <em>Multivariate Analysis
   II</em>. Academic Press.</li>
+<li>Bonacich, P. (1972). "Factoring and weighting approaches to status scores
+  and clique identification." <em>Journal of Mathematical Sociology</em>, 2(1),
+  113–120.</li>
 <li>Bradford Hill, A. (1965). "The Environment and Disease: Association or
   Causation?" <em>Proceedings of the Royal Society of Medicine</em>, 58(5), 295–300.</li>
 <li>Branch, M. A., Coleman, T. F., &amp; Li, Y. (1999). "A subspace, interior,
   and conjugate gradient method for large-scale bound-constrained
   minimization problems." <em>SIAM Journal on Scientific Computing</em>, 21(1), 1–23.</li>
+<li>Brandes, U. (2001). "A faster algorithm for betweenness centrality."
+  <em>Journal of Mathematical Sociology</em>, 25(2), 163–177.</li>
 <li>Briggs, A., Claxton, K., &amp; Sculpher, M. (2006). <em>Decision Modelling for
   Health Economic Evaluation</em>. Oxford University Press.</li>
 <li>Bridgman, P. W. (1922). <em>Dimensional Analysis</em>. Yale University Press.</li>
@@ -929,6 +1078,8 @@ the code it describes win, and this page is wrong.</p>
 <li>Chambers, C., Wilday, J., &amp; Turner, S. (2009). <em>A review of Layers of
   Protection Analysis (LOPA) analyses of overfill of fuel storage tanks</em>
   (Research Report RR716). Health and Safety Executive.</li>
+<li>Clauset, A., Newman, M. E. J., &amp; Moore, C. (2004). "Finding community
+  structure in very large networks." <em>Physical Review E</em>, 70, 066111.</li>
 <li>Claxton, K. (1999). "The irrelevance of inference: a decision-making
   approach to the stochastic evaluation of health care technologies."
   <em>Journal of Health Economics</em>, 18(3), 341–364.</li>
@@ -958,12 +1109,18 @@ the code it describes win, and this page is wrong.</p>
 <li>Forrester, J. W., &amp; Senge, P. M. (1980). "Tests for building confidence in
   system dynamics models." <em>TIMS Studies in the Management Sciences</em>, 14,
   209–228.</li>
+<li>Freeman, L. C. (1979). "Centrality in social networks: conceptual
+  clarification." <em>Social Networks</em>, 1(3), 215–239.</li>
 <li>Fussell, J. B. (1975). "How to Hand-Calculate System Reliability and
   Safety Characteristics." <em>IEEE Transactions on Reliability</em>, R-24(3),
   169–174.</li>
 <li>Fussell, J. B., &amp; Vesely, W. E. (1972). "A New Methodology for Obtaining
   Cut Sets for Fault Trees." <em>Transactions of the American Nuclear
   Society</em>, 15, 262–263.</li>
+<li>Godet, M. (1994). <em>From Anticipation to Action: A Handbook of Strategic
+  Prospective</em>. UNESCO Publishing.</li>
+<li>Godet, M. (2006). <em>Creating Futures: Scenario Planning as a Strategic
+  Management Tool</em> (2nd ed.). Economica.</li>
 <li>Guyatt, G., et al. (2008). "GRADE: an emerging consensus on rating quality
   of evidence and strength of recommendations." <em>BMJ</em>, 336, 924–926.</li>
 <li>Harsono, A., Waters, R., Tearle, J., &amp; Harkess, G. (2025). "Applying the
@@ -1100,6 +1257,8 @@ the code it describes win, and this page is wrong.</p>
   "Segmented regression analysis of interrupted time series studies in
   medication use research." <em>Journal of Clinical Pharmacy and Therapeutics</em>,
   27(4), 299–309.</li>
+<li>Wasserman, S., &amp; Faust, K. (1994). <em>Social Network Analysis: Methods and
+  Applications</em>. Cambridge University Press.</li>
 <li>Weiss, C. H. (1995). "Nothing as Practical as Good Theory: Exploring
   Theory-Based Evaluation for Comprehensive Community Initiatives for
   Children and Families." In J. P. Connell, A. C. Kubisch, L. B. Schorr &amp; C.
