@@ -165,7 +165,7 @@
 <h1>Manning's formula for open-channel flow</h1>
 <p>This model addresses the modelling question: &quot;How much water does this channel carry?&quot;</p>
 <p><strong>Background.</strong> Manning's (1891) formula for uniform flow in an open channel, in SI units V = R^(2/3) S^(1/2) / n, with R the hydraulic radius (flow area over wetted perimeter), S the bed slope and n Manning's roughness coefficient; the discharge is the velocity times the flow area. A rectangular channel 8 m wide, flowing 1.2 m deep on a slope of 0.001, with n = 0.035 (a natural stream with some weeds and stones).</p>
-<p><em>Last updated 11 Dec 2026, 02:06 UTC</em></p>
+<p><em>Last updated 14 Dec 2026, 16:02 UTC</em></p>
 <details class="toc-inline" id="contents"><summary>Contents</summary><nav aria-label="Contents"><ol><li><a href="#summary">Summary</a><ol><li><a href="#model-structure">Model Structure</a></li></ol></li><li><a href="#the-model">The model</a><ol><li><a href="#diagram">Diagram</a></li></ol></li><li><a href="#what-the-analysis-shows">What the analysis shows</a><ol><li><a href="#results">Results</a></li></ol></li><li><a href="#how-confident-we-are">How confident we are</a><ol><li><a href="#model-testing">Model testing</a></li><li><a href="#what-the-person-reviewed">What the person reviewed</a></li></ol></li><li><a href="#technical-appendix">Technical appendix</a><ol><li><a href="#methods-and-foundations">Methods and foundations</a></li><li><a href="#edges">Edges</a></li><li><a href="#nodes">Nodes</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#references">References</a></li></ol></li></ol></nav></details>
 <h2 id="summary">Summary</h2>
 <h3 id="model-structure">Model Structure</h3>
@@ -181,7 +181,7 @@
 <p>The latest run of each analysis on this model, by the kind of analysis. Every value a run changed or sampled is listed with where it came from.</p>
 <h4>Base-case analysis</h4>
 <h5>Equation model: results</h5>
-<p><em>Run 2026-12-11 02:06 UTC.</em></p>
+<p><em>Run 2026-12-14 16:02 UTC.</em></p>
 <p>Discharge = 8.223 m³/s at the reference values.</p>
 <table>
 <thead>
@@ -277,7 +277,7 @@
 <td>after results were recorded</td>
 <td><strong>passed</strong></td>
 <td>It is 0.856559; the source gives 0.856559 (within 8.56559e-10).</td>
-<td>2026-12-11</td>
+<td>2026-12-14</td>
 </tr>
 <tr>
 <td>Discharge (m³/s)</td>
@@ -286,16 +286,16 @@
 <td>after results were recorded</td>
 <td><strong>passed</strong></td>
 <td>It is 8.22297; the source gives 8.22297 (within 8.22297e-09).</td>
-<td>2026-12-11</td>
+<td>2026-12-14</td>
 </tr>
 </tbody>
 </table>
 <h4>What was not tested</h4>
 <ul>
-<li><strong>Verification</strong> (against its own specification: units, numerical settings, conservation): none. Latris makes these checks itself when the tests are run; they have not been run.</li>
+<li><strong>Verification</strong> (every equation is dimensionally consistent; each recorded result comes out the same when run again): none. Latris makes these checks itself when the tests are run; they have not been run.</li>
 <li><strong>Behaviour tests</strong> (against what a person says it must do, with no data): none.</li>
-<li><strong>Tests against data</strong> (against observations it was not fitted to): none. equation_model has no effect estimates to refute: its links aren't read as a causal DAG. The model types that have them: dag. equation_model has no implied independences to test: its links aren't read as a causal DAG. The model types that have them: dag. equation_model has no tests against data yet. The model types that do: bn, markov, sd.</li>
 <li><strong>Tests against outcomes</strong> (against an outcome that has not happened yet): none.</li>
+<li>Tests against data: none can apply to this model (Equation Model).</li>
 <li>Discharge (the model's outcome): no test reads it.</li>
 </ul>
 <p>People's judgement of the model is recorded apart from its tests: 0 open challenges and 0 sign-offs.</p>
