@@ -182,7 +182,9 @@ dominate?" (FCM), "how does it behave over time?" (SD), lives at
   <code>data-derived</code>; one-way (tornado) sensitivity of a target node over CPT
   cells, with a provenance overlay; probabilistic sensitivity analysis by
   Monte Carlo over uncertain CPT rows (<code>range set &lt;node&gt; --n</code> with
-  <code>analyse uncertainty</code>); interventions (<code>--set</code>): setting a factor to a state
+  <code>analyse uncertainty</code>; <code>--threshold "Flood &lt; 0.3"</code> gives the share of the
+  draws in which the target state's probability meets it, with its binomial
+  standard error); interventions (<code>--set</code>): setting a factor to a state
   by Pearl's (2009) do-operator, its table becomes certainty in that state,
   cutting the links from its causes, taken by query, explanation,
   sensitivity and Monte Carlo; saved scenarios (changed table rows,
