@@ -52,8 +52,10 @@ open issue has one "who acts next" label (`agent-ready`, `proposed`,
 `decision`, `shape`, `chore`, `waiting`), a task has six headings, and an
 idea nobody committed to is closed as "not planned" with `idea`. **Only the
 founder makes work `agent-ready`**: an agent never applies it on its own
-judgement. A task an agent files is `proposed`, written as a task, and
-labelled `agent:found`; a significant choice is still a `decision` issue
+judgement. A task an agent files is written from the template and opened
+with latris's `scripts/issue_gate.py propose` (it opens it `proposed`, or
+refuses and says what is missing; never a bare API call), labelled
+`agent:found`; a significant choice is still a `decision` issue
 (below). What it notices outside its task goes in its pull request under
 `## Noticed`.
 
