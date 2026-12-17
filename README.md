@@ -52,7 +52,10 @@ new pages by `assets/site.js`. `/#example` still exists on the home page.
 
   Don't edit inside the markers by hand. To change the nav, footer or shared
   head, edit `tools/build.py` and run it. Also run it after changing
-  `site.css` or `site.js`, so the cache-busting `?v=` hashes update.
+  `site.css` or `site.js`, so the cache-busting `?v=` hashes update. The hash is
+  of the content with line endings read as LF, and pages are written with LF, so
+  a Windows checkout stamps and writes what Linux does
+  (`python3 tools/test_build.py` checks it; `check.yml` runs it).
 
 ```bash
 python3 tools/build.py            # restamp every page
