@@ -128,8 +128,19 @@ FOOTER_COLS = [
 ]
 
 
+def content_hash(path: Path) -> str:
+    """A file's stamp: its content hashed with line endings as LF, so a Windows checkout (CRLF) stamps
+    the same as Linux."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
+
+
 def asset_version(rel: str) -> str:
-    return hashlib.sha256((SITE / rel).read_bytes()).hexdigest()[:10]
+    return content_hash(SITE / rel)
+
+
+def write_page(path: Path, text: str) -> None:
+    """Write a generated file with LF line endings on every platform."""
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def head_html() -> str:
@@ -715,7 +726,7 @@ def main() -> int:
             if args.check:
                 continue
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(formalism_page_shell(t), encoding="utf-8")
+            write_page(path, formalism_page_shell(t))
     # Generated pages found on disk get the shared chrome even on runs without --formalisms.
     pages = dict(PAGES)
     for page in sorted(SITE.glob("formalisms/*/index.html")):
@@ -742,7 +753,7 @@ def main() -> int:
         if new != text:
             stale.append(rel)
             if not args.check:
-                path.write_text(new, encoding="utf-8")
+                write_page(path, new)
 
     if generated:
         import datetime
@@ -753,7 +764,7 @@ def main() -> int:
         if new != text:
             stale.append("sitemap.xml")
             if not args.check:
-                target.write_text(new, encoding="utf-8")
+                write_page(target, new)
 
     if args.llms:
         target = SITE / "llms.txt"
@@ -761,7 +772,7 @@ def main() -> int:
         if target.read_text(encoding="utf-8") != new:
             stale.append("llms.txt")
             if not args.check:
-                target.write_text(new, encoding="utf-8")
+                write_page(target, new)
 
     verb = "out of date" if args.check else "updated"
     print(f"{len(stale)} page(s) {verb}" + (": " + ", ".join(stale) if stale else ""))

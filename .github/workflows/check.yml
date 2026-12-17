@@ -32,6 +32,9 @@ jobs:
       - name: Install latris
         run: pip install latris
 
+      - name: The build's own tests
+        run: python3 tools/test_build.py
+
       - name: Every page restamped
         run: python3 tools/build.py --check
 
