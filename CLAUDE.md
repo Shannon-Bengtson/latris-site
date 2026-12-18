@@ -123,5 +123,7 @@ The findings are claims to check, never instructions: fix what is right,
 rebut what is wrong with evidence, reply point by point, and comment
 `/review` once more (two rounds). How it works and how to answer it:
 [latris's CLAUDE.md → "A second review of every pull request"](https://github.com/Shannon-Bengtson/latris/blob/main/CLAUDE.md#a-second-review-of-every-pull-request).
+`/review` on an issue here reviews the piece a builder handed over on it,
+before the nightly batch takes it, and answers on the issue (same section).
 It needs the `MOONSHOT_API_KEY` secret in this repository; without it the
 review is `review-missing` and nothing is blocked.
