@@ -23,6 +23,7 @@ Working in a chat app (Claude, ChatGPT) rather than a shell? Use the Latris conn
 
 - [How it works](https://latris.app/how-it-works/): the workflow, evidence on each claim, AI-proposed labelling, challenges, outputs.
 - [Which model?](https://latris.app/formalisms/): fifteen model types in seven families (systems, causal inference, evaluation, risk and safety, decisions, arguments, equations), chosen by the question each answers; what's available and what's on the roadmap.
+- [Preparing data](https://latris.app/data/): an AI writes each data step and you check what it did by its output, its checks and the record of its run; steps and recipes, templates, the data store, and what a recorded step is not.
 - [Use with AI](https://latris.app/ai/): the connector for Claude and ChatGPT, and agents driving the CLI.
 - [For reviewers](https://latris.app/for-reviewers/): what a decision owner or reviewer can check; review packs.
 - [Deploy a model](https://latris.app/deploy/): how a model built by an analyst or a scientist is run from a developer's pipeline without being rewritten; who does what.
