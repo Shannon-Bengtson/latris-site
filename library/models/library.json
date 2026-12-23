@@ -1,6 +1,6 @@
 {
   "generated_by": "latris-examples tools/build_library.py",
-  "latris_version": "0.29.0",
+  "latris_version": "0.30.0",
   "models": [
     {
       "id": "alarm-learning",
@@ -1265,7 +1265,7 @@
       "question": "Which sets of variables are enough to adjust for, in three causal diagrams from published studies?",
       "summary": "Three diagrams from DAGitty's example library, each from a published study. Latris must find every minimal sufficient adjustment set. In two of them every such set has four or more variables, and in one the minimal sets differ in size (six and eight): a search that stops at small sets, or at the first size that works, finds none or too few.",
       "citation": "Textor, J., van der Zander, B., Gilthorpe, M. S., Liśkiewicz, M. & Ellison, G. T. H. (2016). Robust causal inference using directed acyclic graphs: the R package 'dagitty'. International Journal of Epidemiology, 45(6), 1887-1894; the example DAGs as distributed with DAGitty and bundled in pgmpy 1.x.",
-      "doi": null,
+      "doi": "10.1093/ije/dyw341",
       "url": null,
       "notes": [
         "The diagrams, with their exposures and outcomes, are DAGitty's examples as pgmpy 1.x bundles them (Shrier_2008, Schipf_2010 and Polzer_2012); the studies' own papers weren't consulted. The expected sets are computed, not published.",
@@ -1621,7 +1621,7 @@
       "question": "When does an attacked argument stand again?",
       "summary": "Dung's grounded extension on a chain of attacks: an unattacked argument stands, defeats what it attacks, and reinstates what that attacked. Latris's argument maps use grounded labelling, so each argument must come out in or out as Dung's semantics says.",
       "citation": "Dung, P. M. (1995). On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games. Artificial Intelligence, 77(2), 321-357.",
-      "doi": null,
+      "doi": "10.1016/0004-3702(94)00041-X",
       "url": null,
       "notes": [
         "Every argument here is given (no reasons are offered for it), so Latris's labelling, which extends Dung's to support, reduces to his grounded semantics.",
@@ -1690,7 +1690,7 @@
       "question": "What does sceptical reasoning conclude when arguments attack each other?",
       "summary": "Dung's Nixon diamond (Quaker, so a pacifist; Republican, so not) and an odd cycle of three attacks. The grounded semantics takes the sceptical view: every argument in either cycle, and a conclusion resting on one of them, stays undecided.",
       "citation": "Dung, P. M. (1995). On the acceptability of arguments and its fundamental role in nonmonotonic reasoning, logic programming and n-person games. Artificial Intelligence, 77(2), 321-357.",
-      "doi": null,
+      "doi": "10.1016/0004-3702(94)00041-X",
       "url": null,
       "notes": [
         "NOT YET CHECKED AGAINST THE SOURCE: the Nixon diamond is Dung's motivating example as commonly told; compare with the paper."
@@ -2494,7 +2494,7 @@
         {
           "claim": "Lower end of the 95% interval, with HC3 robust standard errors (kg)",
           "expected": 2.535848881573185,
-          "actual": 2.5358488815731857,
+          "actual": 2.535848881573185,
           "passed": true,
           "basis": "exact",
           "where": "HC3 sandwich standard error (MacKinnon & White 1985) from the same fit, computed independently in the test suite; normal 95% interval.",
@@ -2778,7 +2778,7 @@
       "question": "How much of the output's variance does each input explain, alone and with the others?",
       "summary": "The standard benchmark for global sensitivity analysis. Its Sobol indices are known exactly, and X3 matters only through its interaction with X1, so it tests that an analysis separates first-order from total effects. Latris's Sobol analysis must land on the exact indices, within the sampling error of 2,048 base samples.",
       "citation": "Ishigami, T. & Homma, T. (1990). An importance quantification technique in uncertainty analysis for computer models. Proceedings of ISUMA '90, 398-403, IEEE; the analytic indices as in Saltelli, A. et al. (2008), Global Sensitivity Analysis: The Primer, Wiley.",
-      "doi": null,
+      "doi": "10.1109/ISUMA.1990.151285",
       "url": null,
       "notes": [
         "Sobol indices are estimated from samples (Saltelli's scheme, 2,048 base samples, seed 1234), so the checks allow 0.03 on each index. The run is deterministic for that seed.",
@@ -2875,7 +2875,7 @@
       "question": "How do beliefs about cancer, pollution and smoking change with each kind of evidence?",
       "summary": "The introductory network of Korb and Nicholson's Bayesian Artificial Intelligence. Their Table 2.2 prints the updated beliefs for diagnostic, predictive, intercausal and combined reasoning, at two smoking rates; Latris must give every one of them. Comparing them turned up three misprints in the table, checked here against the exact values instead.",
       "citation": "Korb, K. B. & Nicholson, A. E. (2011). Bayesian Artificial Intelligence (2nd ed.), §2.2-2.3. Chapman & Hall/CRC.",
-      "doi": null,
+      "doi": "10.1201/b10391",
       "url": null,
       "notes": [
         "The network and its tables are Figure 2.1 (p. 31); the 50% smoking rate is a scenario that changes only the Smoker table, as in the second half of Table 2.2.",
@@ -3316,7 +3316,7 @@
       "question": "What does an 80%-sure report of an earthquake do to the belief in one?",
       "summary": "Pearl's burglary-and-earthquake network as Korb and Nicholson give it, used to show likelihood (virtual) evidence. A 4:1 likelihood for an earthquake raises its belief only to 7.5% when earthquakes are rare, but to 97.3% when the prior is 0.9; Latris's likelihood evidence must give both.",
       "citation": "Korb, K. B. & Nicholson, A. E. (2011). Bayesian Artificial Intelligence (2nd ed.), §2.5.1 and §3.4.1. Chapman & Hall/CRC.",
-      "doi": null,
+      "doi": "10.1201/b10391",
       "url": null,
       "notes": [
         "The network and its tables are Figure 2.6 (p. 43), from Pearl (1988). The report is entered as likelihood evidence of 0.8 : 0.2 on Earthquake, as the book does with a virtual node (Figure 3.6).",
@@ -4534,7 +4534,7 @@
       "summary": "The six-variable network from Pearl's 1985 report. x2 and x3 are independent given x1, or given x1 and x4, but not given x1 and x6, because x6 descends from the head-to-head node x5 and unblocks it. Latris's d-separation must agree with each.",
       "citation": "Pearl, J. (1985). Bayes decision methods. Technical Report CSD-850023, Cognitive Systems Laboratory, UCLA.",
       "doi": null,
-      "url": null,
+      "url": "https://ftp.cs.ucla.edu/tech-report/198_-reports/850023.pdf",
       "notes": [
         "The links are those of Figure 3 (p. 20). The text on p. 21 refers to it as Figure 1, a slip: Figure 1 is the three-variable Holmes diagram.",
         "An AI compared the diagram and each claim with a scan of the report; no person has yet."
@@ -4585,7 +4585,7 @@
       "summary": "Pearl's 1985 example of a four-state hypothesis (burglary, equipment malfunction, both, neither) observed by two three-level detectors. Latris must give his beliefs after the first detector's high sound, and after the second detector's silence, which lowers the chance of a burglary from 30.5% to 8.14%.",
       "citation": "Pearl, J. (1985). Bayes decision methods. Technical Report CSD-850023, Cognitive Systems Laboratory, UCLA.",
       "doi": null,
-      "url": null,
+      "url": "https://ftp.cs.ucla.edu/tech-report/198_-reports/850023.pdf",
       "notes": [
         "The prior (.099, .009, .001, .891) is Example 3's and the detector matrix Example 2's (pp. 7-8).",
         "Pearl's second set of beliefs is rounded by hand from α(4.95, .238, .20, 0): the exact values are .9187, .0441 and .0371, so the published checks allow one in the third decimal.",
@@ -4683,7 +4683,7 @@
       "summary": "Pearl's 1985 story of Mr Holmes and his alarm: a sound alarm, then two unreliable neighbours' testimony entered as likelihood ratios, then a prediction of whether his daughter will phone. Latris must give each number Pearl works out by hand.",
       "citation": "Pearl, J. (1985). Bayes decision methods. Technical Report CSD-850023, Cognitive Systems Laboratory, UCLA.",
       "doi": null,
-      "url": null,
+      "url": "https://ftp.cs.ucla.edu/tech-report/198_-reports/850023.pdf",
       "notes": [
         "P(alarm | burglary) = .95, P(alarm | no burglary) = .01 and P(burglary) = 1e-4 are Example 1 (p. 4); the daughter calls with probability .7 if the alarm sounds and never otherwise (p. 15).",
         "Watson's and Gibbons's testimony is entered as the likelihood vector Pearl derives for it, (36, 1) on the alarm (p. 13), rather than as separate nodes, as he does.",
@@ -4753,7 +4753,7 @@
       "question": "Which variables must be adjusted for to estimate the effect of Xi on Xj?",
       "summary": "The eight-variable diagram Pearl uses to define the back-door criterion. Latris must accept the two adjustment sets Pearl gives, reject the two he says give a biased estimate, and find exactly the minimal sufficient sets.",
       "citation": "Pearl, J. (2009). Causality: Models, Reasoning, and Inference (2nd ed.). Cambridge University Press. ISBN 978-0-521-89560-6.",
-      "doi": null,
+      "doi": "10.1017/CBO9780511803161",
       "url": null,
       "notes": [
         "The links are those of Figure 3.4 (p. 80).",
@@ -4891,7 +4891,7 @@
       "question": "Would smoking raise or lower the risk of lung cancer, if a hidden genotype might cause both?",
       "summary": "Pearl's worked example of the front-door criterion. Table 3.1's hypothetical data are built into a network with a hidden genotype; Latris must reproduce the table, then, by intervening on smoking, give the effects Pearl calculates with the front-door formula: cancer in 45.25% of people made to smoke and 49.75% of people kept from it.",
       "citation": "Pearl, J. (2009). Causality: Models, Reasoning, and Inference (2nd ed.), §3.3.3. Cambridge University Press. ISBN 978-0-521-89560-6.",
-      "doi": null,
+      "doi": "10.1017/CBO9780511803161",
       "url": null,
       "notes": [
         "The diagram is Figure 3.5 (p. 81): X → Z → Y with a hidden U → X and U → Y. Table 3.1 and the diagram don't fix the hidden genotype; here it decides who smokes (P(genotype) = .5, smoking = genotype). By Theorem 3.3.4 any choice consistent with both gives the same effect of intervening, which is what this replication checks.",
@@ -5016,7 +5016,7 @@
       "question": "When are rain and the sprinkler independent?",
       "summary": "The five-variable network Pearl uses to introduce d-separation. Latris must agree with each independence he reads off it: the season separates rain from the sprinkler, a slippery pavement makes them dependent again, and the wet pavement shields slipperiness from everything before it.",
       "citation": "Pearl, J. (2009). Causality: Models, Reasoning, and Inference (2nd ed.), §1.2. Cambridge University Press. ISBN 978-0-521-89560-6.",
-      "doi": null,
+      "doi": "10.1017/CBO9780511803161",
       "url": null,
       "notes": [
         "The links are those of Figure 1.2 (p. 15). Pearl draws it as a Bayesian network; only its structure is checked here, as a DAG, because the book gives no probabilities for it.",
@@ -5319,7 +5319,7 @@
       "question": "Where do the liquid heights, valves and temperatures of a two-tank process settle?",
       "summary": "A process-control fuzzy cognitive map from the literature: two tanks, three valves and a heater, eight concepts and thirteen expert weights. Latris must iterate it from the published starting values, with the rule in which each concept keeps its own previous value, to the published equilibrium.",
       "citation": "Papageorgiou, E. & Groumpos, P. (2004). A Weight Adaptation Method for Fuzzy Cognitive Maps to a Process Control Problem. In Bubak, M. et al. (eds), Computational Science - ICCS 2004, LNCS 3037, pp. 515-522. Springer. The map is from Stylios, C. D. & Groumpos, P. P. (2000). Fuzzy Cognitive Maps in Modeling Supervisory Control Systems. Journal of Intelligent & Fuzzy Systems 8(2), 83-98.",
-      "doi": null,
+      "doi": "10.1007/978-3-540-24687-9_65",
       "url": null,
       "notes": [
         "The paper prints C1 = 0.6256. Its own matrix, rule and starting values give 0.6279, and its other seven values to the precision printed, so C1 is not checked against the printed value; the exact fixed point is checked instead.",
@@ -5568,8 +5568,8 @@
       "question": "How much does each kind of test move belief in a causal link?",
       "summary": "Van Evera's straw-in-the-wind, hoop, smoking-gun and doubly decisive tests, read as likelihood ratios as Bennett sets out. Each link starts at even odds; passing or failing its test must give the exact posterior, and each test must be classified as its type.",
       "citation": "Van Evera, S. (1997). Guide to Methods for Students of Political Science. Cornell University Press (the four tests); Bennett, A. (2015). Disciplining our conjectures: systematizing process tracing with Bayesian analysis. In Bennett & Checkel (eds), Process Tracing, Cambridge University Press (the Bayesian reading).",
-      "doi": null,
-      "url": null,
+      "doi": "10.7591/9780801454455",
+      "url": "https://doi.org/10.1017/CBO9781139858472.015",
       "notes": [
         "The tests' probabilities are illustrative, chosen to fall in each of Van Evera's four corners.",
         "NOT YET CHECKED AGAINST THE SOURCE: the test typology and its Bayesian reading are as commonly stated; compare with Van Evera (1997) and Bennett (2015)."
