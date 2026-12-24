@@ -158,15 +158,15 @@
 </head>
 <body>
 <div class="layout has-toc">
-<nav class="toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#summary">Summary</a><ol><li><a href="#model-structure">Model Structure</a></li></ol></li><li><a href="#the-model">The model</a><ol><li><a href="#diagram">Diagram</a></li></ol></li><li><a href="#what-the-analysis-shows">What the analysis shows</a><ol><li><a href="#results">Results</a></li></ol></li><li><a href="#how-confident-we-are">How confident we are</a><ol><li><a href="#model-testing">Model testing</a></li><li><a href="#what-the-person-reviewed">What the person reviewed</a></li></ol></li><li><a href="#technical-appendix">Technical appendix</a><ol><li><a href="#methods-and-foundations">Methods and foundations</a></li><li><a href="#edges">Edges</a></li><li><a href="#nodes">Nodes</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#references">References</a></li></ol></li></ol></nav>
+<nav class="toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#summary">Summary</a><ol><li><a href="#model-structure">Model Structure</a></li></ol></li><li><a href="#the-model">The model</a><ol><li><a href="#diagram">Diagram</a></li></ol></li><li><a href="#what-the-analysis-shows">What the analysis shows</a><ol><li><a href="#results">Results</a></li></ol></li><li><a href="#how-confident-we-are">How confident we are</a><ol><li><a href="#model-testing">Model testing</a></li><li><a href="#what-the-person-reviewed">What the person reviewed</a></li></ol></li><li><a href="#technical-appendix">Technical appendix</a><ol><li><a href="#methods-and-foundations">Methods and foundations</a></li><li><a href="#results-for-the-modeller">Results for the modeller</a></li><li><a href="#edges">Edges</a></li><li><a href="#nodes">Nodes</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#references">References</a></li></ol></li></ol></nav>
 <main>
 
 <article id="report">
 <h1>Manning's formula for open-channel flow</h1>
 <p>This model addresses the modelling question: &quot;How much water does this channel carry?&quot;</p>
 <p><strong>Background.</strong> Manning's (1891) formula for uniform flow in an open channel, in SI units V = R^(2/3) S^(1/2) / n, with R the hydraulic radius (flow area over wetted perimeter), S the bed slope and n Manning's roughness coefficient; the discharge is the velocity times the flow area. A rectangular channel 8 m wide, flowing 1.2 m deep on a slope of 0.001, with n = 0.035 (a natural stream with some weeds and stones).</p>
-<p><em>Last updated 23 Dec 2026, 20:59 UTC</em></p>
-<details class="toc-inline" id="contents"><summary>Contents</summary><nav aria-label="Contents"><ol><li><a href="#summary">Summary</a><ol><li><a href="#model-structure">Model Structure</a></li></ol></li><li><a href="#the-model">The model</a><ol><li><a href="#diagram">Diagram</a></li></ol></li><li><a href="#what-the-analysis-shows">What the analysis shows</a><ol><li><a href="#results">Results</a></li></ol></li><li><a href="#how-confident-we-are">How confident we are</a><ol><li><a href="#model-testing">Model testing</a></li><li><a href="#what-the-person-reviewed">What the person reviewed</a></li></ol></li><li><a href="#technical-appendix">Technical appendix</a><ol><li><a href="#methods-and-foundations">Methods and foundations</a></li><li><a href="#edges">Edges</a></li><li><a href="#nodes">Nodes</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#references">References</a></li></ol></li></ol></nav></details>
+<p><em>Last updated 24 Dec 2026, 05:51 UTC</em></p>
+<details class="toc-inline" id="contents"><summary>Contents</summary><nav aria-label="Contents"><ol><li><a href="#summary">Summary</a><ol><li><a href="#model-structure">Model Structure</a></li></ol></li><li><a href="#the-model">The model</a><ol><li><a href="#diagram">Diagram</a></li></ol></li><li><a href="#what-the-analysis-shows">What the analysis shows</a><ol><li><a href="#results">Results</a></li></ol></li><li><a href="#how-confident-we-are">How confident we are</a><ol><li><a href="#model-testing">Model testing</a></li><li><a href="#what-the-person-reviewed">What the person reviewed</a></li></ol></li><li><a href="#technical-appendix">Technical appendix</a><ol><li><a href="#methods-and-foundations">Methods and foundations</a></li><li><a href="#results-for-the-modeller">Results for the modeller</a></li><li><a href="#edges">Edges</a></li><li><a href="#nodes">Nodes</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#references">References</a></li></ol></li></ol></nav></details>
 <h2 id="summary">Summary</h2>
 <h3 id="model-structure">Model Structure</h3>
 <p>The model comprises 8 entities and 10 relationships (8 variables). It is supported by 10 evidence links and 1 reference.</p>
@@ -178,10 +178,92 @@
 <p class="to-contents"><a href="#contents">↑ Contents</a></p>
 <h2 id="what-the-analysis-shows">What the analysis shows</h2>
 <h3 id="results">Results</h3>
-<p>The latest run of each analysis on this model, by the kind of analysis. Every value a run changed or sampled is listed with where it came from.</p>
+<p>The latest run of each analysis on this model, by the kind of analysis, each said in words; the figures behind it are kept for the modeller.</p>
 <h4>Base-case analysis</h4>
 <h5>Equation model: results</h5>
-<p><em>Run 2026-12-23 20:59 UTC.</em></p>
+<p>At the model's own values, Discharge is about 8.2 m³/s.</p>
+<p class="to-contents"><a href="#contents">↑ Contents</a></p>
+<h2 id="how-confident-we-are">How confident we are</h2>
+<h3 id="model-testing">Model testing</h3>
+<p>2 tests: 2 passed.</p>
+<h4>Comparison tests</h4>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Criterion</th>
+<th>Set by</th>
+<th>Written</th>
+<th>Outcome</th>
+<th>What was found</th>
+<th>Last run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Velocity (m/s)</td>
+<td>Velocity (m/s): 0.856559 (within 8.56559e-10), as the library model's source gives</td>
+<td>the library (latris-examples loaded the model)</td>
+<td>after results were recorded</td>
+<td><strong>passed</strong></td>
+<td>It is 0.856559; the source gives 0.856559 (within 8.56559e-10).</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td>Discharge (m³/s)</td>
+<td>Discharge (m³/s): 8.22297 (within 8.22297e-09), as the library model's source gives</td>
+<td>the library (latris-examples loaded the model)</td>
+<td>after results were recorded</td>
+<td><strong>passed</strong></td>
+<td>It is 8.22297; the source gives 8.22297 (within 8.22297e-09).</td>
+<td>2026-12-24</td>
+</tr>
+</tbody>
+</table>
+<h4>What was not tested</h4>
+<ul>
+<li><strong>Verification</strong> (every equation is dimensionally consistent; each recorded result comes out the same when run again): none. Latris makes these checks itself when the tests are run; they have not been run.</li>
+<li><strong>Behaviour tests</strong> (against what a person says it must do, with no data): none.</li>
+<li><strong>Tests against outcomes</strong> (against an outcome that has not happened yet): none.</li>
+<li>Tests against data: none can apply to this model (Equation Model).</li>
+<li>Discharge (the model's outcome): no test reads it.</li>
+</ul>
+<p>People's judgement of the model is recorded apart from its tests: 0 open challenges and 0 sign-offs.</p>
+<h4>What is recorded about each test</h4>
+<p><strong>Velocity (m/s)</strong> (imported)</p>
+<ul>
+<li>Why: V = R^(2/3) S^(1/2) / n with R = A / P, A = 8 × 1.2 m², P = 8 + 2 × 1.2 m.</li>
+</ul>
+<p><strong>Discharge (m³/s)</strong> (imported)</p>
+<ul>
+<li>Why: Q = V A.</li>
+</ul>
+<h3 id="what-the-person-reviewed">What the person reviewed</h3>
+<p><em>An AI built this model, stopping at each phase to check with the person who asked for it. This is what they said — their words as relayed, not a sign-off — and where the AI carried on without them.</em></p>
+<ul>
+<li><strong>Framing — the decision, the reader, the expected answer:</strong> not asked yet.</li>
+<li><strong>Structure — what's in the map, and what can be changed:</strong> not asked yet.</li>
+<li><strong>Values — the estimates the answer depends on most:</strong> not asked yet.</li>
+<li><strong>Surprise — the result against what was expected:</strong> not reached.</li>
+<li><strong>Testing — what failed, and the tests nobody had confirmed:</strong> not reached.</li>
+<li><strong>Audience — who the report is written for:</strong> not asked yet.</li>
+</ul>
+<p class="to-contents"><a href="#contents">↑ Contents</a></p>
+<h2 id="technical-appendix">Technical appendix</h2>
+<details class="appendix"><summary>
+<h3 id="methods-and-foundations">Methods and foundations</h3>
+</summary>
+<p><em>Established methods this model relies on, with their sources and stated limits. Latris cites a method only where it implements it — see the foundations reference for the full account.</em></p>
+<ul>
+<li><strong>Equation models: sourced formulas with dimensional analysis</strong> — evaluating formulas in dependency order with every value carrying its units, so a dimensionally inconsistent formula is refused; comparing named scenarios; one-at-a-time sweeps of an input with the elasticity at the reference value; and Monte Carlo propagation of the stated ranges through the formulas, with rank correlations for what drives the spread and the share of the runs that meet a stated threshold (Buckingham (1914), &quot;On Physically Similar Systems&quot;, <em>Physical Review</em> 4(4); Bridgman (1922), <em>Dimensional Analysis</em>; Saltelli et al. (2008), <em>Global Sensitivity Analysis: The Primer</em>, ch. 1-2; JCGM 101:2008, <em>Propagation of distributions using a Monte Carlo method</em>). Limit: Explicit formulas only: a circular set is refused, not solved, and there are no lookup tables or time-varying inputs. Dimensional consistency does not make a formula right, and an empirical formula is only as good as its source: values outside a stated valid range are reported, not corrected. Sweeps move one input at a time and miss interactions; Monte Carlo samples the ranges independently.</li>
+<li><strong>Source-vs-claim checking with a verification audit trail</strong> — recording whether a cited source supports the claim, who checked, which part of the source was read, and keeping sources for and against together on contested links (practice after Bradford Hill (1965) and GRADE (Guyatt et al. 2008); argumentation vocabulary from Toulmin (1958) — inspiration, not implemented criteria). Limit: Does not score claims against the Bradford Hill criteria and does not assign GRADE ratings; a check is only as good as the stored source text.</li>
+</ul>
+</details>
+<details class="appendix"><summary>
+<h3 id="results-for-the-modeller">Results for the modeller</h3>
+</summary>
+<h4>Equation model: results</h4>
+<p><em>Run 2026-12-24 05:51 UTC.</em></p>
 <p>Discharge = 8.223 m³/s at the reference values.</p>
 <table>
 <thead>
@@ -252,82 +334,6 @@
 </tr>
 </tbody>
 </table>
-<p class="to-contents"><a href="#contents">↑ Contents</a></p>
-<h2 id="how-confident-we-are">How confident we are</h2>
-<h3 id="model-testing">Model testing</h3>
-<p>2 tests: 2 passed.</p>
-<h4>Comparison tests</h4>
-<table>
-<thead>
-<tr>
-<th>Test</th>
-<th>Criterion</th>
-<th>Set by</th>
-<th>Written</th>
-<th>Outcome</th>
-<th>What was found</th>
-<th>Last run</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Velocity (m/s)</td>
-<td>Velocity (m/s): 0.856559 (within 8.56559e-10), as the library model's source gives</td>
-<td>the library (latris-examples loaded the model)</td>
-<td>after results were recorded</td>
-<td><strong>passed</strong></td>
-<td>It is 0.856559; the source gives 0.856559 (within 8.56559e-10).</td>
-<td>2026-12-23</td>
-</tr>
-<tr>
-<td>Discharge (m³/s)</td>
-<td>Discharge (m³/s): 8.22297 (within 8.22297e-09), as the library model's source gives</td>
-<td>the library (latris-examples loaded the model)</td>
-<td>after results were recorded</td>
-<td><strong>passed</strong></td>
-<td>It is 8.22297; the source gives 8.22297 (within 8.22297e-09).</td>
-<td>2026-12-23</td>
-</tr>
-</tbody>
-</table>
-<h4>What was not tested</h4>
-<ul>
-<li><strong>Verification</strong> (every equation is dimensionally consistent; each recorded result comes out the same when run again): none. Latris makes these checks itself when the tests are run; they have not been run.</li>
-<li><strong>Behaviour tests</strong> (against what a person says it must do, with no data): none.</li>
-<li><strong>Tests against outcomes</strong> (against an outcome that has not happened yet): none.</li>
-<li>Tests against data: none can apply to this model (Equation Model).</li>
-<li>Discharge (the model's outcome): no test reads it.</li>
-</ul>
-<p>People's judgement of the model is recorded apart from its tests: 0 open challenges and 0 sign-offs.</p>
-<h4>What is recorded about each test</h4>
-<p><strong>Velocity (m/s)</strong> (imported)</p>
-<ul>
-<li>Why: V = R^(2/3) S^(1/2) / n with R = A / P, A = 8 × 1.2 m², P = 8 + 2 × 1.2 m.</li>
-</ul>
-<p><strong>Discharge (m³/s)</strong> (imported)</p>
-<ul>
-<li>Why: Q = V A.</li>
-</ul>
-<h3 id="what-the-person-reviewed">What the person reviewed</h3>
-<p><em>An AI built this model, stopping at each phase to check with the person who asked for it. This is what they said — their words as relayed, not a sign-off — and where the AI carried on without them.</em></p>
-<ul>
-<li><strong>Framing — the decision, the reader, the expected answer:</strong> not asked yet.</li>
-<li><strong>Structure — what's in the map, and what can be changed:</strong> not asked yet.</li>
-<li><strong>Values — the estimates the answer depends on most:</strong> not asked yet.</li>
-<li><strong>Surprise — the result against what was expected:</strong> not reached.</li>
-<li><strong>Testing — what failed, and the tests nobody had confirmed:</strong> not reached.</li>
-<li><strong>Audience — who the report is written for:</strong> not asked yet.</li>
-</ul>
-<p class="to-contents"><a href="#contents">↑ Contents</a></p>
-<h2 id="technical-appendix">Technical appendix</h2>
-<details class="appendix"><summary>
-<h3 id="methods-and-foundations">Methods and foundations</h3>
-</summary>
-<p><em>Established methods this model relies on, with their sources and stated limits. Latris cites a method only where it implements it — see the foundations reference for the full account.</em></p>
-<ul>
-<li><strong>Equation models: sourced formulas with dimensional analysis</strong> — evaluating formulas in dependency order with every value carrying its units, so a dimensionally inconsistent formula is refused; comparing named scenarios; one-at-a-time sweeps of an input with the elasticity at the reference value; and Monte Carlo propagation of the stated ranges through the formulas, with rank correlations for what drives the spread and the share of the runs that meet a stated threshold (Buckingham (1914), &quot;On Physically Similar Systems&quot;, <em>Physical Review</em> 4(4); Bridgman (1922), <em>Dimensional Analysis</em>; Saltelli et al. (2008), <em>Global Sensitivity Analysis: The Primer</em>, ch. 1-2; JCGM 101:2008, <em>Propagation of distributions using a Monte Carlo method</em>). Limit: Explicit formulas only: a circular set is refused, not solved, and there are no lookup tables or time-varying inputs. Dimensional consistency does not make a formula right, and an empirical formula is only as good as its source: values outside a stated valid range are reported, not corrected. Sweeps move one input at a time and miss interactions; Monte Carlo samples the ranges independently.</li>
-<li><strong>Source-vs-claim checking with a verification audit trail</strong> — recording whether a cited source supports the claim, who checked, which part of the source was read, and keeping sources for and against together on contested links (practice after Bradford Hill (1965) and GRADE (Guyatt et al. 2008); argumentation vocabulary from Toulmin (1958) — inspiration, not implemented criteria). Limit: Does not score claims against the Bradford Hill criteria and does not assign GRADE ratings; a check is only as good as the stored source text.</li>
-</ul>
 </details>
 <details class="appendix"><summary>
 <h3 id="edges">Edges</h3>
