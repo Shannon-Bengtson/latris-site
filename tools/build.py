@@ -62,6 +62,7 @@ PAGES = {
     "/": "index.html",
     "/how-it-works/": "how-it-works/index.html",
     "/formalisms/": "formalisms/index.html",
+    "/data/": "data/index.html",
     "/ai/": "ai/index.html",
     "/examples/": "examples/index.html",
     "/library/": "library/index.html",
@@ -88,6 +89,7 @@ PAGES = {
 NAV = [
     ("How it works", "/how-it-works/"),
     ("Models", "/formalisms/"),
+    ("Data", "/data/"),
     ("Science", "/methods/"),
     ("Use with AI", "/ai/"),
     ("Deploy", "/deploy/"),
@@ -101,6 +103,7 @@ FOOTER_COLS = [
     ("Product", [
         ("How it works", "/how-it-works/"),
         ("Which model?", "/formalisms/"),
+        ("Preparing data", "/data/"),
         ("Scientific basis", "/methods/"),
         ("Examples", "/examples/"),
         ("Model library", "/library/"),
@@ -414,6 +417,7 @@ WEBSITE_SECTION = """## Website (for the person you're helping)
 
 - [How it works](https://latris.app/how-it-works/): the workflow, evidence on each claim, AI-proposed labelling, challenges, outputs.
 - [Which model?](https://latris.app/formalisms/): fifteen model types in seven families (systems, causal inference, evaluation, risk and safety, decisions, arguments, equations), chosen by the question each answers; what's available and what's on the roadmap.
+- [Preparing data](https://latris.app/data/): an AI writes each data step and you check what it did by its output, its checks and the record of its run; steps and recipes, templates, the data store, and what a recorded step is not.
 - [Use with AI](https://latris.app/ai/): the connector for Claude and ChatGPT, and agents driving the CLI.
 - [For reviewers](https://latris.app/for-reviewers/): what a decision owner or reviewer can check; review packs.
 - [Deploy a model](https://latris.app/deploy/): how a model built by an analyst or a scientist is run from a developer's pipeline without being rewritten; who does what.

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data in Latris: an AI writes the steps, you check what they did</title>
+  <meta name="description" content="Prepare data for a model in Latris: an AI can write each step, and you check what it did by its output, its checks and its record, without reading the code. The code is always there to read." />
+  <link rel="canonical" href="https://latris.app/data/" />
+  <meta property="og:site_name" content="Latris" />
+  <meta property="og:title" content="An AI writes the data steps. You check what they did." />
+  <meta property="og:description" content="Each step's output, its checks and the record of its run, so you can stand behind the data a model rests on without reading the code." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://latris.app/data/" />
+  <meta property="og:image" content="https://latris.app/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- @head:start -->
+  <script>document.documentElement.classList.add('js')</script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f91a76ef1e8144e9bbbbe3bd2412cd1a"}'></script><!-- End Cloudflare Web Analytics -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.png" />
+  <meta name="theme-color" content="#f4f1eb" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css?v=8f2822c5c3" />
+  <script src="/assets/site.js?v=18e2c2c135" defer></script>
+  <!-- @head:end -->
+</head>
+<body>
+  <!-- @header:start -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Latris home">
+        <img src="/latris-wordmark.svg" alt="Latris" width="85" height="26" />
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/formalisms/">Models</a>
+        <a href="/data/" aria-current="page">Data</a>
+        <a href="/methods/">Science</a>
+        <a href="/ai/">Use with AI</a>
+        <a href="/deploy/">Deploy</a>
+        <a href="/examples/">Examples</a>
+        <a href="/library/">Library</a>
+        <a href="/open-source/">Open source</a>
+        <a href="/about/">About</a>
+        <a class="btn-nav" href="https://app.latris.app/">Open Latris</a>
+      </nav>
+    </div>
+  </header>
+  <!-- @header:end -->
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Data</p>
+        <h1>An AI writes each data step. You check what it did.</h1>
+        <p class="lead">
+          Preparing data for a model is a chain of small steps: fix the
+          dates, fill the gaps, join the tables. In Latris an AI can write
+          each one, and you check it by what it produced, the checks it
+          passed and the record of its run, without reading the code. The
+          code is always there to read.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#example">See an example →</a>
+          <a class="btn btn-ghost" href="/open-source/">Install the library</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Who it is for ── -->
+    <section class="band" id="for">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">Who it is for</p>
+          <h2 class="reveal">You had an AI prepare the data. Now you have to stand behind it.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            You may not read Python, and you shouldn't have to take the
+            AI's word for what its code does. So each step can be judged by
+            how it behaves: what came out, what changed, which checks held,
+            and what ran on what.
+          </p>
+          <p>
+            At this stage the AI is an agent driving the <code>latris</code>
+            command line, such as Claude Code. It reads the same numbers you
+            do, so it can see what its own step did and fix it. A step an AI
+            agent adds or changes is marked as AI-proposed.
+            <a href="/ai/">Latris with AI</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Steps and recipes ── -->
+    <section class="band" id="recipes">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">Steps and recipes</p>
+          <h2 class="reveal">Plain Python functions, wired into a recipe.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            A <strong>dataset</strong> is a file registered with the
+            project. A <strong>step</strong> is a plain Python function in
+            the project: data comes in as its arguments, its settings are
+            named, and what it returns is its output. It uses nothing of
+            Latris, so the file runs without it.
+          </p>
+          <p>
+            A <strong>recipe</strong> wires steps together: which dataset
+            or earlier step each one reads, its settings, and which results
+            are the recipe's outputs. Latris runs the steps an output needs,
+            in order, and records each.
+          </p>
+          <figure style="margin:8px 0 0">
+            <svg viewBox="0 0 640 150" role="img" aria-labelledby="recipe-title" style="width:100%;height:auto;display:block">
+              <title id="recipe-title">Two datasets feed a chain of steps; the last steps are the recipe's outputs.</title>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0L10 5L0 10z" fill="#6a7a72" />
+                </marker>
+              </defs>
+              <g font-family="DM Sans, sans-serif" font-size="14" text-anchor="middle">
+                <rect x="4" y="18" width="120" height="40" rx="8" fill="#fff" stroke="#6a7a72" />
+                <text x="64" y="43" fill="#1c2420">dataset</text>
+                <rect x="4" y="92" width="120" height="40" rx="8" fill="#fff" stroke="#6a7a72" />
+                <text x="64" y="117" fill="#1c2420">dataset</text>
+                <rect x="180" y="18" width="110" height="40" rx="8" fill="#e6efec" stroke="#2a6b5e" />
+                <text x="235" y="43" fill="#1f5045">step</text>
+                <rect x="346" y="55" width="110" height="40" rx="8" fill="#e6efec" stroke="#2a6b5e" />
+                <text x="401" y="80" fill="#1f5045">step</text>
+                <rect x="512" y="18" width="124" height="40" rx="8" fill="#2a6b5e" />
+                <text x="574" y="43" fill="#fff">output</text>
+                <rect x="512" y="92" width="124" height="40" rx="8" fill="#2a6b5e" />
+                <text x="574" y="117" fill="#fff">output</text>
+              </g>
+              <g stroke="#6a7a72" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+                <path d="M124 38H178" />
+                <path d="M290 38C320 38 318 70 344 72" />
+                <path d="M124 112C240 112 300 88 344 80" />
+                <path d="M456 72C484 72 484 40 510 38" />
+                <path d="M456 80C484 80 484 110 510 112" />
+              </g>
+            </svg>
+            <figcaption class="note-p" style="margin-top:8px">Data comes in at the top as datasets, passes through the steps, and leaves as the recipe's outputs.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Seeing a step ── -->
+    <section class="band" id="view">
+      <div class="wrap">
+        <p class="eyebrow reveal">Seeing a step</p>
+        <h2 class="sec-h reveal">What came out, and what changed.</h2>
+        <p class="sec-p reveal">
+          For each step, <code>latris data view</code> shows the output
+          beside the table it read, from the record of its newest
+          successful run. It runs nothing.
+        </p>
+        <div class="points" style="margin-top:28px">
+          <div class="point reveal">
+            <div class="dot"><span style="background:#2a6b5e"></span></div>
+            <h3>The output</h3>
+            <p>Its rows and columns, and each column's type, missing
+              values, range, mean and spread. Charts of a column, the input
+              and the output on the same bins, come from
+              <code>latris data chart</code>.</p>
+          </div>
+          <div class="point reveal" style="transition-delay:.09s">
+            <div class="dot"><span style="background:#3d8b7a"></span></div>
+            <h3>What changed</h3>
+            <p>Where the step says which columns identify a row (its key),
+              the view matches input rows to output rows: rows added and
+              removed, cells changed, and the largest changes first. With
+              no match it shows the two side by side, and doesn't call it a
+              change.</p>
+          </div>
+          <div class="point reveal" style="transition-delay:.18s">
+            <div class="dot"><span style="background:#c9845e"></span></div>
+            <h3>Exact or sampled, and said</h3>
+            <p>Counts, statistics and the list of changes are over every
+              row. Only the rows printed are a sample, and they are labelled
+              so, so a rare change isn't hidden by the sample.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Checks, and what a step read ── -->
+    <section class="band" id="checks">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">Checks</p>
+          <h2 class="reveal">Conditions every run must meet, and a step that reads only what it is handed.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            <strong>A check</strong> is a condition on every run's output:
+            nothing became missing, no rows were lost, the key is unique,
+            the columns are there, the values are in range. A step lists its
+            checks in the recipe, a built-in one by name with its settings
+            or a function of the project's own, and each run records each
+            result. A failed check stops the output being used: the steps
+            after it don't run until the step or the check changes.
+          </p>
+          <p>
+            <strong>A step reads only what it is handed.</strong> Data comes
+            in at the top of a recipe and reaches a step as an argument.
+            When the runner sees a step open a file it wasn't given, connect
+            to the network or start a process, it stops the step on that
+            call and says what to do instead.
+          </p>
+          <p>
+            The runner doesn't see every read: one made through a compiled
+            library, or inside a process the step started, can get past it.
+            So the record says what was <em>observed</em>, and that it
+            cannot see everything. It is evidence, not a guarantee, and not
+            a security boundary.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── The record ── -->
+    <section class="band" id="record">
+      <div class="wrap">
+        <p class="eyebrow reveal">The record</p>
+        <h2 class="sec-h reveal">Which code ran on which data, with which settings, where.</h2>
+        <p class="sec-p reveal">
+          Every run of a step appends a record to the project, committed
+          with it. It names four things, each by a fingerprint, and a
+          stored result is reused only when all four match.
+        </p>
+        <div class="cards reveal">
+          <div class="card">
+            <p class="who">Data</p>
+            <h3>Its inputs and its output</h3>
+            <p>Each table by a fingerprint of its columns, types and
+              values, so a change to what a step is handed makes it run
+              again, as a change to any of the other three does.</p>
+          </div>
+          <div class="card">
+            <p class="who">Settings</p>
+            <h3>Exactly as given</h3>
+            <p>The step's settings, and the checks it lists with theirs.</p>
+          </div>
+          <div class="card">
+            <p class="who">Code</p>
+            <h3>The step and what it imports</h3>
+            <p>The step's file and every project file it imports, and
+              whether any of them differed from the project's last
+              save.</p>
+          </div>
+          <div class="card">
+            <p class="who">Environment</p>
+            <h3>Where it ran</h3>
+            <p>The Python version, the platform, and every installed
+              package with its version.</p>
+          </div>
+        </div>
+        <p class="note-p reveal">
+          The record also says whether each check held, what the runner
+          observed, who ran it and for how long, and why a run failed when
+          it did. What the fingerprints don't cover, such as code loaded
+          while the step runs, is written in the record in words.
+        </p>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Templates ── -->
+    <section class="band" id="templates">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">Step templates</p>
+          <h2 class="reveal">Common table operations, without writing code.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            Latris ships starter steps for the operations most tables need:
+            renaming, changing a column's type, filtering, sorting,
+            removing duplicates, filling gaps, lags and differences within
+            each group, rolling statistics, reshaping, and hand edits that
+            find a row by its key and carry the reason for the change.
+          </p>
+          <p>
+            Each says every choice it makes in its own text, and refuses a
+            wrong or missing setting, saying what to give. Using one copies
+            it into the project, so the project holds every line it runs and
+            a later Latris can't change it underneath. The record then says
+            whether the copy is the template unmodified, or edited, and how.
+          </p>
+          <p><code>latris data template list</code> lists them, and
+            <code>latris data template show</code> shows one's settings.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Where the data lives ── -->
+    <section class="band" id="store">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">Where the data lives</p>
+          <h2 class="reveal">In a store beside the project, never in git.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            Git holds what a person wrote or decided: the recipe, the steps'
+            code, each dataset's registration and the records of each run.
+            The data itself is kept in a store beside the project, outside
+            git, each file named by the fingerprint of its content, so the
+            same bytes are kept once and a name can't point at changed
+            bytes.
+          </p>
+          <p>
+            A remote is optional: a folder, or a place a filesystem library
+            can reach. <code>latris data push</code> and
+            <code>latris data pull</code> copy the files the project's
+            current save refers to, each checked against its fingerprint as
+            it arrives. A project cloned without its data still opens and
+            reports; only a run that needs missing data stops, saying what
+            is missing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── What a record is not ── -->
+    <section class="band" id="not">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">What a recorded step is not</p>
+          <h2 class="reveal">Recorded is not correct, and not reproducible.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            A recorded step is captured and reviewable: which code ran, on
+            which data, with which settings, in which environment, producing
+            what. It is not thereby correct, and not thereby reproducible.
+            Latris claims what the record supports and no more, and it never
+            calls data validated.
+          </p>
+          <p>
+            <strong>Not correct.</strong> A step can do something other than
+            what its description says, and its record would still be
+            complete. Summary statistics can look right while the meaning is
+            wrong: a mean can stay where it should with many values off. A
+            step's text is a description, not a contract.
+          </p>
+          <p>
+            <strong>Not reproducible.</strong> Another machine, with other
+            versions of the libraries, may give numbers that differ in the
+            last places. Two results are the same when their fingerprints
+            match, and close when the values agree within a stated
+            tolerance; matching on another machine is reported when it
+            happens, never promised.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Example ── -->
+    <section class="band" id="example">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">On the command line</p>
+          <h2 class="reveal">Two steps, from templates.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            Daily river flow at two stations, read as text from a CSV, with
+            a day missing at each. The first step reads the dates as dates;
+            the second fills each gap with the station's previous day.
+          </p>
+<div class="prose"><pre><code>latris data add flow.csv --name flow
+latris data recipe new daily
+latris data recipe add-dataset daily flow
+latris data step add daily dated --template cast_column --input table=flow --set column=date --set to=date --key station --key date
+latris data step add daily filled --template fill_missing --input table=dated --set column=flow --set order=date --set by=station --set method=forward --set every=1D --key station --key date
+latris data recipe output daily filled
+latris data run daily</code></pre></div>
+<div class="prose"><pre><code>$ latris data view daily filled
+  …
+What changed (every row): 8 rows before, 8 after · 0 added · 0 removed · 2 of 8 cells
+changed
+┏━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━┓
+┃ station ┃ date                ┃ Column ┃ Before ┃ After ┃ Difference ┃
+┡━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━┩
+│ A       │ 2024-01-03T00:00:00 │ flow   │ —      │ 3.9   │ —          │
+│ B       │ 2024-01-04T00:00:00 │ flow   │ —      │ 7.4   │ —          │
+└─────────┴─────────────────────┴────────┴────────┴───────┴────────────┘
+  …</code></pre></div>
+          <p>
+            Two cells changed, both where a value was missing (a dash), and
+            nothing else. Run the recipe again with nothing changed and both steps
+            are reused, each saying so. The record of every run is in
+            <code>data/runs.jsonl</code>, committed with the project.
+          </p>
+          <p>
+            The engine is <a href="/open-source/">open source</a>. To have
+            an AI agent do this for you, see <a href="/ai/">Use with AI</a>;
+            to see what a reviewer can check, <a href="/for-reviewers/">For reviewers</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2>Let the AI write the steps. Keep the judgement.</h2>
+        <p>
+          Install the library, register a file, and have your agent build
+          the recipe a step at a time, looking at each before the next.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/open-source/">Get started →</a>
+          <a class="btn btn-ghost" href="/ai/">Use with AI</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- @footer:start -->
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <img src="/latris-wordmark.svg" alt="Latris" width="72" height="22" />
+        <p>Models that show their evidence.</p>
+        <p>© 2026 Latris · Made in Australia</p>
+      </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/how-it-works/">How it works</a></li>
+            <li><a href="/formalisms/">Which model?</a></li>
+            <li><a href="/data/" aria-current="page">Preparing data</a></li>
+            <li><a href="/methods/">Scientific basis</a></li>
+            <li><a href="/examples/">Examples</a></li>
+            <li><a href="/library/">Model library</a></li>
+            <li><a href="/for-reviewers/">For reviewers</a></li>
+            <li><a href="/deploy/">Deploy a model</a></li>
+            <li><a href="/ai/">Use with AI</a></li>
+            <li><a href="https://app.latris.app/">Open Latris</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open source</h2>
+          <ul>
+            <li><a href="/open-source/">Library and CLI</a></li>
+            <li><a href="/open-source/pipelines/">Use in a pipeline</a></li>
+            <li><a href="/methods/reference/">Methods reference</a></li>
+            <li><a href="/changelog/">Changelog</a></li>
+            <li><a href="https://github.com/Shannon-Bengtson/latris">GitHub</a></li>
+            <li><a href="https://pypi.org/project/latris/">PyPI</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Latris</h2>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/about/#contact">Contact</a></li>
+            <li><a href="/support/">Support</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
+          </ul>
+        </div>
+    </div>
+  </footer>
+  <!-- @footer:end -->
+</body>
+</html>
