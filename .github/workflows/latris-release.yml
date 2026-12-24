@@ -73,6 +73,7 @@ jobs:
           # up to ten minutes (six tries, three minutes, wasn't enough for 0.31.0).
           for try in $(seq 1 20); do
             pip install "latris==${VERSION}" markdown && exit 0
+            [ "$try" -lt 20 ] || break
             echo "Install failed (try ${try} of 20); trying again in 30 seconds."
             sleep 30
           done
