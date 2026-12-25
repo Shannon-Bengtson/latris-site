@@ -18,6 +18,22 @@
       }
     },
     {
+      "slug": "basin-plan-argmap",
+      "title": "The Basin Plan Review 2026: what each side's case rests on",
+      "domain": "Environment / policy",
+      "formalisms": [
+        "argument_map"
+      ],
+      "summary": "An argument map of both cases on the Review's move from further water recovery to other measures: the Murray\u2013Darling Basin Authority's reasons and South Australia's objections, each claim and each link quoted from a public primary document, with the disagreements of fact marked apart from those of value. It maps both cases and recommends neither.",
+      "question": "What does each side's case on the 2026 Murray\u2013Darling Basin Plan Review's direction rest on, and where do the two sides actually disagree?",
+      "featured": false,
+      "artifacts": {
+        "report": "basin-plan-argmap/report.html",
+        "explorer": "basin-plan-argmap/explorer.html",
+        "story": "basin-plan-argmap/story.html"
+      }
+    },
+    {
       "slug": "cooling-ft",
       "title": "Loss of cooling at the data centre",
       "domain": "Engineering",

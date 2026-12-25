@@ -165,7 +165,7 @@
 <h1>A smoldering wire in a lunar base (NASA's PRA Procedures Guide event tree)</h1>
 <p>This model addresses the modelling question: &quot;After a wire smolders in a crewed lunar base, how often are the crew or the mission lost?&quot;</p>
 <p><strong>Background.</strong> The smoldering-wire event tree of the lunar base example in NASA's PRA Procedures Guide (second edition 2011, Appendix D.1, Figure D-9): a wire smolders in a crewed lunar base, giving off toxic gases and perhaps causing short circuits; six questions decide whether the base carries on, the mission is lost or the crew are lost. The guide quantifies it with SAPHIRE and prints the inputs and the cut sets (Tables D-5, D-7, D-8 and D-10). Each heading's probability here is the sum of the failures the cut sets name for it.</p>
-<p><em>Last updated 24 Dec 2026, 05:51 UTC</em></p>
+<p><em>Last updated 25 Dec 2026, 02:30 UTC</em></p>
 <details class="toc-inline" id="contents"><summary>Contents</summary><nav aria-label="Contents"><ol><li><a href="#summary">Summary</a><ol><li><a href="#model-structure">Model Structure</a></li></ol></li><li><a href="#the-model">The model</a><ol><li><a href="#diagram">Diagram</a></li></ol></li><li><a href="#what-the-analysis-shows">What the analysis shows</a><ol><li><a href="#results">Results</a></li></ol></li><li><a href="#how-confident-we-are">How confident we are</a><ol><li><a href="#model-testing">Model testing</a></li><li><a href="#what-the-person-reviewed">What the person reviewed</a></li></ol></li><li><a href="#technical-appendix">Technical appendix</a><ol><li><a href="#methods-and-foundations">Methods and foundations</a></li><li><a href="#probability-words">Probability words</a></li><li><a href="#results-for-the-modeller">Results for the modeller</a></li><li><a href="#edges">Edges</a></li><li><a href="#nodes">Nodes</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#references">References</a></li></ol></li></ol></nav></details>
 <h2 id="summary">Summary</h2>
 <h3 id="model-structure">Model Structure</h3>
@@ -208,7 +208,7 @@
 <td>after results were recorded</td>
 <td><strong>passed</strong></td>
 <td>It is 0.01; the source gives 0.01 (within 5e-06).</td>
-<td>2026-12-24</td>
+<td>2026-12-25</td>
 </tr>
 <tr>
 <td>Loss of crew after a smoldering wire: 1.12x10^-2 a year</td>
@@ -217,7 +217,7 @@
 <td>after results were recorded</td>
 <td><strong>passed</strong></td>
 <td>It is 0.011194; the source gives 0.0112 (within 1.12e-05).</td>
-<td>2026-12-24</td>
+<td>2026-12-25</td>
 </tr>
 <tr>
 <td>Sequence 4 (toxics removed; shorts, equipment lost, crew fail to escape): 1.08x10^-3 a year</td>
@@ -226,7 +226,7 @@
 <td>after results were recorded</td>
 <td><strong>passed</strong></td>
 <td>It is 0.00108; the source gives 0.00108 (within 1.08e-12).</td>
-<td>2026-12-24</td>
+<td>2026-12-25</td>
 </tr>
 <tr>
 <td>Sequence 8: 1.08x10^-4 a year</td>
@@ -235,7 +235,7 @@
 <td>after results were recorded</td>
 <td><strong>passed</strong></td>
 <td>It is 0.000108; the source gives 0.000108 (within 1.08e-13).</td>
-<td>2026-12-24</td>
+<td>2026-12-25</td>
 </tr>
 <tr>
 <td>Sequence 12: 6x10^-6 a year</td>
@@ -244,7 +244,7 @@
 <td>after results were recorded</td>
 <td><strong>passed</strong></td>
 <td>It is 6e-06; the source gives 6e-06 (within 6e-15).</td>
-<td>2026-12-24</td>
+<td>2026-12-25</td>
 </tr>
 <tr>
 <td>Loss of mission: 0.118 a year</td>
@@ -253,7 +253,7 @@
 <td>after results were recorded</td>
 <td><strong>passed</strong></td>
 <td>It is 0.118206; the source gives 0.118206 (within 1.18206e-10).</td>
-<td>2026-12-24</td>
+<td>2026-12-25</td>
 </tr>
 <tr>
 <td>The base carries on after 93.5% of smoldering wires</td>
@@ -262,7 +262,7 @@
 <td>after results were recorded</td>
 <td><strong>passed</strong></td>
 <td>It is 0.9353; the source gives 0.9353 (within 9.353e-10).</td>
-<td>2026-12-24</td>
+<td>2026-12-25</td>
 </tr>
 <tr>
 <td>The thirteen sequences' probabilities sum to 1</td>
@@ -271,7 +271,7 @@
 <td>after results were recorded</td>
 <td><strong>passed</strong></td>
 <td>It is 1; the source gives 1 (within 1e-12).</td>
-<td>2026-12-24</td>
+<td>2026-12-25</td>
 </tr>
 </tbody>
 </table>
@@ -386,7 +386,7 @@
 <h3 id="results-for-the-modeller">Results for the modeller</h3>
 </summary>
 <h4>Event tree: sequences and end states</h4>
-<p><em>Run 2026-12-24 05:51 UTC.</em></p>
+<p><em>Run 2026-12-25 02:30 UTC.</em></p>
 <p>Smoldering wire: 6 heading(s), 13 sequence(s), 3 end state(s); per year: OK 1.87/year, Loss of mission 0.118/year, Loss of crew 0.0112/year.</p>
 <p>Initiating event Smoldering wire: 2 per year (nasa2011).</p>
 <table>
