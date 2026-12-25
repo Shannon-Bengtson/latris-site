@@ -71,6 +71,24 @@
       <article class="prose-card prose">
         <!-- @changelog:start -->
 <!-- Generated from the latris repo's git history by tools/build.py --changelog. Don't edit by hand. -->
+<h2 id="v0.32.0"><a href="https://github.com/Shannon-Bengtson/latris/commit/a80c01ba38db54e1a8f2418d699776d63021cbb0">0.32.0</a> <span class="status-pill">25 December 2026</span></h2>
+<ul>
+  <li>Worked example: the transcript regenerated from the combined batch</li>
+  <li>What is left out of a model type is left out of its checks, results and computations</li>
+  <li>Release: ask the siblings to follow only once pip can install the new version</li>
+  <li>Builders' queue: hold a task back while an open piece holds a file it names</li>
+  <li>Data store: fetch what a step reads from the remote, and keep the local store under a size limit</li>
+  <li>Report: one structure of major sections, kept when sections are chosen, and listed by export sections</li>
+  <li>Report and data trace: follow each bound factor back through its steps to its datasets</li>
+  <li>Recipes: each kind of data a step is handed or returns has one place</li>
+  <li>Reader's form of results: decision trees, Markov models, ACH and process tracing</li>
+  <li>Large tables handed to a step lazily, so only the part it uses is read</li>
+  <li>Combine consecutive steps into one, kept only when the output is identical</li>
+  <li>Bind a recipe's output to a factor: one statement of which data measures what</li>
+  <li>Grids: gridded data (NetCDF, Zarr) as a kind of dataset and step output</li>
+  <li>Rate-limit message: say how long to wait when GitHub gives no reset time</li>
+  <li>Builders' status check: 25 GitHub calls a run, not 546</li>
+</ul>
 <h2 id="v0.31.0"><a href="https://github.com/Shannon-Bengtson/latris/commit/6494a5184a9835120b141479cb42e8469b512180">0.31.0</a> <span class="status-pill">23 December 2026</span></h2>
 <ul>
   <li>Docs: a recipe's output has no address of its own; what is said about it is said about its step</li>
