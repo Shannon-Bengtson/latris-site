@@ -339,8 +339,8 @@ def changelog_html(repo: Path) -> str:
     if git("rev-parse", "--is-shallow-repository").strip() == "true":
         raise SystemExit(f"{repo} is a shallow clone; run `git -C {repo} fetch --unshallow --tags origin main` first")
 
-    # Pushing a `v*` tag is what publishes a release to PyPI, so the tags say
-    # which versions were published. A version that was bumped but never tagged
+    # latris's Publish workflow makes the `v*` tag in the run that publishes a
+    # release to PyPI, so the tags say which versions were published. A version that was bumped but never tagged
     # is marked; its changes ship in the next published version.
     tagged: dict[str, str] = {}  # commit sha -> version
     for line in git("for-each-ref", "refs/tags/v*", "--format=%(objectname) %(*objectname) %(refname:short)").splitlines():

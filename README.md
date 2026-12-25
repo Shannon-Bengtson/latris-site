@@ -88,9 +88,9 @@ The changelog has one section per version (a `Bump version to X` commit, or a
 `v*` tag with no bump commit), listing the commits that version has and no
 earlier one had. Merges, style, CI and test commits, and commits that touch
 only tests, CI or contributor notes are left out. A version with no `v*` tag
-was never published (pushing the tag is what publishes to PyPI) and is marked
-"Not published to PyPI". Run it after each release, once the `v*` tag is
-pushed (the workflow below does this for you).
+was never published (latris's Publish workflow makes the tag in the run that
+publishes to PyPI) and is marked "Not published to PyPI". Run it after each
+release, once the `v*` tag is pushed (the workflow below does this for you).
 
 After a latris release, `.github/workflows/latris-release.yml` runs all of the
 commands above against that version (`pip install latris==X`, and a full clone
