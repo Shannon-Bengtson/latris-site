@@ -68,11 +68,16 @@ jobs:
 
       - name: Install latris (the generated model-type pages read it)
         run: |
-          # PyPI's index can lag its JSON API by a minute or two.
-          for _ in 1 2 3 4 5 6; do
+          # latris's Publish asks only once pip finds the version, but PyPI's
+          # index can show it to one machine minutes before another: try for
+          # up to ten minutes (six tries, three minutes, wasn't enough for 0.31.0).
+          for try in $(seq 1 20); do
             pip install "latris==${VERSION}" markdown && exit 0
+            [ "$try" -lt 20 ] || break
+            echo "Install failed (try ${try} of 20); trying again in 30 seconds."
             sleep 30
           done
+          echo "::error::pip couldn't install latris ${VERSION} within ten minutes."
           exit 1
 
       - name: Clone latris (full history and tags, for the changelog)
