@@ -71,6 +71,27 @@
       <article class="prose-card prose">
         <!-- @changelog:start -->
 <!-- Generated from the latris repo's git history by tools/build.py --changelog. Don't edit by hand. -->
+<h2 id="v0.35.0"><a href="https://github.com/Shannon-Bengtson/latris/commit/5352d39b54a9fe9295da04c6b3d3a1ad8c47da65">0.35.0</a> <span class="status-pill">29 December 2026</span></h2>
+<ul>
+  <li>A release doesn't run its checks again on a commit that already failed them</li>
+  <li>A library model's external data is fetched again when the server is briefly busy</li>
+  <li>A refused upload names the file that was chosen, not the server's temporary file</li>
+  <li>Registering an unusual table reads it a batch at a time instead of whole</li>
+  <li>CI's Linux coverage job runs as two halves, and the health report times the slower</li>
+  <li>Help: in the app, a value can be marked as checked on its own</li>
+  <li>A Markdown report from the server makes no AI call, so it reads the same everywhere</li>
+  <li>A coverage test's check of the run's end type-checks with numpy 2.6</li>
+  <li>Agents: a builder's step-back is said on the issue even when its branch can't be deleted, and the task is offered again</li>
+  <li>Data: a large CSV column of numbers with some text is read as text, so steps can read the dataset</li>
+  <li>Help: the app's header leads with the project's areas, the pipeline inside Model</li>
+  <li>Data: grid templates for a daily climatology and the anomaly of a field from it</li>
+  <li>Data: map previews of rotated-pole and projected grids, shapes across the antimeridian, and a quick series on a long grid</li>
+  <li>Data: data step show says what kind of data the step's newest run made</li>
+  <li>AI: a prompt that proposes tests of a model type</li>
+  <li>Checking: mature review and propose check a single value, and a value's block carries its own check</li>
+  <li>Data: a Parquet file registers as a table dataset, scanned lazily from its own object</li>
+  <li>Data: one map preview format for a step's grid or shapes, carrying values not colours</li>
+</ul>
 <h2 id="v0.34.0"><a href="https://github.com/Shannon-Bengtson/latris/commit/b8f0ce7f7994ae87acf5a701697b82013ed41bd8">0.34.0</a> <span class="status-pill">28 December 2026</span></h2>
 <ul>
   <li>Worked example: transcript regenerated from the combined pieces</li>
