@@ -20,7 +20,8 @@ what is this repo's own:
   the hand-written pages (counts, a new model type's rows, links, commands),
   and the explorer example; the `latris-release / facts` status on it fails
   while `--facts` finds anything, and the workflow starts `check.yml` on the
-  branch. When `--facts` found nothing and `check.yml` passes, the workflow
+  branch (and deletes the `pull_request` run of it GitHub makes for the pull
+  request and never starts, which would end as failed). When `--facts` found nothing and `check.yml` passes, the workflow
   merges the pull request and asks for the Pages build; otherwise, or when
   the pull request is labelled `hold` or someone added a commit to it, it
   waits for a person. Two things no check covers are then looked at after

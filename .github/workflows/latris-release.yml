@@ -20,7 +20,10 @@ name: Latris release
 # `tools/build.py --facts`, lists what it finds in the PR body and sets the
 # `latris-release / facts` status on the PR's commit (failing when it found
 # anything), then starts check.yml on the branch. Fixing the pages on the
-# branch and pushing runs check.yml as usual.
+# branch and pushing runs check.yml as usual. GitHub still makes a
+# pull_request run of check.yml for the pull request, which it never starts and
+# which ends as failed when the pull request closes; this workflow cancels and
+# deletes that one run (latris-site#71), so only the runs that ran are left.
 
 on:
   repository_dispatch:
@@ -162,6 +165,41 @@ jobs:
           echo "branch=${branch}" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "facts=${n}" >> "$GITHUB_OUTPUT"
+
+      # GitHub makes a pull_request run of check.yml for the pull request just
+      # opened, but never starts it, since the event came from this workflow's
+      # own token: it lists no jobs, waits until the pull request closes, and
+      # then ends as failed (latris-site#71). Cancel it and delete it, so the
+      # pull request shows only the runs that ran. Only that run: the event is
+      # pull_request, the actor this workflow's bot, the commit the one just
+      # pushed. A commit a person pushes later starts a real run, left alone.
+      - name: Remove the run GitHub never starts for this pull request
+        if: steps.pr.outputs.sha != ''
+        continue-on-error: true
+        env:
+          SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          ids=""
+          for _ in $(seq 1 12); do
+            ids="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/check.yml/runs?event=pull_request&head_sha=${SHA}" \
+              --jq '.workflow_runs[] | select(.actor.login == "github-actions[bot]") | .id')"
+            [ -n "$ids" ] && break
+            sleep 5
+          done
+          [ -n "$ids" ] || { say "No unstarted pull_request run of check.yml appeared; nothing to remove."; exit 0; }
+          for id in $ids; do
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/cancel" > /dev/null 2>&1 || true
+            for _ in $(seq 1 12); do
+              [ "$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}" --jq .status)" = completed ] && break
+              sleep 5
+            done
+            if gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/runs/${id}" > /dev/null; then
+              say "Removed run ${id} of check.yml: GitHub made it for the pull request and never started it."
+            else
+              say "::warning::Couldn't delete run ${id} of check.yml, which GitHub made for the pull request and never started; it may show as failed when the pull request closes."
+            fi
+          done
 
       # A merge made with a workflow's token starts no other workflow and no
       # Pages build, so the build that publishes latris.app is asked for here.
