@@ -204,6 +204,41 @@
 
     <hr class="rule" />
 
+    <!-- ── Draft steps ── -->
+    <section class="band" id="drafts">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">Draft steps</p>
+          <h2 class="reveal">A step is tried and seen before it joins the recipe.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            <code>latris data step try</code> runs a step on its inputs
+            without changing the recipe, and answers with what
+            <code>latris data view</code> shows of it and the result of each
+            check. Nothing of a try is recorded or committed: the draft stays
+            on your machine. <code>latris data step keep</code> adds it to
+            the recipe as it was tried, and
+            <code>latris data step discard</code> removes it. A draft that
+            failed can't be kept, and one whose recipe, code or data changed
+            since it was tried is discarded.
+          </p>
+          <p>
+            <strong>An AI can write the step from a description.</strong>
+            <code>latris data step propose</code> asks the project's AI model
+            for it: a step template with its settings where one does the
+            job, otherwise a function in the project. The answer is a draft
+            that nothing has run, marked as AI-proposed and pointing at the
+            record of the AI call. You read the code, try it, then keep it
+            or discard it; a draft nobody has tried can't be kept. The step
+            stays marked AI-proposed whoever keeps it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
     <!-- ── Checks, and what a step read ── -->
     <section class="band" id="checks">
       <div class="wrap split">
@@ -234,6 +269,45 @@
             So the record says what was <em>observed</em>, and that it
             cannot see everything. It is evidence, not a guarantee, and not
             a security boundary.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Tests and review ── -->
+    <section class="band" id="review">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">Tests and review</p>
+          <h2 class="reveal">Tests of a step, and a review that lapses when the step changes.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            <strong>A test</strong> says what to give a step (a small table
+            written in the test, a file of the project, or a registered
+            dataset), what to read from its output, and a criterion that
+            holds or doesn't: more rainfall never lowers the catchment total;
+            a share stays between 0 and 1. A test's result stands only while
+            the test and the step are as they were, and a failure a person
+            accepts is recorded as their decision about the test. A step
+            template brings its tests into the project with it.
+          </p>
+          <p>
+            <strong>A review</strong> is a named person's record that they
+            reviewed a step, and how: by reading its code, or by its
+            behaviour (<code>latris mature review</code>). It is of the
+            step's definition: the function it runs and its code, its
+            settings, its checks and its key. Change any of those, with a
+            command or by editing a file, and the review no longer stands,
+            nor does a sign-off about the step.
+          </p>
+          <p>
+            Passing tests don't say the tests cover every case, and a review
+            of a step doesn't say the step suits this model. Each is recorded
+            as its own claim, beside who wrote the step: a person, an AI or
+            a template.
           </p>
         </div>
       </div>
@@ -350,6 +424,66 @@
 
     <hr class="rule" />
 
+    <!-- ── Bound to the model ── -->
+    <section class="band" id="binding">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">Bound to the model</p>
+          <h2 class="reveal">One statement of which data measures what.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            A <strong>binding</strong> says it once: this factor of the
+            model is measured by this column of this recipe output, or of a
+            registered dataset, in these units
+            (<code>latris data bind</code>). The analyses and tests that
+            read that data take the factor's column from the binding, and
+            each says in its record which bindings it read. A bound column
+            is read as it is: Latris converts no units.
+          </p>
+          <p>
+            <strong>Accepting it is a person's sign-off</strong> about the
+            binding: this output, for this factor, in this model, and why.
+            The sign-off covers the step that makes the output, every step
+            before it and the datasets they start from, so it lapses when
+            any of them changes. It doesn't say that no better choice of
+            data exists.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── The trace ── -->
+    <section class="band" id="trace">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">The trace in the report</p>
+          <h2 class="reveal">Each bound factor, traced back through its steps to its datasets.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            The report says which factors rest on data and which on
+            judgement alone. For each binding it says whether it is accepted
+            and by whom, then goes back from the output a step at a time:
+            where the step's code came from and who wrote it, its review and
+            how it was made, its checks, its tests, and how its latest run
+            was recorded. At the top are the datasets: where each came from,
+            its fingerprint, and that where it came from is claimed, not
+            recorded by Latris.
+          </p>
+          <p>
+            Whatever in the chain is unaccepted, unreviewed, untested, never
+            run or failed is named, so the gaps are listed for you.
+            <code>latris data trace</code> gives the same for one factor.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
     <!-- ── What a record is not ── -->
     <section class="band" id="not">
       <div class="wrap split">
@@ -422,6 +556,63 @@ changed
             nothing else. Run the recipe again with nothing changed and both steps
             are reused, each saying so. The record of every run is in
             <code>data/runs.jsonl</code>, committed with the project.
+          </p>
+          <p>
+            Then say which data measures a factor of the model, and trace it
+            back. Here the model has one factor so far, the river's flow.
+          </p>
+<div class="prose"><pre><code>latris node add "River flow"
+latris data bind "River flow" daily/filled --column flow</code></pre></div>
+<div class="prose"><pre><code>$ latris data trace "River flow"
+River flow rests on data
+
+River flow: column flow of daily/filled (not accepted)
+  step daily/filled (`steps/fill_missing.py:fill_missing`) — Fill each
+missing value of ``column`` with the nearest value present before it (or
+after it) in its group.
+    reads table ← dated
+    code from template `fill_missing`, version 2, unmodified · proposed
+by an AI
+    unreviewed
+    tests fill_missing: forward carries the last value present to the
+row after it (not run), fill_missing: a gap at the start of a group
+stays missing going forward (not run)
+    latest run succeeded, 2026-12-30: run by Latris's runner, which
+recorded what it saw the step read
+  step daily/dated (`steps/cast_column.py:cast_column`) — Change the
+type of ``column`` to ``to``, value by value, in place of the old
+column.
+    reads table ← flow
+    code from template `cast_column`, version 2, unmodified · proposed
+by an AI
+    unreviewed
+    tests cast_column: text that writes whole numbers becomes those
+numbers (not run)
+    latest run succeeded, 2026-12-30: run by Latris's runner, which
+recorded what it saw the step read
+  dataset flow from flow.csv ·
+sha256:86c1ede4c925ffec4aeedd5e51ebf5facdcc4bb3bdd1a8a308d5e38705ac7fd5
+    proposed by an AI · unchecked · where it came from is claimed:
+registered with Latris, not recorded by it
+
+Needs a look:
+  - River flow: column flow of daily/filled: not accepted (no sign-off
+about the binding stands)
+  - step daily/filled is unreviewed
+  - step daily/filled: test "fill_missing: forward carries the last
+value present to the row after it" not run
+  - step daily/filled: test "fill_missing: a gap at the start of a group
+stays missing going forward" not run
+  - step daily/dated is unreviewed
+  - step daily/dated: test "cast_column: text that writes whole numbers
+becomes those numbers" not run
+  - dataset flow is unchecked</code></pre></div>
+          <p>
+            Nothing has been reviewed or accepted yet, and the trace says so:
+            the binding has no sign-off, both steps are unreviewed, the tests
+            that came with the templates haven't been run, and the dataset
+            is unchecked. An AI agent ran these commands, so the steps and
+            the dataset are marked as proposed by an AI.
           </p>
           <p>
             The engine is <a href="/open-source/">open source</a>. To have
