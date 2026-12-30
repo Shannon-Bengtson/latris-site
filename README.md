@@ -82,7 +82,9 @@ request against the latest latris on PyPI; the release workflow runs it against
 the new version, lists what it finds in its pull request, sets the
 `latris-release / facts` status on it (failing while anything is found), and
 starts `check.yml` on the release branch (a pull request a workflow opens starts
-no other workflow by itself).
+no other workflow by itself: GitHub makes a `pull_request` run of `check.yml` for
+it and never starts it, and the release workflow deletes that run, so the pull
+request shows only the runs that ran).
 
 The changelog has one section per version (a `Bump version to X` commit, or a
 `v*` tag with no bump commit), listing the commits that version has and no

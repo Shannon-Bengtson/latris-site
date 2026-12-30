@@ -8,7 +8,10 @@ name: Check
 # A pull request opened by latris-release.yml with the workflow's own token
 # doesn't start this, so that workflow starts it on the release branch by hand
 # (workflow_dispatch), and also runs --facts itself and sets the result as the
-# `latris-release / facts` status on the pull request.
+# `latris-release / facts` status on the pull request. GitHub still makes a
+# pull_request run of this workflow for that pull request and never starts it
+# (no jobs; it would end as failed when the pull request closes):
+# latris-release.yml cancels and deletes it (latris-site#71).
 
 on:
   pull_request:
