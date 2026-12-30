@@ -23,7 +23,8 @@ name: Latris release
 # branch and pushing runs check.yml as usual. GitHub still makes a
 # pull_request run of check.yml for the pull request, which it never starts and
 # which ends as failed when the pull request closes; this workflow cancels and
-# deletes that one run (latris-site#71), so only the runs that ran are left.
+# deletes that one run while it is still unstarted (latris-site#71), so only
+# the runs that ran are left.
 
 on:
   repository_dispatch:
@@ -172,7 +173,9 @@ jobs:
       # then ends as failed (latris-site#71). Cancel it and delete it, so the
       # pull request shows only the runs that ran. Only that run: the event is
       # pull_request, the actor this workflow's bot, the commit the one just
-      # pushed. A commit a person pushes later starts a real run, left alone.
+      # pushed, and it is still unstarted (queued or waiting, with no jobs),
+      # checked again before the delete; one that started is left and reported.
+      # A commit a person pushes later starts a real run, left alone.
       - name: Remove the run GitHub never starts for this pull request
         if: steps.pr.outputs.sha != ''
         continue-on-error: true
@@ -188,12 +191,25 @@ jobs:
             sleep 5
           done
           [ -n "$ids" ] || { say "No unstarted pull_request run of check.yml appeared; nothing to remove."; exit 0; }
+          # A run with a job has started (approved, say): it is a real run, left alone.
+          jobs() { gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$1/jobs" --jq .total_count; }
           for id in $ids; do
+            status="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}" --jq .status)"
+            case "$status" in
+              queued|waiting|requested|pending|action_required) ;;
+              *) say "Left run ${id} of check.yml alone: its status is ${status:-unknown}, so it has started or ended by itself."; continue ;;
+            esac
+            if [ "$(jobs "$id")" != 0 ]; then
+              say "Left run ${id} of check.yml alone: it has jobs, so it has started."; continue
+            fi
             gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/cancel" > /dev/null 2>&1 || true
             for _ in $(seq 1 12); do
               [ "$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}" --jq .status)" = completed ] && break
               sleep 5
             done
+            if [ "$(jobs "$id")" != 0 ]; then
+              say "::warning::Left run ${id} of check.yml: it started before it could be cancelled, so it is a run that ran."; continue
+            fi
             if gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/runs/${id}" > /dev/null; then
               say "Removed run ${id} of check.yml: GitHub made it for the pull request and never started it."
             else
