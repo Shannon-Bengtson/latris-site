@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=8f2822c5c3" />
+  <link rel="stylesheet" href="/assets/site.css?v=7e47338608" />
   <script src="/assets/site.js?v=18e2c2c135" defer></script>
   <!-- @head:end -->
 </head>
@@ -148,6 +148,32 @@
               rewrites it for production.
               <a href="/deploy/">Deploy a model</a>.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ── Data ── -->
+    <section class="band" id="data">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow reveal">Data</p>
+          <h2 class="reveal">Data is prepared in steps, beside the model.</h2>
+        </div>
+        <div class="body reveal">
+          <p>
+            Preparing data is a chain of small steps: fix the dates, fill the
+            gaps, join the tables. Each step is a plain Python function, and a
+            recipe wires them together, from the datasets in to its outputs,
+            which are the data the model goes on to use.
+          </p>
+          <p>
+            Each step's output can be seen beside the table it read, with what
+            changed, which checks held and the record of its run, so an AI can
+            write a step and you can check what it did without reading the
+            code. <a href="/data/">Preparing data →</a>
+          </p>
         </div>
       </div>
     </section>
